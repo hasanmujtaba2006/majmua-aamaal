@@ -9,282 +9,1746 @@
     
     <title>Majmua Aamaal</title>
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#0F2027">
+    <meta name="theme-color" content="#051F20">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/icon-192.png">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Gulzar&display=swap" rel="stylesheet">
     <style>
-        :root { 
-            --bg-gradient: radial-gradient(circle at top right, #0F2027, #203A43, #2C5364); 
-            --glass-bg: rgba(255, 255, 255, 0.08); 
-            --glass-border: rgba(255, 255, 255, 0.1); 
-            --gold: #FFD700; 
-            --text-main: #ffffff; 
-            --text-muted: #cfcfcf;
-            --btn-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
-            --danger: #ef4444;
+        :root {
+            --bg-base: #051F20;
+            --bg-gradient: radial-gradient(ellipse at 50% -10%, #163832 0%, #0B2B26 48%, #051F20 100%);
+            --surface-1: rgba(11, 43, 38, 0.84);
+            --surface-2: rgba(22, 56, 50, 0.55);
+            --surface-elevated: rgba(11, 43, 38, 0.98);
+            --border-subtle: rgba(142, 182, 155, 0.16);
+            --border-gold: rgba(142, 182, 155, 0.36);
+            --gold: #8EB69B;
+            --gold-bright: #DAF1DE;
+            --gold-soft: rgba(35, 83, 71, 0.48);
+            --emerald: #8EB69B;
+            --emerald-soft: rgba(35, 83, 71, 0.45);
+            --on-accent: #051F20;
+            --text-main: #DAF1DE;
+            --text-muted: #8EB69B;
+            --text-subtle: rgba(142, 182, 155, 0.72);
+            --btn-gradient: linear-gradient(135deg, #163832 0%, #235347 100%);
+            --danger: #E07A7A;
+            --danger-soft: rgba(224, 122, 122, 0.14);
+            --amber: #D8B26E;
+            --ring-track: rgba(142, 182, 155, 0.15);
+            --shadow-card: 0 20px 50px -16px rgba(5, 31, 32, 0.75);
+            --shadow-soft: 0 8px 24px -8px rgba(5, 31, 32, 0.5);
+            --pattern-opacity: 0.06;
+            --arabic-scale: 1;
+            --urdu-scale: 1;
         }
-        
+
+        [data-theme="light"] {
+            --bg-base: #DAF1DE;
+            --bg-gradient: radial-gradient(ellipse at 50% 0%, #F2FAF4 0%, #DAF1DE 62%, #C5E4CC 100%);
+            --surface-1: rgba(255, 255, 255, 0.78);
+            --surface-2: rgba(35, 83, 71, 0.06);
+            --surface-elevated: rgba(244, 251, 246, 0.98);
+            --border-subtle: rgba(35, 83, 71, 0.14);
+            --border-gold: rgba(35, 83, 71, 0.32);
+            --gold: #235347;
+            --gold-bright: #163832;
+            --gold-soft: rgba(142, 182, 155, 0.25);
+            --emerald: #235347;
+            --emerald-soft: rgba(142, 182, 155, 0.25);
+            --on-accent: #DAF1DE;
+            --text-main: #051F20;
+            --text-muted: #235347;
+            --text-subtle: #4D7366;
+            --btn-gradient: linear-gradient(135deg, #163832 0%, #235347 100%);
+            --danger: #C93B3B;
+            --danger-soft: rgba(201, 59, 59, 0.10);
+            --amber: #A66E1B;
+            --ring-track: rgba(35, 83, 71, 0.14);
+            --shadow-card: 0 18px 42px -14px rgba(11, 43, 38, 0.14);
+            --shadow-soft: 0 6px 20px -6px rgba(11, 43, 38, 0.09);
+            --pattern-opacity: 0.07;
+        }
+
         @font-face { font-family: 'Al Qalam Quran'; src: url('Al Qalam Quran Majeed Web Regular.ttf') format('truetype'); font-display: swap; }
         @font-face { font-family: 'Jameel Noori Nastaleeq'; src: url('Jameel Noori Nastaleeq Regular.ttf') format('truetype'); font-display: swap; }
 
-        body { font-family: 'Outfit', sans-serif; background: var(--bg-gradient); margin: 0; min-height: 100vh; color: var(--text-main); display: block; padding: 20px 0; overflow-y: auto; -webkit-overflow-scrolling: touch; user-select: none; -webkit-tap-highlight-color: transparent; }
-        .hidden { display: none !important; }
-        
-        .font-arabic { font-family: 'Al Qalam Quran', serif; line-height: 1.8; }
-        .font-urdu { font-family: 'Jameel Noori Nastaleeq', serif; font-size: 1.8rem !important; line-height: 2.2 !important; }
+        *, *::before, *::after { box-sizing: border-box; }
 
-        /* --- GLOBAL LOADER CSS --- */
-        #global-loader {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #0F2027; z-index: 999999;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: opacity 0.6s ease-out;
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-base);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text-main);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
-        .loader-spinner {
-            width: 70px; height: 70px;
-            border: 5px solid rgba(255, 215, 0, 0.2);
-            border-top-color: var(--gold);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-bottom: 25px;
+
+        .hidden { display: none !important; }
+
+        .font-arabic { font-family: 'Al Qalam Quran', serif; line-height: 2.05; }
+        .font-urdu { font-family: 'Jameel Noori Nastaleeq', serif; font-size: calc(1.8rem * var(--urdu-scale)) !important; line-height: 2.25 !important; }
+
+        /* --- SUBTLE ISLAMIC GEOMETRIC BACKDROP --- */
+        .islamic-bg-pattern {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: var(--pattern-opacity);
+            color: var(--gold);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%238EB69B' stroke-width='0.8'%3E%3Cpolygon points='48,6 58,28 82,22 68,42 90,48 68,54 82,74 58,68 48,90 38,68 14,74 28,54 6,48 28,42 14,22 38,28'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Crect x='22' y='22' width='52' height='52' opacity='0.4'/%3E%3Crect x='22' y='22' width='52' height='52' transform='rotate(45 48 48)' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 96px 96px;
+        }
+
+        /* --- APP SHELL --- */
+        .app-shell {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 16px 16px 48px;
+            min-height: 100vh;
+        }
+
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .screen-animate {
+            animation: screenIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* --- GLOBAL LOADER --- */
+        #global-loader {
+            position: fixed;
+            inset: 0;
+            background: #051F20;
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            transition: opacity 0.45s ease-out;
+        }
+        .loader-emblem {
+            width: 68px;
+            height: 68px;
+            color: #8EB69B;
+            animation: spinSlow 10s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(142, 182, 155, 0.3));
         }
         .loader-text {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            color: var(--gold);
-            letter-spacing: 3px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #8EB69B;
+            letter-spacing: 0.28em;
             text-transform: uppercase;
-            animation: pulse-loader 1.5s infinite;
+            animation: pulse-loader 1.8s ease-in-out infinite;
         }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .loader-sub {
+            font-family: 'Al Qalam Quran', serif;
+            font-size: 1.4rem;
+            color: rgba(218, 241, 222, 0.78);
+            margin-top: -8px;
+        }
+        @keyframes spinSlow { 100% { transform: rotate(360deg); } }
         @keyframes pulse-loader {
-            0% { opacity: 0.5; text-shadow: 0 0 5px rgba(255, 215, 0, 0.2); }
-            50% { opacity: 1; text-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
-            100% { opacity: 0.5; text-shadow: 0 0 5px rgba(255, 215, 0, 0.2); }
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 1; }
         }
         .fade-out { opacity: 0; pointer-events: none; }
 
-        /* --- MODERN SUPER HOME SCREEN CSS --- */
-        .modern-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: transparent; overflow-y: auto; z-index: 500; display: flex; flex-direction: column; }
-        .modern-body { padding: 40px 20px; }
-        
-        .header-banner { background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%); border: 1px solid rgba(255,215,0,0.3); border-radius: 20px; padding: 25px 15px; text-align: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
-        .header-main-title { font-family: 'Al Qalam Quran', serif; font-size: 2.2rem; color: #fff; margin: 0 0 10px 0; font-weight: normal; }
-        .header-sub-title { font-family: 'Al Qalam Quran', serif; font-size: 1.6rem; color: var(--gold); margin: 0; line-height: 1.6; }
+        /* --- TOP NAV & HEADER BAR --- */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding: 6px 0;
+        }
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+        .brand-subtitle {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            line-height: 1.2;
+        }
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+            padding: 0;
+        }
+        .icon-btn:hover { border-color: var(--border-gold); background: var(--surface-elevated); }
+        .icon-btn:active { transform: scale(0.95); }
 
-        .modern-card { background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0.3) 100%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 215, 0, 0.15); border-radius: 20px; padding: 20px; margin-bottom: 18px; display: flex; align-items: center; gap: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); cursor: pointer; transition: 0.3s; position: relative; overflow: hidden; }
-        .modern-card:hover { border-color: var(--gold); transform: translateY(-5px); background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.2) 0%, rgba(0, 0, 0, 0.4) 100%); }
-        .modern-card:active { transform: scale(0.98); }
-        
-        .card-icon-box { width: 70px; height: 70px; border-radius: 18px; flex-shrink: 0; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.4); }
-        .card-icon-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        
-        .card-text-content { flex-grow: 1; text-align: right; direction: rtl; }
-        .card-text-content h3 { font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2.2rem; color: #fff; margin: 0 0 2px 0; line-height: 1.2; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-        .card-text-content p { font-family: 'Outfit', sans-serif; font-size: 0.9rem; color: var(--gold); margin: 0; text-transform: uppercase; letter-spacing: 1.5px; direction: ltr; text-align: right; }
+        .back-btn-modern {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface-1);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 9px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+        }
+        .back-btn-modern:hover { border-color: var(--border-gold); }
+        .back-btn-modern:active { transform: scale(0.97); }
 
-        /* --- AWK MENU GRID CSS --- */
-        .awk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; direction: rtl; margin-top: 20px; padding-bottom: 50px; }
-        .awk-card { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 20px 5px; text-align: center; font-family: 'Jameel Noori Nastaleeq', serif; font-size: 1.8rem; color: #fff; line-height: 1.3; box-shadow: 0 5px 15px rgba(0,0,0,0.3); cursor: pointer; transition: 0.2s; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 60px; }
-        .awk-card:active { transform: scale(0.95); }
-        
-        .border-green { border-right: 6px solid #2ecc71; border-bottom: 2px solid #2ecc71; }
-        .border-blue { border-right: 6px solid #3498db; border-bottom: 2px solid #3498db; }
-        .border-yellow { border-right: 6px solid #f1c40f; border-bottom: 2px solid #f1c40f; }
-        .border-pink { border-right: 6px solid #e84393; border-bottom: 2px solid #e84393; }
-        .border-orange { border-right: 6px solid #e67e22; border-bottom: 2px solid #e67e22; }
-        .border-grey { border-right: 6px solid #95a5a6; border-bottom: 2px solid #95a5a6; }
-        .border-teal { border-right: 6px solid #16a085; border-bottom: 2px solid #16a085; }
-        .border-darkgreen { border-right: 6px solid #27ae60; border-bottom: 2px solid #27ae60; }
-        .border-darkred { border-right: 6px solid #c0392b; border-bottom: 2px solid #c0392b; }
-        .border-brown { border-right: 6px solid #d35400; border-bottom: 2px solid #d35400; }
-        .border-red { border-right: 6px solid #e74c3c; border-bottom: 2px solid #e74c3c; }
+        .reader-toolbar {
+            position: sticky;
+            top: 10px;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding: 8px 10px;
+            border-radius: 999px;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-gold);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-soft);
+        }
+        .font-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .font-step-btn {
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-2);
+            color: var(--text-main);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .font-step-btn:hover { border-color: var(--border-gold); color: var(--gold); }
 
-        /* Verse Blocks & Taweez */
-        .verse-block { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,215,0,0.2); border-radius: 15px; padding: 25px 20px; margin-bottom: 20px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-        .arabic-text { font-family: 'Al Qalam Quran', serif; font-size: 2.2rem; color: #fff; line-height: 2.2; direction: rtl; margin-bottom: 8px; }
-        .urdu-text { font-family: 'Jameel Noori Nastaleeq', serif; font-size: 1.3rem; color: #cfcfcf; direction: rtl; line-height: 1.8; }
-        .section-heading { font-family: 'Jameel Noori Nastaleeq', serif; font-size: 3rem; color: var(--gold); text-align: center; margin-bottom: 20px; text-shadow: 0 2px 5px rgba(0,0,0,0.5); border-bottom: 1px dashed rgba(255,215,0,0.3); padding-bottom: 10px; }
-        .sub-heading { font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2rem; color: #2ecc71; margin-bottom: 10px; margin-top: 15px; text-align: center; }
+        /* --- HERO BANNER & ORNAMENT --- */
+        .header-banner {
+            position: relative;
+            background: var(--surface-1);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            padding: 28px 20px 24px;
+            text-align: center;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+        .header-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .header-main-title {
+            font-family: 'Al Qalam Quran', serif;
+            font-size: clamp(1.75rem, 5.5vw, 2.3rem);
+            color: var(--text-main);
+            margin: 0;
+            font-weight: normal;
+            line-height: 1.75;
+            direction: rtl;
+        }
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 10px auto;
+            max-width: 240px;
+            color: var(--gold);
+            opacity: 0.8;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+        }
+        .header-sub-title {
+            font-family: 'Al Qalam Quran', serif;
+            font-size: clamp(1.25rem, 4.2vw, 1.55rem);
+            color: var(--gold);
+            margin: 0;
+            font-weight: normal;
+            line-height: 1.7;
+            direction: rtl;
+        }
 
-        /* Benazeer Styles */
-        .benazeer-title-container { text-align: center; margin-top: 40px; margin-bottom: 40px; }
-        .benazeer-main-title { font-family: 'Jameel Noori Nastaleeq', serif; font-size: 4.5rem; color: #fff; text-shadow: 0 4px 10px rgba(0,0,0,0.5); margin: 0; line-height: 1; }
-        .bn-btn-container { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%; }
-        .bn-btn { width: 85%; max-width: 400px; display: flex; align-items: center; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.2s; border: 1px solid rgba(255,255,255,0.2); }
-        .bn-btn:active { transform: scale(0.96); }
-        .bn-btn-num-box { width: 70px; display: flex; justify-content: center; align-items: center; background: #fdf6e3; color: #d35400; font-family: 'Jameel Noori Nastaleeq', serif; font-size: 3rem; padding: 15px 0; font-weight: bold; border-right: 2px solid rgba(0,0,0,0.1); }
-        .bn-btn-text-box { flex-grow: 1; text-align: center; padding: 15px; font-family: 'Jameel Noori Nastaleeq', serif; font-size: 3rem; color: #fff; line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.3); }
-        .bn-color-1 { background: linear-gradient(to right, #e67e22, #d35400); }
-        .bn-color-2 { background: linear-gradient(to right, #9b59b6, #8e44ad); }
+        /* --- HOME COLLECTION CARDS --- */
+        .section-eyebrow {
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin: 0 0 12px 4px;
+        }
+        .cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .modern-card {
+            background: var(--surface-1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: border-color 0.25s ease, transform 0.2s ease, background-color 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .modern-card:hover {
+            border-color: var(--border-gold);
+            background: var(--surface-elevated);
+            transform: translateY(-2px);
+        }
+        .modern-card:active { transform: scale(0.985); }
 
-        .taweez-container { display: flex; flex-direction: column; align-items: center; margin: 30px 0; }
-        .taweez-table { border-collapse: collapse; border: 2px solid var(--gold); background: rgba(0,0,0,0.4); text-align: center; color: #fff; font-family: 'Jameel Noori Nastaleeq', serif; font-size: 1.6rem; box-shadow: 0 5px 15px rgba(0,0,0,0.5); direction: rtl; width: 100%; max-width: 350px; }
-        .taweez-table td { border: 1px solid var(--gold); padding: 12px 5px; width: 25%; }
-        .taweez-top-num { font-family: 'Al Qalam Quran', serif; font-size: 1.5rem; margin-bottom: 5px; color: var(--gold); }
+        .card-icon-box {
+            width: 64px;
+            height: 64px;
+            padding: 11px;
+            border-radius: 16px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            background: #163832;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-icon-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .card-text-content {
+            flex-grow: 1;
+            text-align: right;
+            direction: rtl;
+            min-width: 0;
+        }
+        .card-text-content h3 {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 2rem;
+            font-weight: normal;
+            color: var(--text-main);
+            margin: 0 0 2px 0;
+            line-height: 1.25;
+        }
+        .card-text-content p {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--gold);
+            margin: 0;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            direction: ltr;
+            text-align: right;
+        }
+        .card-chevron {
+            color: var(--text-subtle);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s, color 0.2s;
+        }
+        .modern-card:hover .card-chevron {
+            color: var(--gold);
+            transform: translateX(3px);
+        }
+        .soon-pill {
+            display: inline-block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--gold-soft);
+            color: var(--gold);
+            border: 1px solid var(--border-gold);
+            margin-top: 6px;
+        }
 
-        /* --- UI COMPONENTS & ZIKR APP CSS --- */
-        #live-visitor-badge { position: fixed; top: 20px; left: 20px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(56, 239, 125, 0.3); padding: 8px 15px; border-radius: 50px; display: flex; align-items: center; gap: 8px; z-index: 100; backdrop-filter: blur(5px); }
-        .live-dot { width: 8px; height: 8px; background-color: #38ef7d; border-radius: 50%; box-shadow: 0 0 10px #38ef7d; animation: blink 2s infinite; }
-        .live-text { font-size: 0.85rem; color: #fff; font-weight: 500; }
-        .status-disconnected .live-dot { background-color: #ef4444; box-shadow: 0 0 10px #ef4444; }
+        /* --- AWK MENU GRID --- */
+        .screen-hero-title {
+            text-align: center;
+            margin: 6px 0 24px;
+        }
+        .screen-hero-title h1 {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: clamp(2.8rem, 8vw, 3.6rem);
+            font-weight: normal;
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.25;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+        .screen-hero-title p {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            color: var(--gold);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin: 4px 0 0;
+        }
 
-        .glass-card { background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-border); width: 90%; max-width: 500px; padding: 40px 20px; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center; margin: 20px auto; display: flex; flex-direction: column; align-items: center; position: relative; }
-        
-        .home-card-inner { background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 20px; padding: 30px; margin: 15px 0; width: 85%; cursor: pointer; transition: 0.3s; position: relative; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
-        .home-card-inner:hover { border-color: var(--gold); transform: translateY(-5px); background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0.3) 100%); box-shadow: 0 15px 25px rgba(0,0,0,0.4); }
-        .card-title-urdu-inner { font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2.8rem; color: #fff; line-height: 1.2; margin-bottom: 5px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-        .card-title-eng-inner { font-family: 'Outfit', sans-serif; font-size: 1rem; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; }
+        .awk-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            direction: rtl;
+            padding-bottom: 32px;
+        }
+        @media (min-width: 580px) {
+            .awk-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .awk-card {
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 18px 12px;
+            text-align: center;
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 1.7rem;
+            color: var(--text-main);
+            line-height: 1.45;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.18s, background-color 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 92px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .awk-card::before {
+            content: '';
+            width: 24px;
+            height: 3px;
+            border-radius: 999px;
+            background: var(--accent-dot, var(--gold));
+            margin-bottom: 10px;
+            opacity: 0.85;
+        }
+        .awk-card:hover {
+            border-color: var(--border-gold);
+            background: var(--surface-elevated);
+            transform: translateY(-2px);
+        }
+        .awk-card:active { transform: scale(0.96); }
 
-        .fazail-container { max-width: 800px !important; width: 95%; padding: 30px 15px; }
-        .fazail-content { max-height: 75vh; overflow-y: auto; text-align: right; direction: rtl; padding-right: 15px; font-size: 1.4rem; line-height: 2.2; color: #e0e0e0; font-family: 'Jameel Noori Nastaleeq', serif; }
-        .fazail-h { color: var(--gold); font-size: 1.8rem; margin-top: 25px; margin-bottom: 5px; text-decoration: underline; text-decoration-color: rgba(255,215,0,0.5); font-weight: bold; }
-        
-        .back-btn-modern { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 20px; position: absolute; top: 20px; left: 20px; cursor: pointer; backdrop-filter: blur(5px); z-index: 100; font-family: 'Outfit', sans-serif; font-weight: bold; }
-        
-        h1 { margin: 0 0 30px 0; font-size: 1.5rem; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; }
-        .input-field { width: 80%; padding: 15px; border-radius: 15px; border: 1px solid var(--gold); background: rgba(0,0,0,0.3); color: white; font-size: 1.1rem; text-align: center; margin-bottom: 15px; outline: none; }
-        .home-btn { width: 100%; padding: 20px; margin: 10px 0; border-radius: 20px; font-size: 1.2rem; font-weight: bold; border: 1px solid var(--gold); background: rgba(255,255,255,0.05); color: white; cursor: pointer; transition: 0.2s; }
-        .home-btn:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
-        .home-btn.primary { background: var(--btn-gradient); border: none; color: white; text-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        .home-btn.solo { border-color: #38ef7d; color: #38ef7d; }
-        
-        .session-list { width: 100%; margin-top: 20px; text-align: left; max-height: 300px; overflow-y: auto; }
-        .session-item { background: rgba(255,255,255,0.1); padding: 15px; margin-bottom: 10px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border: 1px solid transparent; }
-        .session-item:hover { border-color: var(--gold); background: rgba(255,255,255,0.15); }
-        .join-badge { background: var(--btn-gradient); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
-        
-        .zikr-header { width: 100%; display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
-        .zikr-badge { background: var(--gold); color: #0F2027; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Al Qalam Quran', serif; font-size: 1.6rem; font-weight: bold; margin-bottom: -22px; z-index: 10; border: 3px solid #0F2027; }
-        .title-box { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,215,0,0.3); border-radius: 20px; padding: 30px 20px 15px 20px; width: 100%; position: relative; }
-        .zikr-title { font-family: 'Gulzar', serif; font-size: 2.0rem; color: #ffffff; line-height: 1.6; margin-bottom: 5px; border-bottom: 1px dashed rgba(255,255,255,0.1); }
-        .zikr-subtitle { font-family: 'Outfit', sans-serif; font-size: 0.9rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
-        
-        #zikr-body-container { width: 100%; min-height: 100px; margin-bottom: 20px; padding: 10px; text-align: center; }
-        #arabic-body { font-size: 2.2rem; line-height: 1.8; color: #ffffff; margin-bottom: 15px; direction: rtl; white-space: pre-wrap; user-select: text; text-align: center; }
-        #roman-body { font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: #e0e0e0; line-height: 1.5; white-space: pre-line; font-style: italic; user-select: text; }
-        
-        .progress-container { position: relative; width: 160px; height: 160px; margin-bottom: 25px; flex-shrink: 0; }
-        .progress-ring__circle { transition: stroke-dashoffset 0.35s; transform: rotate(-90deg); transform-origin: 50% 50%; }
-        .counter-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3.5rem; font-weight: 700; color: #fff; margin-top: -10px; }
-        .target-label { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); font-size: 0.9rem; color: #aaa; white-space: nowrap; }
-        
-        #tap-btn { width: 100%; background: var(--btn-gradient); color: white; border: none; padding: 20px; font-size: 1.2rem; font-weight: 700; border-radius: 50px; cursor: pointer; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(56, 239, 125, 0.2); transition: transform 0.1s; }
-        #tap-btn:active { transform: scale(0.96); }
-        #tap-btn:disabled { background: #4b5563; box-shadow: none; }
-        .pulsing { animation: pulse 2s infinite; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(56, 239, 125, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(56, 239, 125, 0); } 100% { box-shadow: 0 0 0 0 rgba(56, 239, 125, 0); } }
-        #status-msg { margin-top: 15px; min-height: 30px; font-size: 1.1rem; font-weight: bold; color: var(--gold); }
-        
-        .admin-controls { display: flex; flex-direction: column; gap: 10px; width: 100%; }
-        .admin-btn-row { display: flex; gap: 10px; width: 100%; }
-        .admin-btn { flex: 1; padding: 12px; border-radius: 10px; border: none; background: rgba(255,255,255,0.1); color: white; cursor: pointer; font-weight: bold; font-size: 1rem; }
-        .btn-restart { background: #ff9f43 !important; color: #fff !important; }
-        .btn-end { background: var(--danger) !important; color: #fff !important; }
-        .btn-share { background: #0984e3 !important; color: white !important; width: 100%; }
+        .border-green { --accent-dot: #DFBA69; }
+        .border-blue { --accent-dot: #60A5FA; }
+        .border-yellow { --accent-dot: #EAB308; }
+        .border-pink { --accent-dot: #F472B6; }
+        .border-orange { --accent-dot: #FB923C; }
+        .border-grey { --accent-dot: #94A3B8; }
+        .border-teal { --accent-dot: #38BDF8; }
+        .border-darkgreen { --accent-dot: #818CF8; }
+        .border-darkred { --accent-dot: #F87171; }
+        .border-brown { --accent-dot: #D97706; }
+        .border-red { --accent-dot: #EF4444; }
 
-        #reading-container { display: none; margin-top: 10px; width: 100%; height: 60vh; overflow-y: auto; background: rgba(0,0,0,0.2); border-radius: 15px; padding: 15px; border: 1px solid rgba(255,215,0,0.2); }
-        .reading-text { font-family: 'Al Qalam Quran', serif; font-size: 1.8rem; line-height: 2.0; color: #fff; text-align: center; white-space: pre-wrap; direction: rtl; }
+        /* --- READER & VERSE BLOCKS --- */
+        .fazail-container {
+            width: 100% !important;
+            max-width: 720px !important;
+            padding: 24px 18px !important;
+        }
+        .fazail-content {
+            text-align: right;
+            direction: rtl;
+            font-size: calc(1.38rem * var(--urdu-scale));
+            line-height: 2.25;
+            color: var(--text-main);
+            font-family: 'Jameel Noori Nastaleeq', serif;
+        }
+        .fazail-content p { margin: 0 0 16px; }
+        .fazail-h {
+            color: var(--gold);
+            font-size: calc(1.85rem * var(--urdu-scale));
+            margin-top: 28px;
+            margin-bottom: 10px;
+            font-weight: normal;
+            border-bottom: 1px solid var(--border-gold);
+            padding-bottom: 6px;
+        }
 
-        /* STRICT ISOLATED MODAL CSS */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; display: flex; align-items: center; justify-content: center; }
-        .modal-content { background: #1a262f; border: 1px solid var(--gold); padding: 30px; border-radius: 20px; text-align: center; width: 85%; max-width: 400px; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+        .verse-block {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 22px 18px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .arabic-text {
+            font-family: 'Al Qalam Quran', serif;
+            font-size: calc(2.1rem * var(--arabic-scale));
+            color: var(--text-main);
+            line-height: 2.15;
+            direction: rtl;
+            margin-bottom: 10px;
+            user-select: text;
+        }
+        .urdu-text {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: calc(1.35rem * var(--urdu-scale));
+            color: var(--text-muted);
+            direction: rtl;
+            line-height: 2.0;
+            user-select: text;
+        }
+        .section-heading {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: clamp(2.2rem, 6vw, 2.8rem);
+            font-weight: normal;
+            color: var(--gold);
+            text-align: center;
+            margin: 0 0 18px;
+            border-bottom: 1px solid var(--border-gold);
+            padding-bottom: 12px;
+        }
+        .sub-heading {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: calc(1.95rem * var(--urdu-scale));
+            font-weight: normal;
+            color: var(--emerald);
+            margin: 6px 0 12px;
+            text-align: center;
+        }
+        .surah-mini-title {
+            color: var(--gold);
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 1.9rem;
+            font-weight: normal;
+            margin: 16px 0 6px;
+        }
+        .panj-ganj-title {
+            color: var(--text-main);
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 2.2rem;
+            font-weight: normal;
+            margin: 0 0 12px;
+        }
+        .panj-ganj-list {
+            font-family: 'Al Qalam Quran', serif;
+            font-size: calc(1.9rem * var(--arabic-scale));
+            color: var(--emerald);
+            line-height: 2.1;
+            display: inline-block;
+            text-align: right;
+        }
+        .panj-ganj-note {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-family: 'Jameel Noori Nastaleeq', serif;
+        }
+        .text-muted-urdu { color: var(--text-muted) !important; }
+        .text-subtle-urdu { color: var(--text-subtle) !important; }
+
+        /* --- BENAZEER & TAWEEZ --- */
+        .benazeer-title-container { text-align: center; margin: 12px 0 28px; }
+        .benazeer-main-title {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: clamp(3rem, 9vw, 4rem);
+            font-weight: normal;
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.2;
+        }
+        .bn-btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+            width: 100%;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+        .bn-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            border-radius: 20px;
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.18s, background-color 0.2s;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .bn-btn:hover {
+            border-color: var(--border-gold);
+            background: var(--surface-elevated);
+            transform: translateY(-2px);
+        }
+        .bn-btn:active { transform: scale(0.98); }
+        .bn-btn-num-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            color: var(--gold);
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 2.3rem;
+            flex-shrink: 0;
+        }
+        .bn-btn-text-box {
+            flex-grow: 1;
+            text-align: right;
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 2.4rem;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .taweez-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 24px 0 8px;
+        }
+        .taweez-top-num {
+            font-family: 'Al Qalam Quran', serif;
+            font-size: 1.55rem;
+            margin-bottom: 8px;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+        .taweez-table {
+            border-collapse: collapse;
+            border: 1.5px solid var(--gold);
+            background: var(--surface-2);
+            text-align: center;
+            color: var(--text-main);
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 1.55rem;
+            direction: rtl;
+            width: 100%;
+            max-width: 340px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .taweez-table td {
+            border: 1px solid var(--border-gold);
+            padding: 12px 6px;
+            width: 25%;
+        }
+
+        /* --- GLASS CARD SHELL --- */
+        .glass-card {
+            background: var(--surface-1);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-subtle);
+            width: 100%;
+            max-width: 480px;
+            padding: 28px 22px;
+            border-radius: 26px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            margin: 12px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        .screen-top-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .home-card-inner {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 24px 20px;
+            margin: 8px 0;
+            width: 100%;
+            cursor: pointer;
+            transition: border-color 0.25s, transform 0.18s, background-color 0.25s;
+        }
+        .home-card-inner:hover {
+            border-color: var(--border-gold);
+            background: var(--gold-soft);
+            transform: translateY(-2px);
+        }
+        .home-card-inner:active { transform: scale(0.985); }
+        .card-title-urdu-inner {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 2.5rem;
+            color: var(--text-main);
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+        .card-title-eng-inner {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+        }
+
+        /* --- FORMS & BUTTONS --- */
+        .panel-heading {
+            margin: 0 0 6px;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+        }
+        .panel-subheading {
+            margin: 0 0 22px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-2);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.98rem;
+            text-align: center;
+            margin-bottom: 12px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-field::placeholder { color: var(--text-subtle); }
+        .input-field:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-soft);
+        }
+
+        .home-btn {
+            width: 100%;
+            padding: 15px 20px;
+            margin: 6px 0;
+            border-radius: 14px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-2);
+            color: var(--text-main);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+        }
+        .home-btn:hover { border-color: var(--border-gold); background: var(--surface-elevated); }
+        .home-btn:active { transform: scale(0.985); }
+        .home-btn.primary {
+            background: var(--btn-gradient);
+            border: 1px solid var(--border-gold);
+            color: #DAF1DE;
+            box-shadow: 0 8px 22px -6px rgba(5, 31, 32, 0.55);
+        }
+        .home-btn.primary:hover { filter: brightness(1.06); }
+        .home-btn.solo {
+            border-color: var(--border-gold);
+            color: var(--gold);
+            background: var(--gold-soft);
+        }
+
+        .session-list {
+            width: 100%;
+            margin-top: 14px;
+            text-align: left;
+            max-height: 320px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .session-item {
+            background: var(--surface-2);
+            padding: 13px 15px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .session-item:hover { border-color: var(--border-gold); background: var(--surface-elevated); }
+        .session-name {
+            font-weight: 500;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .join-badge {
+            background: var(--btn-gradient);
+            border: 1px solid var(--border-gold);
+            color: #DAF1DE;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+        }
+
+        /* --- LIVE ZIKR APP SCREEN --- */
+        .session-meta-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        #session-title-display {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        #live-visitor-badge {
+            background: var(--emerald-soft);
+            border: 1px solid var(--border-gold);
+            padding: 5px 12px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--emerald);
+            animation: blink 2s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        .live-text { font-size: 0.78rem; color: var(--text-main); font-weight: 500; }
+        .status-disconnected .live-dot { background-color: var(--danger); box-shadow: 0 0 8px var(--danger); }
+
+        .app-khatm-label {
+            margin: 0 0 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+        }
+        .zikr-header {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .zikr-badge {
+            background: var(--gold);
+            color: var(--on-accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: -20px;
+            z-index: 10;
+            border: 3px solid var(--bg-base);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+        .title-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 26px 18px 14px;
+            width: 100%;
+            position: relative;
+        }
+        .zikr-title {
+            font-family: 'Gulzar', serif;
+            font-size: 1.9rem;
+            color: var(--text-main);
+            line-height: 1.55;
+            margin-bottom: 4px;
+        }
+        .zikr-subtitle {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+        }
+
+        #zikr-body-container {
+            width: 100%;
+            min-height: 80px;
+            margin-bottom: 20px;
+            padding: 16px 14px;
+            border-radius: 18px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+        #arabic-body {
+            font-size: calc(2.15rem * var(--arabic-scale));
+            line-height: 1.95;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            direction: rtl;
+            white-space: pre-wrap;
+            user-select: text;
+            text-align: center;
+        }
+        .ruku-indicator {
+            display: block;
+            margin: 22px auto;
+            font-size: 1.2rem;
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px dashed var(--border-gold);
+            padding: 6px 18px;
+            border-radius: 999px;
+            width: fit-content;
+            text-align: center;
+            direction: rtl;
+            font-family: 'Al Qalam Quran', serif;
+        }
+        #roman-body {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            white-space: pre-line;
+            font-style: italic;
+            user-select: text;
+        }
+
+        .zikr-counter-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .progress-container {
+            position: relative;
+            width: clamp(128px, 42%, 160px);
+            aspect-ratio: 1 / 1;
+            margin-bottom: 0;
+            flex-shrink: 0;
+        }
+        .progress-ring {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .progress-ring__bg { stroke: var(--ring-track); }
+        .progress-ring__circle {
+            stroke: var(--gold);
+            transition: stroke-dashoffset 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .counter-text {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(2.2rem, 7vw, 2.9rem);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-main);
+            line-height: 1;
+        }
+        .target-label {
+            position: absolute;
+            bottom: 22%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        #tap-btn.tasbeeh-pad {
+            flex: 1;
+            min-width: 0;
+            background: var(--surface-2);
+            color: var(--text-main);
+            border: 1px solid var(--border-gold);
+            padding: 10px 10px 10px;
+            font-family: 'Outfit', sans-serif;
+            border-radius: 22px;
+            cursor: pointer;
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
+        }
+        #tap-btn.tasbeeh-pad:hover:not(:disabled) {
+            border-color: var(--gold);
+            background: var(--surface-elevated);
+        }
+        #tap-btn.tasbeeh-pad:active:not(:disabled) { transform: scale(0.99); }
+        #tap-btn.tasbeeh-pad:disabled,
+        #tap-btn.tasbeeh-pad.is-finished {
+            opacity: 0.6;
+            cursor: default;
+            border-color: var(--border-subtle);
+            box-shadow: none;
+        }
+        .pulsing { animation: pulse 2.6s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(142, 182, 155, 0.24); }
+            70% { box-shadow: 0 0 0 12px rgba(142, 182, 155, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(142, 182, 155, 0); }
+        }
+
+        /* --- TASBEEH BEAD STAGE --- */
+        .tasbeeh-stage {
+            position: relative;
+            width: 100%;
+            height: 176px;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .tasbeeh-stage.compact { height: 148px; }
+
+        .tasbeeh-cord {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            transform: translateX(-50%);
+            background: repeating-linear-gradient(
+                180deg,
+                #E2E8F0 0px,
+                #E2E8F0 3px,
+                #64748B 3px,
+                #64748B 5px
+            );
+            opacity: 0.78;
+            border-radius: 999px;
+            box-shadow: 0 0 6px rgba(226, 232, 240, 0.25);
+        }
+        .tasbeeh-bead {
+            position: absolute;
+            left: 50%;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            background:
+                radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.85) 0%, rgba(218, 241, 222, 0.35) 14%, transparent 32%),
+                radial-gradient(circle at 68% 72%, rgba(24, 148, 106, 0.72) 0%, transparent 44%),
+                radial-gradient(circle at 42% 42%, #0E6B4D 0%, #063C2B 52%, #021C14 100%);
+            border: 1px solid rgba(203, 213, 225, 0.45);
+            box-shadow:
+                0 6px 14px rgba(2, 20, 14, 0.7),
+                inset 0 2px 4px rgba(218, 241, 222, 0.25),
+                inset 0 -4px 8px rgba(1, 14, 10, 0.8);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+        }
+        .tasbeeh-bead::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 6px;
+            width: 9px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.82);
+            transform: rotate(-28deg);
+            filter: blur(0.3px);
+        }
+        .tasbeeh-silver-spacer {
+            position: absolute;
+            left: 50%;
+            width: 14px;
+            height: 6px;
+            transform: translateX(-50%);
+            border-radius: 999px;
+            background: linear-gradient(90deg, #475569 0%, #F8FAFC 32%, #94A3B8 55%, #F1F5F9 78%, #334155 100%);
+            border: 0.5px solid rgba(248, 250, 252, 0.7);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+            z-index: 5;
+        }
+        .tasbeeh-bead.active-bead {
+            width: 40px;
+            height: 40px;
+            top: 50px;
+            border: 1.5px solid #E2E8F0;
+            box-shadow:
+                0 10px 22px rgba(2, 24, 16, 0.78),
+                0 0 0 4px rgba(142, 182, 155, 0.22),
+                inset 0 2px 5px rgba(255, 255, 255, 0.32),
+                inset 0 -5px 9px rgba(1, 14, 10, 0.82);
+            z-index: 4;
+        }
+        .tasbeeh-stage.compact .tasbeeh-bead.active-bead {
+            width: 36px;
+            height: 36px;
+            top: 40px;
+        }
+        .tasbeeh-bead.is-gold-bead {
+            background:
+                radial-gradient(circle at 30% 26%, #FFFFFF 0%, rgba(248, 250, 252, 0.6) 18%, transparent 36%),
+                radial-gradient(circle at 50% 50%, #F1F5F9 0%, #94A3B8 58%, #334155 100%) !important;
+            border-color: #FFFFFF !important;
+        }
+        .tasbeeh-charm {
+            position: absolute;
+            bottom: 3px;
+            right: 12px;
+            color: #CBD5E1;
+            opacity: 0.78;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+        }
+        .tasbeeh-bead.top-1 { top: -14px; width: 30px; height: 30px; opacity: 0.72; z-index: 2; }
+        .tasbeeh-bead.top-2 { top: 18px; width: 32px; height: 32px; opacity: 0.92; z-index: 3; }
+        .tasbeeh-stage.compact .tasbeeh-bead.top-1 { top: -14px; width: 26px; height: 26px; }
+        .tasbeeh-stage.compact .tasbeeh-bead.top-2 { top: 12px; width: 29px; height: 29px; }
+
+        .tasbeeh-bead.bottom-1 { bottom: 20px; width: 32px; height: 32px; opacity: 0.9; z-index: 3; }
+        .tasbeeh-bead.bottom-2 { bottom: -10px; width: 30px; height: 30px; opacity: 0.68; z-index: 2; }
+        .tasbeeh-stage.compact .tasbeeh-bead.bottom-1 { bottom: 16px; width: 28px; height: 28px; }
+        .tasbeeh-stage.compact .tasbeeh-bead.bottom-2 { bottom: -10px; width: 26px; height: 26px; }
+
+        .tasbeeh-top-stack,
+        .tasbeeh-bottom-stack {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tasbeeh-top-stack.shifting { transform: translateY(14px); }
+        .tasbeeh-bottom-stack.receiving { transform: translateY(3px) scale(1.02); }
+
+        .tasbeeh-bead.dropping {
+            top: 50px;
+            width: 40px;
+            height: 40px;
+            z-index: 6;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+        }
+        .tasbeeh-stage.compact .tasbeeh-bead.dropping {
+            top: 40px;
+            width: 36px;
+            height: 36px;
+        }
+        .tasbeeh-bead.dropping.dropped {
+            transform: translate(-50%, 74px) scale(0.84);
+            opacity: 0.15;
+        }
+        .tasbeeh-stage.compact .tasbeeh-bead.dropping.dropped {
+            transform: translate(-50%, 64px) scale(0.84);
+            opacity: 0.15;
+        }
+
+        .tasbeeh-guide-arrow {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            opacity: 0.55;
+            animation: guideFloat 1.8s ease-in-out infinite;
+        }
+        .tasbeeh-stage.compact .tasbeeh-guide-arrow { top: 84px; }
+        @keyframes guideFloat {
+            0%, 100% { transform: translate(-50%, 0); opacity: 0.45; }
+            50% { transform: translate(-50%, 5px); opacity: 0.85; }
+        }
+
+        .tasbeeh-ripple {
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            transform: translate(-50%, -50%) scale(0.8);
+            opacity: 0.8;
+            pointer-events: none;
+            animation: rippleExpand 0.38s ease-out forwards;
+        }
+        .tasbeeh-stage.compact .tasbeeh-ripple { top: 58px; }
+        @keyframes rippleExpand {
+            to { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+        }
+
+        .tasbeeh-hint {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        /* --- MINI TASBEEH DRAWER FOR READER VIEWS --- */
+        .tasbeeh-trigger-btn {
+            border: 1px solid var(--border-gold);
+            background: var(--gold-soft);
+            color: var(--gold);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+        .tasbeeh-trigger-btn:hover { background: var(--surface-elevated); }
+        .tasbeeh-trigger-btn:active { transform: scale(0.96); }
+
+        #tasbeeh-drawer {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 440px;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            padding: 14px 14px;
+            box-shadow: var(--shadow-card);
+            z-index: 600;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            animation: screenIn 0.22s ease;
+        }
+        .drawer-row {
+            display: flex;
+            align-items: stretch;
+            gap: 12px;
+            width: 100%;
+        }
+        .drawer-tracker-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            text-align: left;
+            padding: 4px 2px;
+        }
+        .drawer-top-head {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .drawer-title-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--gold);
+        }
+        .drawer-count-pill {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 2.35rem;
+            line-height: 1.05;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+            margin: 6px 0;
+        }
+        .drawer-count-pill span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gold);
+        }
+        .drawer-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .drawer-mini-btn {
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-2);
+            color: var(--text-muted);
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .drawer-mini-btn:hover { color: var(--text-main); border-color: var(--border-gold); }
+        .drawer-bead-btn {
+            flex: 0 0 144px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 6px 8px 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-main);
+        }
+        .drawer-bead-btn:active { transform: scale(0.99); }
+        #status-msg {
+            margin-top: 6px;
+            min-height: 24px;
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .admin-controls { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+        .admin-btn-row { display: flex; gap: 8px; width: 100%; }
+        .admin-btn {
+            flex: 1;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-2);
+            color: var(--text-main);
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: border-color 0.2s, background-color 0.2s, transform 0.12s;
+        }
+        .admin-btn:hover { border-color: var(--border-gold); background: var(--surface-elevated); }
+        .admin-btn:active { transform: scale(0.97); }
+        .btn-restart {
+            background: rgba(229, 154, 61, 0.14) !important;
+            border-color: rgba(229, 154, 61, 0.35) !important;
+            color: var(--amber) !important;
+        }
+        .btn-end {
+            background: var(--danger-soft) !important;
+            border-color: rgba(224, 93, 93, 0.35) !important;
+            color: var(--danger) !important;
+        }
+        .btn-share {
+            background: var(--gold-soft) !important;
+            border-color: var(--border-gold) !important;
+            color: var(--gold) !important;
+            width: 100%;
+        }
+
+        #reading-container {
+            display: none;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            width: 100%;
+            max-height: 58vh;
+            overflow-y: auto;
+            background: var(--surface-2);
+            border-radius: 18px;
+            padding: 18px 14px;
+            border: 1px solid var(--border-gold);
+        }
+        .reading-text {
+            font-family: 'Al Qalam Quran', serif;
+            font-size: calc(1.85rem * var(--arabic-scale));
+            line-height: 2.1;
+            color: var(--text-main);
+            text-align: center;
+            white-space: pre-wrap;
+            direction: rtl;
+            user-select: text;
+        }
+
+        /* --- MODALS & TOAST --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 10, 9, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-content {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-gold);
+            padding: 26px 22px;
+            border-radius: 22px;
+            text-align: center;
+            width: 100%;
+            max-width: 390px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-card);
+            color: var(--text-main);
+        }
+        .modal-title {
+            color: var(--gold);
+            margin: 0 0 14px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
         .modal-buttons { margin-top: 20px; display: flex; gap: 10px; }
-        .modal-btn { flex: 1; padding: 10px; border-radius: 10px; border: none; cursor: pointer; font-weight: bold; }
-        .modal-confirm { background: var(--gold); color: #000; }
-        .modal-cancel { background: #4b5563; color: white; }
-        .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .toggle-label { color: white; font-size: 1.1rem; }
+        .modal-btn {
+            flex: 1;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+        .modal-confirm { background: var(--gold); color: var(--on-accent); }
+        .modal-cancel { background: var(--surface-2); border: 1px solid var(--border-subtle); color: var(--text-main); }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            gap: 12px;
+        }
+        .toggle-row:last-of-type { border-bottom: none; }
+        .toggle-label { color: var(--text-main); font-size: 0.98rem; font-weight: 500; text-align: left; }
+        .toggle-sub { display: block; font-size: 0.78rem; color: var(--text-muted); font-weight: 400; }
+
+        .seg-group {
+            display: inline-flex;
+            gap: 4px;
+            padding: 4px;
+            border-radius: 12px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+        }
+        .seg-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .seg-btn.active {
+            background: var(--gold);
+            color: var(--on-accent);
+        }
+
+        #app-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--surface-elevated);
+            color: var(--text-main);
+            border: 1px solid var(--border-gold);
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-card);
+            z-index: 100000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            max-width: calc(100vw - 32px);
+            text-align: center;
+        }
+        #app-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-gold); border-radius: 999px; }
     </style>
 </head>
 <body>
 
 <div id="global-loader">
-    <div class="loader-spinner"></div>
-    <div class="loader-text">MAJMUA AAMAAL</div>
+    <svg class="loader-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="14" y="14" width="36" height="36" rx="2"/>
+        <rect x="14" y="14" width="36" height="36" rx="2" transform="rotate(45 32 32)"/>
+        <circle cx="32" cy="32" r="8"/>
+    </svg>
+    <div class="loader-text">Majmua Aamaal</div>
+    <div class="loader-sub">مجموعہ اعمال</div>
 </div>
 
-<div id="live-visitor-badge" class="hidden"><div class="live-dot"></div><div class="live-text"><span id="live-count">1</span> Online</div></div>
+<div class="islamic-bg-pattern" aria-hidden="true"></div>
 
-<div id="super-home-screen" class="modern-screen hidden">
-    <div class="modern-body">
-        
-        <div style="position: absolute; top: 20px; right: 20px; z-index: 101;" onclick="showSettings()">
-            <div style="width: 45px; height: 45px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); cursor: pointer;">⚙️</div>
-        </div>
+<main class="app-shell">
 
-        <div style="position: absolute; top: 20px; left: 20px; z-index: 101;">
-            <div style="color: white; font-family: 'Outfit', sans-serif;">
-                <span style="font-size: 0.8rem; color: #ccc;">Welcome to</span><br>
-                <strong style="font-size: 1.2rem;">Majmua Aamaal</strong>
+<div id="super-home-screen" class="modern-screen screen-animate hidden">
+    <header class="top-bar">
+        <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="7" y="7" width="18" height="18" rx="1"/>
+                    <rect x="7" y="7" width="18" height="18" rx="1" transform="rotate(45 16 16)"/>
+                    <circle cx="16" cy="16" r="3.5"/>
+                </svg>
+            </div>
+            <div>
+                <div class="brand-title">Majmua Aamaal</div>
+                <div class="brand-subtitle">مجموعہ اعمال</div>
             </div>
         </div>
-        
-        <div class="header-banner" style="margin-top: 80px;">
-            <h2 class="header-main-title">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</h2>
-            <h3 class="header-sub-title">اَلصَّلٰوةُ وَالسَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ</h3>
+        <div class="top-actions">
+            <button type="button" class="icon-btn" id="theme-quick-btn" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle theme">
+                <svg id="theme-quick-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+            </button>
+            <button type="button" class="icon-btn" onclick="showSettings()" aria-label="Settings" title="Settings">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+            </button>
         </div>
-        
+    </header>
+
+    <section class="header-banner">
+        <h2 class="header-main-title">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</h2>
+        <div class="ornament-divider" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+            </svg>
+        </div>
+        <h3 class="header-sub-title">اَلصَّلٰوةُ وَالسَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ</h3>
+    </section>
+
+    <p class="section-eyebrow">Collections</p>
+
+    <div class="cards-stack">
         <div class="modern-card" onclick="showInnerHome()">
-            <div class="card-icon-box"><img src="khatme qadirya shareef.jpg" alt="Khatme Qadirya" class="card-icon-img"></div>
+            <span class="card-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </span>
             <div class="card-text-content">
                 <h3>ختمِ قادریہ شریف</h3><p>Khatme Qadirya Shareef</p>
             </div>
+            <div class="card-icon-box"><img src="icon-khatme-qadirya.png" alt="Khatme Qadirya" class="card-icon-img"></div>
         </div>
 
         <div class="modern-card" onclick="showBenazeerHome()">
-            <div class="card-icon-box"><img src="be-nazeer amal.jpeg" alt="Be Nazeer Amal" class="card-icon-img"></div>
+            <span class="card-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </span>
             <div class="card-text-content">
                 <h3>بے نظیر عمل</h3><p>Be-Nazeer Amal</p>
             </div>
+            <div class="card-icon-box"><img src="icon-be-nazeer-amal.png" alt="Be Nazeer Amal" class="card-icon-img"></div>
         </div>
 
         <div class="modern-card" onclick="showAwkHome()">
-            <div class="card-icon-box"><img src="al-wazifatul karima.jpeg" alt="Al Wazifatul Karima" class="card-icon-img"></div>
+            <span class="card-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </span>
             <div class="card-text-content">
                 <h3>الوَظِيفَةُ الْكَرِيمَة</h3><p>Al-Wazifatul Karima</p>
             </div>
+            <div class="card-icon-box"><img src="icon-al-wazifatul-karima.png" alt="Al Wazifatul Karima" class="card-icon-img"></div>
         </div>
 
-        <div class="modern-card" onclick="alert('Shajra-e-Aaliyah will be available in the next update!')">
-            <div class="card-icon-box"><img src="shajra-e-aaliyah.jpg" alt="Shajra e Aaliyah" class="card-icon-img"></div>
+        <div class="modern-card" onclick="showToast('Shajra-e-Aaliyah will be available in the next update.')">
+            <span class="card-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </span>
             <div class="card-text-content">
                 <h3>شجرہ عالیہ</h3><p>Shajra-e-Aaliyah</p>
+                <span class="soon-pill">Coming Soon</span>
             </div>
+            <div class="card-icon-box"><img src="icon-shajra-e-aaliyah.png" alt="Shajra e Aaliyah" class="card-icon-img"></div>
         </div>
     </div>
 </div>
 
-<div class="modern-screen hidden" id="awk-home-screen">
-    <button class="back-btn-modern" onclick="showSuperHome()">&larr; Main Menu</button>
-    <div class="modern-body" style="padding-top: 80px;">
-        <div style="text-align: center; margin-bottom: 20px;">
-            <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 4rem; color: #fff; margin: 0; text-shadow: 0 4px 10px rgba(0,0,0,0.5);">الوَظِيفَةُ الْكَرِيمَة</h1>
-        </div>
-        <div class="awk-grid">
-            <div class="awk-card border-green" onclick="showAwkContent('awk-intro')">الوَظِيفَةُ الْكَرِيمَة</div>
-            <div class="awk-card border-blue" onclick="showAwkContent('awk-subh-sham')">صبح و شام</div>
-            <div class="awk-card border-yellow" onclick="showAwkContent('awk-sirf-subh')">صرف صبح</div>
-            <div class="awk-card border-blue" onclick="showAwkContent('awk-panjwaqta')">پنجوقتہ نماز کے بعد</div>
-            <div class="awk-card border-pink" onclick="showAwkContent('awk-fajr-asr')">فجر و عصر کے بعد</div>
-            <div class="awk-card border-orange" onclick="showAwkContent('awk-fajr')">فجر کے بعد</div>
-            <div class="awk-card border-grey" onclick="showAwkContent('awk-maghrib')">مغرب کے بعد</div>
-            <div class="awk-card border-teal" onclick="showAwkContent('awk-shab')">شب میں</div>
-            <div class="awk-card border-darkgreen" onclick="showAwkContent('awk-isha')">عشاء کے بعد</div>
-            <div class="awk-card border-darkred" onclick="showAwkContent('awk-sote-waqt')">سوتے وقت</div>
-            <div class="awk-card border-brown" onclick="showAwkContent('awk-uth-kar')">سونے سے اٹھ کر</div>
-            <div class="awk-card border-red" onclick="showAwkContent('awk-deegar')">دیگر</div>
-        </div>
+<div class="modern-screen screen-animate hidden" id="awk-home-screen">
+    <div class="screen-top-row">
+        <button class="back-btn-modern" onclick="showSuperHome()">&larr; Main Menu</button>
+    </div>
+    <div class="screen-hero-title">
+        <h1>الوَظِيفَةُ الْكَرِيمَة</h1>
+        <p>Al-Wazifatul Karima</p>
+    </div>
+    <div class="awk-grid">
+        <div class="awk-card border-green" onclick="showAwkContent('awk-intro')">الوَظِيفَةُ الْكَرِيمَة</div>
+        <div class="awk-card border-blue" onclick="showAwkContent('awk-subh-sham')">صبح و شام</div>
+        <div class="awk-card border-yellow" onclick="showAwkContent('awk-sirf-subh')">صرف صبح</div>
+        <div class="awk-card border-blue" onclick="showAwkContent('awk-panjwaqta')">پنجوقتہ نماز کے بعد</div>
+        <div class="awk-card border-pink" onclick="showAwkContent('awk-fajr-asr')">فجر و عصر کے بعد</div>
+        <div class="awk-card border-orange" onclick="showAwkContent('awk-fajr')">فجر کے بعد</div>
+        <div class="awk-card border-grey" onclick="showAwkContent('awk-maghrib')">مغرب کے بعد</div>
+        <div class="awk-card border-teal" onclick="showAwkContent('awk-shab')">شب میں</div>
+        <div class="awk-card border-darkgreen" onclick="showAwkContent('awk-isha')">عشاء کے بعد</div>
+        <div class="awk-card border-darkred" onclick="showAwkContent('awk-sote-waqt')">سوتے وقت</div>
+        <div class="awk-card border-brown" onclick="showAwkContent('awk-uth-kar')">سونے سے اٹھ کر</div>
+        <div class="awk-card border-red" onclick="showAwkContent('awk-deegar')">دیگر</div>
     </div>
 </div>
 
-<div class="glass-card fazail-container hidden" id="awk-content-screen" style="margin-top: 60px;">
-    <button class="back-btn-modern" onclick="showAwkHome()">&larr; Back</button>
-    <br><br>
-    
-    <div class="fazail-content" id="awk-dynamic-content" style="text-align: center;">
+<div class="glass-card fazail-container screen-animate hidden" id="awk-content-screen">
+    <div class="reader-toolbar" style="width:100%;">
+        <button class="back-btn-modern" onclick="showAwkHome()">&larr; Back</button>
+        <div class="font-controls">
+            <button type="button" class="tasbeeh-trigger-btn" onclick="toggleTasbeehDrawer()">Tasbeeh</button>
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(-0.1)" aria-label="Decrease text size">A-</button>
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(0.1)" aria-label="Increase text size">A+</button>
+        </div>
+    </div>
+
+    <div class="fazail-content" id="awk-dynamic-content" style="text-align: center; width: 100%;">
         
         <div id="awk-intro" class="awk-section hidden">
             <h2 class="section-heading">الوَظِيفَةُ الْكَرِيمَة</h2>
@@ -292,7 +1756,7 @@
                 <div class="arabic-text">حَامِدًا لِّمَنْ جَعَلَ الدُّعَاءَ عِبَادَةً بَلْ مُخَّ الْعِبَادَةِ وَ أَمَرَ بِادْعُونِي عِبَادَةَ وَالْزَمَةَ بِوَعْدِهِ الْإِجَابَة وَمَنْ دَعَا رَبَّهُ لَبَّيْكَ يَا عَبْدِي أَجَابَهُ...</div>
                 <div class="urdu-text">(حمد اس وجہ کریم کو جس نے ہمیں مولائے عالم والی اعظم محمد رسول اللہ صلی اللہ علیہ وسلم کے بندگانِ بارگاہ عالم پناہ میں کیا ، ہمارے ہاتھ میں حضور پرنورسید نا غوث الاعظم رضی اللہ کا دامن کرم دیا، اپنے اولیاء ہمارے مشائخ سلسلہ خصوصاً ہمارے آقا و مولا حضور سید نا اعلی حضرت کا سایہ رحمت ہم پر دراز کیا...)</div>
             </div>
-            <p style="color: #ccc; font-size: 1.2rem; text-align: right; margin-top: 20px;">یہ مبارک دعائیں اور اذکار و اشغال در مکنون کی طرح خاندان عالیہ میں مخزون تھے، برادران اہل سنت کے لئے شائع کرتے اور دعوے سے کہتے ہیں کہ ان کا عامل دین و دنیا کی نعمتوں سے مالا مال ہوگا، ہر بلا و آفت سے محفوظ رہے گا۔<br><br><span style="color: var(--gold);"><b>ضروری وضاحت:</b> آدھی رات ڈھلنے سے سورج کی کرن چمکنے تک صبح ہے۔ دوپہر ڈھلنے سے غروب آفتاب تک شام ہے۔</span></p>
+            <p class="text-muted-urdu" style="font-size: 1.2rem; text-align: right; margin-top: 20px;">یہ مبارک دعائیں اور اذکار و اشغال در مکنون کی طرح خاندان عالیہ میں مخزون تھے، برادران اہل سنت کے لئے شائع کرتے اور دعوے سے کہتے ہیں کہ ان کا عامل دین و دنیا کی نعمتوں سے مالا مال ہوگا، ہر بلا و آفت سے محفوظ رہے گا۔<br><br><span style="color: var(--gold);"><b>ضروری وضاحت:</b> آدھی رات ڈھلنے سے سورج کی کرن چمکنے تک صبح ہے۔ دوپہر ڈھلنے سے غروب آفتاب تک شام ہے۔</span></p>
         </div>
 
         <div id="awk-subh-sham" class="awk-section hidden">
@@ -477,13 +1941,13 @@
                 <div class="urdu-text">(فائدہ: ہر غم و پریشانی سے بچے۔ فقیر اس کے بعد اتناز ائد کرتا ہے ۔ وَعَنْ أَهْلِ السُّنَّةِ)</div>
             </div>
             <div class="verse-block">
-                <h3 style="color: #fff; font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2.5rem; margin-bottom: 10px;">(۵) پنج گنج قادریہ</h3>
-                <div style="font-family: 'Al Qalam Quran', serif; font-size: 2rem; color: #38ef7d; line-height: 2.0; display: inline-block; text-align: right;">
-                    يَا عَزِيزُ يَا اللَّهُ <span style="color:#aaa; font-size: 1.2rem; font-family: 'Jameel Noori Nastaleeq', serif;">(بعد نماز فجر)</span><br>
-                    يَا كَرِيمُ يَا الله <span style="color:#aaa; font-size: 1.2rem; font-family: 'Jameel Noori Nastaleeq', serif;">(بعد نماز ظہر)</span><br>
-                    يَا جَبَّارُ يَا الله <span style="color:#aaa; font-size: 1.2rem; font-family: 'Jameel Noori Nastaleeq', serif;">(بعد نماز عصر)</span><br>
-                    يَا سَتَّارُ يَا الله <span style="color:#aaa; font-size: 1.2rem; font-family: 'Jameel Noori Nastaleeq', serif;">(بعد نماز مغرب)</span><br>
-                    يَا غَفَّارُ يَا اللهُ <span style="color:#aaa; font-size: 1.2rem; font-family: 'Jameel Noori Nastaleeq', serif;">(بعد نماز عشاء)</span>
+                <h3 class="panj-ganj-title">(۵) پنج گنج قادریہ</h3>
+                <div class="panj-ganj-list">
+                    يَا عَزِيزُ يَا اللَّهُ <span class="panj-ganj-note">(بعد نماز فجر)</span><br>
+                    يَا كَرِيمُ يَا الله <span class="panj-ganj-note">(بعد نماز ظہر)</span><br>
+                    يَا جَبَّارُ يَا الله <span class="panj-ganj-note">(بعد نماز عصر)</span><br>
+                    يَا سَتَّارُ يَا الله <span class="panj-ganj-note">(بعد نماز مغرب)</span><br>
+                    يَا غَفَّارُ يَا اللهُ <span class="panj-ganj-note">(بعد نماز عشاء)</span>
                 </div>
                 <div class="urdu-text" style="margin-top: 10px;">(فائدہ: برکات بیشمار ہیں)</div>
             </div>
@@ -491,7 +1955,7 @@
 
         <div id="awk-fajr-asr" class="awk-section hidden">
             <h2 class="section-heading">نماز صبح و عصر کے بعد</h2>
-            <p style="color: #ccc; font-size: 1.2rem; text-align: right;">بغیر پاؤں بدلے اور بغیر کلام کئے:</p>
+            <p class="text-muted-urdu" style="font-size: 1.2rem; text-align: right;">بغیر پاؤں بدلے اور بغیر کلام کئے:</p>
             <div class="verse-block">
                 <p style="color: var(--gold); margin-bottom: 5px;">(۱) دس دس بار:</p>
                 <div class="arabic-text">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ بِيَدِهِ الْخَيْرُ يُحْيِ وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ *</div>
@@ -583,15 +2047,15 @@
             </div>
             <div class="verse-block">
                 <p style="color: var(--gold); margin-bottom: 5px;">(۳) الحمد و قل ایک ایک بار:</p>
-                <h3 style="color: #fff; font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2rem;">سوره فاتحه</h3>
+                <h3 class="surah-mini-title">سوره فاتحه</h3>
                 <div class="arabic-text">بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ<br>الْحَمْدُ لِلَّهِ رَبِّ الْعَلَمِينَ الرَّحْمَنِ الرَّحِيمِ مُلِكِ يَوْمِ الدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ  اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ  صِرْطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</div>
-                <h3 style="color: #fff; font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2rem;">سوره کافرون</h3>
+                <h3 class="surah-mini-title">سوره کافرون</h3>
                 <div class="arabic-text">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ<br>قُلْ يَأَيُّهَا الْكَفِرُونَ  لَا أَعْبُدُ مَا تَعْبُدُونَ ﴿٢﴾ وَلَا أَنْتُمْ عَبدُونَ مَا اعْبُدُ  وَلَا أَنَا عَابِدُ مَا عَبَدُتُمْ ﴾ وَلَا أَنْتُمْ عَبدُونَ مَا أَعْبُدُ لَكُمْ دِينَكُمْ وَلِيَ دِينِ</div>
-                <h3 style="color: #fff; font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2rem;">سوره اخلاص</h3>
+                <h3 class="surah-mini-title">سوره اخلاص</h3>
                 <div class="arabic-text">بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ<br>قُلْ هُوَ اللهُ أَحَدٌ وَ اللهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِنَا وَلَمْ يُولَدُ ﴿٣﴾ وَلَمْ يَكُنْ لَّهُ كُفُوًا أَحَدٌ</div>
-                <h3 style="color: #fff; font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2rem;">سوره فلق</h3>
+                <h3 class="surah-mini-title">سوره فلق</h3>
                 <div class="arabic-text">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ<br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَ مِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ  وَ مِنْ شَرِّ النَّفْتِ فِي الْعُقَدِ ﴿ وَ مِنْ شَرِّ حَاسِدٍ إِذَا حَسَده</div>
-                <h3 style="color: #fff; font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2rem;">سوره ناس</h3>
+                <h3 class="surah-mini-title">سوره ناس</h3>
                 <div class="arabic-text">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ<br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَهِ النَّاسِ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ</div>
             </div>
             <div class="verse-block">
@@ -666,37 +2130,44 @@
     </div>
 </div>
 
-<div class="modern-screen hidden" id="benazeer-home-screen">
-    <button class="back-btn-modern" onclick="showSuperHome()">&larr; Main Menu</button>
-    <div class="modern-body" style="padding-top: 80px;">
-        <div class="benazeer-title-container">
-            <h1 class="benazeer-main-title">بے نظیر عمل</h1>
+<div class="modern-screen screen-animate hidden" id="benazeer-home-screen">
+    <div class="screen-top-row">
+        <button class="back-btn-modern" onclick="showSuperHome()">&larr; Main Menu</button>
+    </div>
+    <div class="benazeer-title-container">
+        <h1 class="benazeer-main-title">بے نظیر عمل</h1>
+        <p style="font-size: 0.85rem; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; margin: 4px 0 0;">Be-Nazeer Amal</p>
+    </div>
+    <div class="bn-btn-container">
+        <div class="bn-btn" onclick="showBenazeerBarkaat()">
+            <div class="bn-btn-num-box">۱</div>
+            <div class="bn-btn-text-box">برکاتِ بے نظیر</div>
         </div>
-        <div class="bn-btn-container">
-            <div class="bn-btn" onclick="showBenazeerBarkaat()">
-                <div class="bn-btn-num-box">۱</div>
-                <div class="bn-btn-text-box bn-color-1">برکاتِ بے نظیر</div>
-            </div>
-            <div class="bn-btn" onclick="showBenazeerMain()">
-                <div class="bn-btn-num-box">۲</div>
-                <div class="bn-btn-text-box bn-color-2">بے نظیر عمل</div>
-            </div>
+        <div class="bn-btn" onclick="showBenazeerMain()">
+            <div class="bn-btn-num-box">۲</div>
+            <div class="bn-btn-text-box">بے نظیر عمل</div>
         </div>
     </div>
 </div>
 
-<div class="glass-card fazail-container hidden" id="benazeer-barkaat-screen" style="margin-top: 60px;">
-    <button class="back-btn-modern" onclick="showBenazeerHome()">&larr; Back</button>
-    <br><br>
-    <div class="fazail-content" style="margin-top: 10px;">
-        <h2 style="font-family: 'Al Qalam Quran', serif; text-align: center; color: var(--danger); font-size: 2.2rem; margin-bottom: 0;">لَا يَرُدُّ الْقَضَاءَ إِلَّا الدُّعَاءُ (مشکوة)</h2>
-        <p style="text-align: center; color: #ccc; font-size: 1.1rem; margin-top: 5px; font-family: 'Jameel Noori Nastaleeq', serif;">(دعا کے سوا کوئی چیز تقدیر کو نہیں پھیر سکتی)</p>
+<div class="glass-card fazail-container screen-animate hidden" id="benazeer-barkaat-screen">
+    <div class="reader-toolbar" style="width:100%;">
+        <button class="back-btn-modern" onclick="showBenazeerHome()">&larr; Back</button>
+        <div class="font-controls">
+            <button type="button" class="tasbeeh-trigger-btn" onclick="toggleTasbeehDrawer()">Tasbeeh</button>
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(-0.1)" aria-label="Decrease text size">A-</button>
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(0.1)" aria-label="Increase text size">A+</button>
+        </div>
+    </div>
+    <div class="fazail-content" style="margin-top: 4px; width: 100%;">
+        <h2 style="font-family: 'Al Qalam Quran', serif; text-align: center; color: var(--danger); font-size: 2rem; margin: 0;">لَا يَرُدُّ الْقَضَاءَ إِلَّا الدُّعَاءُ (مشکوة)</h2>
+        <p class="text-muted-urdu" style="text-align: center; font-size: 1.15rem; margin-top: 4px; font-family: 'Jameel Noori Nastaleeq', serif;">(دعا کے سوا کوئی چیز تقدیر کو نہیں پھیر سکتی)</p>
         
-        <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; text-align: center; color: #fff; font-size: 4.5rem; margin: 15px 0;">بے نظیر عمل</h1>
+        <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; text-align: center; color: var(--text-main); font-size: 3.6rem; font-weight: normal; margin: 12px 0;">بے نظیر عمل</h1>
         
-        <p style="text-align: center; color: var(--gold); font-size: 1.2rem; margin-top: -15px;">از افادات مبارکہ<br>تاجدار اہلسنت، شہزادہ اعلیٰ حضرت مفتی اعظم ہند<br>حضرت علامہ شاہ مصطفی رضا قادری نوری علیہ الرحمة والرضوان</p>
+        <p style="text-align: center; color: var(--gold); font-size: 1.2rem; margin-top: -10px;">از افادات مبارکہ<br>تاجدار اہلسنت، شہزادہ اعلیٰ حضرت مفتی اعظم ہند<br>حضرت علامہ شاہ مصطفی رضا قادری نوری علیہ الرحمة والرضوان</p>
         
-        <p style="text-align: center; font-size: 1rem; color: #aaa; margin-bottom: 30px;">(پیش کش: مركز الدراسات الاسلامیہ جامعۃ الرضا، بریلی شریف)</p>
+        <p class="text-subtle-urdu" style="text-align: center; font-size: 1rem; margin-bottom: 28px;">(پیش کش: مركز الدراسات الاسلامیہ جامعۃ الرضا، بریلی شریف)</p>
         
         <p>یہ دعا تاجدار اہلسنت ، شہزادہ اعلیٰ حضرت آقائے نعمت حضرت سیدی الحاج علامہ محمد مصطفی رضا قادری رضوی نوری سر کار مفتی اعظم ہند علیہ الرحمۃ والرضوان (بریلی شریف) نے تقسیم ہند کے موقع پر اسی طرح شائع فرمائی تھی جو آج بھی کار آمد و مفید ہے۔</p>
         
@@ -717,11 +2188,17 @@
     </div>
 </div>
 
-<div class="glass-card fazail-container hidden" id="benazeer-main-screen" style="margin-top: 60px;">
-    <button class="back-btn-modern" onclick="showBenazeerHome()">&larr; Back</button>
-    <br><br>
+<div class="glass-card fazail-container screen-animate hidden" id="benazeer-main-screen">
+    <div class="reader-toolbar" style="width:100%;">
+        <button class="back-btn-modern" onclick="showBenazeerHome()">&larr; Back</button>
+        <div class="font-controls">
+            <button type="button" class="tasbeeh-trigger-btn" onclick="toggleTasbeehDrawer()">Tasbeeh</button>
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(-0.1)" aria-label="Decrease text size">A-</button>
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(0.1)" aria-label="Increase text size">A+</button>
+        </div>
+    </div>
     
-    <div class="fazail-content" style="text-align: center;">
+    <div class="fazail-content" style="text-align: center; width: 100%;">
         <div style="margin-bottom: 30px;">
             <p style="color: var(--gold); font-size: 1.2rem; margin-bottom: 10px;">اول و آخر تین بار یہ درود شریف پڑھیں</p>
             <div class="verse-block">
@@ -839,8 +2316,8 @@
             <div class="arabic-text">وَيَا حَيُّ وَيَا قَيُّومُ وَيَا فَرْدُ وَيَا حَكَمُ وَيَا عَدْلُ وَيَا قُدُّوسُ وَيَا وَدُودُ وَيَا هَادِي وَيَا أَكْرَمَ الْأَكْرَمِينَ. آمین</div>
         </div>
 
-        <h3 class="fazail-h" style="text-align: center; border-bottom: none; margin-top: 40px;">نقشِ بے نظیر (تعویذ)</h3>
-        <p style="font-size: 1.1rem; color: #ccc;">یہ دعا روزانہ صبح و شام پڑھیں دعا اور مندرجہ ذیل تعویذ گلے میں ڈالیں یا بازو پر باندھیں ۔ ہر کام و مقصد کے لئے آزمودہ اور دفع آفت و پریشانی و حفاظت دشمن کے واسطے مجرب ہے۔ گھر کے ہر فرد کو لکھ کر پہنائیں، بہت ہی نفع بخش و مفید ثابت ہوگا۔<br><br><span style="color: var(--gold); font-size: 0.9rem;">صبح سے مراد آدھی رات ڈھلنے سے طلوع آفتاب تک اور شام سے مراد زوال سے غروب آفتاب تک ہے۔</span></p>
+        <h3 class="fazail-h" style="text-align: center; margin-top: 36px;">نقشِ بے نظیر (تعویذ)</h3>
+        <p class="text-muted-urdu" style="font-size: 1.15rem;">یہ دعا روزانہ صبح و شام پڑھیں دعا اور مندرجہ ذیل تعویذ گلے میں ڈالیں یا بازو پر باندھیں ۔ ہر کام و مقصد کے لئے آزمودہ اور دفع آفت و پریشانی و حفاظت دشمن کے واسطے مجرب ہے۔ گھر کے ہر فرد کو لکھ کر پہنائیں، بہت ہی نفع بخش و مفید ثابت ہوگا۔<br><br><span style="color: var(--gold); font-size: 1rem;">صبح سے مراد آدھی رات ڈھلنے سے طلوع آفتاب تک اور شام سے مراد زوال سے غروب آفتاب تک ہے۔</span></p>
 
         <div class="taweez-container">
             <div class="taweez-top-num">۹۲۷۸۶</div>
@@ -877,15 +2354,16 @@
     </div>
 </div>
 
-<div class="glass-card hidden" id="inner-home-screen" style="margin-top: 60px;">
-    <button class="back-btn-modern" onclick="showSuperHome()">&larr; Main Menu</button>
-    <br><br>
-    <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 3.5rem; margin-bottom: 5px; color: var(--gold); text-transform: none; letter-spacing: normal;">ختمِ قادریہ</h1>
-    <p style="color:#ccc; margin-bottom:30px;">Live Global Zikr Application</p>
+<div class="glass-card screen-animate hidden" id="inner-home-screen">
+    <div class="screen-top-row">
+        <button class="back-btn-modern" onclick="showSuperHome()">&larr; Main Menu</button>
+    </div>
+    <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 3.3rem; font-weight: normal; margin: 0 0 2px; color: var(--gold);">ختمِ قادریہ</h1>
+    <p class="panel-subheading">Live Global Zikr Application</p>
 
     <div class="home-card-inner" onclick="showFazail()">
         <div class="card-title-urdu-inner">فضائل و برکات</div>
-        <div class="card-title-eng-inner">Fazail & Method</div>
+        <div class="card-title-eng-inner">Fazail &amp; Method</div>
     </div>
 
     <div class="home-card-inner" onclick="showLandingScreen()">
@@ -894,10 +2372,16 @@
     </div>
 </div>
 
-<div class="glass-card fazail-container hidden" id="fazail-screen" style="margin-top: 60px;">
-    <button class="back-btn-modern" onclick="showInnerHome()">&larr; Back</button>
-    <br><br>
-    <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 3rem; margin-bottom: 10px; text-transform: none; letter-spacing: normal;">فضائل و برکات</h1>
+<div class="glass-card fazail-container screen-animate hidden" id="fazail-screen">
+    <div class="reader-toolbar" style="width:100%;">
+        <button class="back-btn-modern" onclick="showInnerHome()">&larr; Back</button>
+        <div class="font-controls">
+            <button type="button" class="tasbeeh-trigger-btn" onclick="toggleTasbeehDrawer()">Tasbeeh</button>
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(-0.1)" aria-label="Decrease text size">A-</button>
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(0.1)" aria-label="Increase text size">A+</button>
+        </div>
+    </div>
+    <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2.9rem; font-weight: normal; margin: 0 0 12px; color: var(--gold);">فضائل و برکات</h1>
     <div class="fazail-content">
         <p>بلاشبہ جس کام کی نسبت کاملین کی طرف ہو اس کو مقبولیت حاصل ہوتی ہے۔ معاملات و معمولات کا دارو مدار اللہ رب العزت کے فضل و کرم ہی پر ہوتا ہے۔ بلاشبہ ختم قادریہ شریف کی نسبت حضور غوث پاک رضی اللہ تعالیٰ عنہ کی طرف ہے، صدیوں سے صالحین کے معمولات میں شامل رہا ہے اور اس کی بے شمار برکتیں ہیں جن میں چند کا تذکرہ کیا جارہا ہے جن کا مشائخ کرام نے اپنی کتابوں میں ذکر فرمایا ہے، اس ورد سے بے نمازیوں کو توبہ کی توفیق نصیب ہو گئی۔ جو نماز تو پڑھتے تھے مگر جماعت سے نہیں، اس ورد کی برکت سے باجماعت نماز کے پابند ہو گئے، اللہ تعالیٰ کی ذات پر توکل اور اعتماد کی توفیق حاصل ہو گئی، نماز تہجد کے پابند ہو گئے، اس کی برکت سے سالہا سال کا لاپتہ شخص مل گیا، آپریشن والے امراض سے شفا نصیب ہو گئی۔ اس کی برکت سے رشتوں کی رکاوٹیں دور ہو جاتی ہیں، روزی میں برکت اور حصول میں آسانی فراہم ہو جاتی ہے، اثرات بد یعنی سحر، آسیب، جادو، ٹونا اور بد نظری کا خاتمہ ہو جاتا ہے۔ حرام روزی سے تائب ہو جاتے ہیں، نیز سودی کاروبار سے نجات حاصل ہو جاتی ہے۔ مسلسل تین ختم شریف میں شریک ہونے والے پڑھنے والے پر بارگاہِ غوثیت سے بے شمار فیوض و برکات کا نزول ہوتا ہے۔ الغرض بیماریوں سے شفا پانے، بلاؤں کو دور کرنے، مشکلوں کے آسان ہونے، قیدیوں کی رہائی کے لئے، قرض سے چھٹکارہ پانے، ہر طرح کی بلا و آفت کے دفعیہ کے لئے ورد کیا جائے۔</p>
         <div class="fazail-h">پڑھنے کا طریقہ:</div>
@@ -905,38 +2389,56 @@
     </div>
 </div>
 
-<div class="glass-card hidden" id="landing-screen" style="margin-top: 60px;">
-    <button class="back-btn-modern" onclick="showInnerHome()">&larr; Back</button>
-    <br><br>
-    <h1>Session Options</h1>
-    <button class="home-btn primary" onclick="showCreateScreen()">CREATE GROUP</button>
-    <button class="home-btn" onclick="showJoinScreen()">JOIN GROUP</button>
-    <button class="home-btn solo" onclick="startSoloMode()">👤 SOLO MODE</button>
+<div class="glass-card screen-animate hidden" id="landing-screen">
+    <div class="screen-top-row">
+        <button class="back-btn-modern" onclick="showInnerHome()">&larr; Back</button>
+    </div>
+    <h1 class="panel-heading">Session Options</h1>
+    <p class="panel-subheading">Recite individually or gather with others in real time</p>
+    <button class="home-btn primary" onclick="showCreateScreen()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Create Group
+    </button>
+    <button class="home-btn" onclick="showJoinScreen()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Join Group
+    </button>
+    <button class="home-btn solo" onclick="startSoloMode()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Solo Mode
+    </button>
 </div>
 
-<div class="glass-card hidden" id="create-screen">
-    <button class="back-btn-modern" onclick="showLandingScreen()">&larr; Back</button>
-    <br><br>
-    <h1 style="font-family: 'Outfit', sans-serif; color: white;">Create Group</h1>
+<div class="glass-card screen-animate hidden" id="create-screen">
+    <div class="screen-top-row">
+        <button class="back-btn-modern" onclick="showLandingScreen()">&larr; Back</button>
+    </div>
+    <h1 class="panel-heading">Create Group</h1>
+    <p class="panel-subheading">Start a synchronized Khatm session</p>
     <input type="text" id="create-name" class="input-field" placeholder="Group Name" />
     <input type="password" id="create-pass" class="input-field" placeholder="Set Password (Optional)" />
-    <button class="home-btn primary" onclick="createSession()">START SESSION</button>
+    <button class="home-btn primary" onclick="createSession()">Start Session</button>
 </div>
 
-<div class="glass-card hidden" id="join-screen">
-    <button class="back-btn-modern" onclick="showLandingScreen()">&larr; Back</button>
-    <br><br>
-    <h1 style="font-family: 'Outfit', sans-serif; color: white;">Join Group</h1>
+<div class="glass-card screen-animate hidden" id="join-screen">
+    <div class="screen-top-row">
+        <button class="back-btn-modern" onclick="showLandingScreen()">&larr; Back</button>
+    </div>
+    <h1 class="panel-heading">Join Group</h1>
+    <p class="panel-subheading">Select an active session to join</p>
     <input type="text" id="search-input" class="input-field" placeholder="Search Groups..." onkeyup="filterSessions()" />
     <div id="sessions-list" class="session-list">
-        <div style="color:#666;">Searching for active sessions...</div>
+        <div style="color: var(--text-muted); font-size: 0.9rem; padding: 12px 0;">Searching for active sessions...</div>
     </div>
 </div>
 
-<div class="glass-card hidden" id="app-screen">
+<div class="glass-card screen-animate hidden" id="app-screen">
     <div id="connection-status" class="status-online"></div>
-    <div style="font-size:0.8rem; color:#aaa; margin-bottom:10px;" id="session-title-display"></div>
-    <h1>Khatme Qadirya</h1>
+    <div class="session-meta-bar">
+        <div id="session-title-display"></div>
+        <div id="live-visitor-badge" class="hidden"><span class="live-dot"></span><span class="live-text"><span id="live-count">1</span> Online</span></div>
+    </div>
+    <p class="app-khatm-label">Khatme Qadirya</p>
     <div class="zikr-header">
         <div class="zikr-badge" id="zikr-num">1</div>
         <div class="title-box">
@@ -949,55 +2451,150 @@
         <div id="roman-body">...</div>
         <div id="links-container"></div>
     </div>
-    <div class="progress-container" id="progress-wrapper">
-        <svg class="progress-ring" width="160" height="160">
-            <circle class="progress-ring__bg" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
-            <circle class="progress-ring__circle" stroke="#FFD700" stroke-width="8" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"/>
-        </svg>
-        <div class="counter-text" id="count-display">0</div>
-        <div class="target-label" id="target-display">Target: 111</div>
+    <div class="zikr-counter-row" id="zikr-counter-row">
+        <div class="progress-container" id="progress-wrapper">
+            <svg class="progress-ring" width="140" height="140" viewBox="0 0 140 140">
+                <circle class="progress-ring__bg" stroke-width="7" fill="transparent" r="60" cx="70" cy="70"/>
+                <circle class="progress-ring__circle" stroke-width="7" stroke-linecap="round" fill="transparent" r="60" cx="70" cy="70"/>
+            </svg>
+            <div class="counter-text" id="count-display">0</div>
+            <div class="target-label" id="target-display">Target: 111</div>
+        </div>
+        <button type="button" id="tap-btn" class="tasbeeh-pad pulsing" onclick="handleUserTap()" aria-label="Tap Tasbeeh bead to count">
+            <div class="tasbeeh-stage compact" id="main-tasbeeh-stage">
+                <div class="tasbeeh-cord"></div>
+                <div class="tasbeeh-top-stack">
+                    <div class="tasbeeh-bead top-1"></div>
+                    <div class="tasbeeh-silver-spacer" style="top: 9px;"></div>
+                    <div class="tasbeeh-bead top-2"></div>
+                    <div class="tasbeeh-silver-spacer" style="top: 37px;"></div>
+                    <div class="tasbeeh-bead active-bead" id="main-active-bead"></div>
+                </div>
+                <svg class="tasbeeh-guide-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>
+                </svg>
+                <div class="tasbeeh-bottom-stack">
+                    <div class="tasbeeh-silver-spacer" style="bottom: 42px;"></div>
+                    <div class="tasbeeh-bead bottom-1"></div>
+                    <div class="tasbeeh-bead bottom-2"></div>
+                </div>
+                <svg class="tasbeeh-charm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M16 14.5A5.5 5.5 0 0 1 9.5 6a5.5 5.5 0 1 0 6.5 8.5z"/>
+                    <circle cx="15" cy="8" r="1" fill="currentColor"/>
+                </svg>
+            </div>
+            <span class="tasbeeh-hint" id="tap-btn-label">Tap bead</span>
+        </button>
     </div>
     <div id="reading-container">
         <div class="reading-text" id="reading-content"></div>
     </div>
-    <button id="tap-btn" class="pulsing" onclick="handleUserTap()">TAP</button>
     <div id="status-msg"></div>
 
-    <div id="admin-panel" style="display:none; margin-top: 20px; width: 100%; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+    <div id="admin-panel" style="display:none; margin-top: 20px; width: 100%; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
         <div class="admin-controls">
             <div class="admin-btn-row">
-                <button class="admin-btn" style="color:#ff6b6b" onclick="showModal('reset')">Reset</button>
-                <button class="admin-btn" style="color:#4ecdc4" onclick="showModal('next')">Next >></button>
+                <button class="admin-btn" style="color: var(--danger);" onclick="showModal('reset')">Reset</button>
+                <button class="admin-btn" style="color: var(--emerald);" onclick="showModal('next')">Next &raquo;</button>
             </div>
             <div class="admin-btn-row">
                 <button class="admin-btn btn-restart" onclick="showModal('restart')">Restart</button>
                 <button class="admin-btn btn-end" onclick="showModal('end')">End</button>
             </div>
-            <button class="admin-btn btn-share" onclick="shareSession()">🔗 Share Link</button>
+            <button class="admin-btn btn-share" onclick="shareSession()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                Share Link
+            </button>
         </div>
     </div>
 
-    <div id="user-panel" style="display:none; margin-top: 20px; width: 100%; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+    <div id="user-panel" style="display:none; margin-top: 20px; width: 100%; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
         <div class="admin-controls">
-            <button class="admin-btn btn-end" onclick="showModal('leave')" style="background: #e15f41 !important; color: white !important; width: 100%; padding: 15px; border-radius: 10px; font-size: 1.1rem;">🚪 Leave Zikr</button>
+            <button class="admin-btn btn-end" onclick="showModal('leave')" style="width: 100%; padding: 13px; font-size: 0.96rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Leave Zikr
+            </button>
         </div>
+    </div>
+</div>
+
+</main>
+
+<div id="app-toast" role="status" aria-live="polite"></div>
+
+<div id="tasbeeh-drawer" class="hidden" aria-label="Personal Tasbeeh Counter">
+    <div class="drawer-row">
+        <div class="drawer-tracker-col">
+            <div class="drawer-top-head">
+                <span class="drawer-title-label">Tasbeeh</span>
+                <button type="button" class="drawer-mini-btn" onclick="closeTasbeehDrawer()" aria-label="Close Tasbeeh">✕</button>
+            </div>
+            <div class="drawer-count-pill">
+                <strong id="drawer-count-display">0</strong>
+                <span id="drawer-target-label"></span>
+            </div>
+            <div class="drawer-actions">
+                <button type="button" class="drawer-mini-btn" onclick="cycleDrawerTarget()" id="drawer-target-btn">Target: ∞</button>
+                <button type="button" class="drawer-mini-btn" onclick="resetDrawerCount()">Reset</button>
+            </div>
+        </div>
+        <button type="button" class="drawer-bead-btn" onclick="handleDrawerTap()" aria-label="Tap bead to count">
+            <div class="tasbeeh-stage compact" id="drawer-tasbeeh-stage">
+                <div class="tasbeeh-cord"></div>
+                <div class="tasbeeh-top-stack">
+                    <div class="tasbeeh-bead top-1"></div>
+                    <div class="tasbeeh-silver-spacer" style="top: 9px;"></div>
+                    <div class="tasbeeh-bead top-2"></div>
+                    <div class="tasbeeh-silver-spacer" style="top: 37px;"></div>
+                    <div class="tasbeeh-bead active-bead" id="drawer-active-bead"></div>
+                </div>
+                <svg class="tasbeeh-guide-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>
+                </svg>
+                <div class="tasbeeh-bottom-stack">
+                    <div class="tasbeeh-silver-spacer" style="bottom: 42px;"></div>
+                    <div class="tasbeeh-bead bottom-1"></div>
+                    <div class="tasbeeh-bead bottom-2"></div>
+                </div>
+                <svg class="tasbeeh-charm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M16 14.5A5.5 5.5 0 0 1 9.5 6a5.5 5.5 0 1 0 6.5 8.5z"/>
+                    <circle cx="15" cy="8" r="1" fill="currentColor"/>
+                </svg>
+            </div>
+            <span class="tasbeeh-hint" style="font-size:0.72rem;">Tap bead</span>
+        </button>
     </div>
 </div>
 
 <div id="settings-modal" class="modal-overlay" style="display: none;">
     <div class="modal-content">
-        <h3 style="color:var(--gold); margin-top:0;">Settings</h3>
+        <h3 class="modal-title">Settings</h3>
         <div class="toggle-row">
-            <span class="toggle-label">Vibration</span>
-            <button id="vib-toggle-btn" class="modal-btn" onclick="toggleVibration()" style="background:#38ef7d; width:80px;">ON</button>
+            <span class="toggle-label">Appearance<span class="toggle-sub">Minimal Forest or Soft Mint</span></span>
+            <div class="seg-group">
+                <button type="button" class="seg-btn" id="theme-dark-btn" onclick="setTheme('dark')">Night</button>
+                <button type="button" class="seg-btn" id="theme-light-btn" onclick="setTheme('light')">Day</button>
+            </div>
         </div>
-        <button class="home-btn" onclick="document.getElementById('settings-modal').style.display='none'" style="margin-top:20px;">Close</button>
+        <div class="toggle-row">
+            <span class="toggle-label">Text Size<span class="toggle-sub">Arabic &amp; Urdu reading scale</span></span>
+            <div class="seg-group">
+                <button type="button" class="seg-btn" id="size-sm-btn" onclick="setTextScale(0.9)">S</button>
+                <button type="button" class="seg-btn" id="size-md-btn" onclick="setTextScale(1)">M</button>
+                <button type="button" class="seg-btn" id="size-lg-btn" onclick="setTextScale(1.2)">L</button>
+            </div>
+        </div>
+        <div class="toggle-row">
+            <span class="toggle-label">Vibration<span class="toggle-sub">Haptic feedback on tap</span></span>
+            <button id="vib-toggle-btn" class="modal-btn" onclick="toggleVibration()" style="flex: 0 0 auto; width: 72px; color: var(--on-accent);">ON</button>
+        </div>
+        <button class="home-btn" onclick="document.getElementById('settings-modal').style.display='none'" style="margin-top: 18px;">Close</button>
     </div>
 </div>
 
 <div id="custom-modal" class="modal-overlay" style="display: none;">
     <div class="modal-content">
-        <h3 id="modal-text" style="color:white; margin-top:0;">Confirm?</h3>
+        <h3 id="modal-text" class="modal-title" style="color: var(--text-main);">Confirm?</h3>
         <div class="modal-buttons">
             <button class="modal-btn modal-cancel" onclick="closeModal()">Cancel</button>
             <button class="modal-btn modal-confirm" id="modal-confirm-btn">Yes</button>
@@ -1007,8 +2604,8 @@
 
 <div id="password-modal" class="modal-overlay" style="display: none;">
     <div class="modal-content">
-        <h3 style="color:white; margin-top:0;">Enter Password</h3>
-        <input type="password" id="join-pass-input" class="input-field" style="width:90%; font-size:1rem;" />
+        <h3 class="modal-title" style="color: var(--text-main);">Enter Password</h3>
+        <input type="password" id="join-pass-input" class="input-field" placeholder="Leave blank if none" style="width:100%; font-size:1rem;" />
         <div class="modal-buttons">
             <button class="modal-btn modal-cancel" onclick="closePassModal()">Cancel</button>
             <button class="modal-btn modal-confirm" onclick="submitJoin()">Join</button>
@@ -1046,6 +2643,9 @@
     let availableSessions = [];
     let selectedSessionIdForJoin = null;
     let vibrationEnabled = localStorage.getItem('vib') !== 'false';
+    let currentTheme = localStorage.getItem('ma_theme') || 'dark';
+    let currentTextScale = parseFloat(localStorage.getItem('ma_text_scale')) || 1;
+    let toastTimer = null;
 
     // UI Elements
     const liveCountElement = document.getElementById('live-count');
@@ -1073,19 +2673,99 @@
     const userPanel = document.getElementById('user-panel');
 
     const circle = document.querySelector('.progress-ring__circle');
-    const radius = circle && circle.r ? circle.r.baseVal.value : 70;
+    const radius = circle && circle.r ? circle.r.baseVal.value : 76;
     const circumference = radius * 2 * Math.PI;
     if(circle) { circle.style.strokeDasharray = `${circumference} ${circumference}`; circle.style.strokeDashoffset = circumference; }
 
+    function applyTheme(theme) {
+        currentTheme = theme === 'light' ? 'light' : 'dark';
+        if (currentTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#DAF1DE' : '#051F20');
+        const darkBtn = document.getElementById('theme-dark-btn');
+        const lightBtn = document.getElementById('theme-light-btn');
+        if (darkBtn) darkBtn.classList.toggle('active', currentTheme === 'dark');
+        if (lightBtn) lightBtn.classList.toggle('active', currentTheme === 'light');
+        const quickIcon = document.getElementById('theme-quick-icon');
+        if (quickIcon) {
+            quickIcon.innerHTML = currentTheme === 'light'
+                ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+                : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+        }
+    }
+
+    function setTheme(theme) {
+        localStorage.setItem('ma_theme', theme);
+        applyTheme(theme);
+    }
+
+    function toggleTheme() {
+        setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    }
+
+    function applyTextScale(scale) {
+        currentTextScale = Math.min(1.4, Math.max(0.8, Number(scale) || 1));
+        document.documentElement.style.setProperty('--arabic-scale', currentTextScale);
+        document.documentElement.style.setProperty('--urdu-scale', currentTextScale);
+        const smBtn = document.getElementById('size-sm-btn');
+        const mdBtn = document.getElementById('size-md-btn');
+        const lgBtn = document.getElementById('size-lg-btn');
+        if (smBtn) smBtn.classList.toggle('active', currentTextScale < 0.95);
+        if (mdBtn) mdBtn.classList.toggle('active', currentTextScale >= 0.95 && currentTextScale <= 1.05);
+        if (lgBtn) lgBtn.classList.toggle('active', currentTextScale > 1.05);
+    }
+
+    function setTextScale(scale) {
+        localStorage.setItem('ma_text_scale', String(scale));
+        applyTextScale(scale);
+    }
+
+    function adjustTextScale(delta) {
+        const next = Math.round((currentTextScale + delta) * 10) / 10;
+        setTextScale(Math.min(1.4, Math.max(0.8, next)));
+        showToast(`Text size: ${Math.round(currentTextScale * 100)}%`);
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('app-toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    applyTheme(currentTheme);
+    applyTextScale(currentTextScale);
+
     document.addEventListener('DOMContentLoaded', () => {
         updateVibBtn();
+        applyTheme(currentTheme);
+        applyTextScale(currentTextScale);
         
         // Loader Logic
         setTimeout(() => {
             const loader = document.getElementById('global-loader');
-            loader.classList.add('fade-out');
-            setTimeout(() => loader.style.display = 'none', 600);
-        }, 1200);
+            if (loader) {
+                loader.classList.add('fade-out');
+                setTimeout(() => loader.style.display = 'none', 450);
+            }
+        }, 450);
+
+        if (joinPassInput) {
+            joinPassInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') submitJoin();
+            });
+        }
+        if (createPass) {
+            createPass.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') createSession();
+            });
+        }
 
         const storedSession = localStorage.getItem('kq_session');
         const storedAdminToken = localStorage.getItem('kq_admin');
@@ -1109,7 +2789,7 @@
 
     function showSettings() { document.getElementById('settings-modal').style.display='flex'; }
     function toggleVibration() { vibrationEnabled = !vibrationEnabled; localStorage.setItem('vib', vibrationEnabled); updateVibBtn(); }
-    function updateVibBtn() { if(vibrationEnabled) { vibToggleBtn.innerText = "ON"; vibToggleBtn.style.background = "#38ef7d"; } else { vibToggleBtn.innerText = "OFF"; vibToggleBtn.style.background = "#ef4444"; } }
+    function updateVibBtn() { if(!vibToggleBtn) return; if(vibrationEnabled) { vibToggleBtn.innerText = "ON"; vibToggleBtn.style.background = "var(--emerald)"; vibToggleBtn.style.color = "var(--on-accent)"; } else { vibToggleBtn.innerText = "OFF"; vibToggleBtn.style.background = "var(--danger)"; vibToggleBtn.style.color = "#fff"; } }
     function startSoloMode() { const name = "My Personal Zikr"; const password = "solo_" + Math.random().toString(36).substr(2,5); socket.emit('createSession', { name, password }); }
     
     function shareSession() {
@@ -1118,16 +2798,17 @@
         if (navigator.share) {
             navigator.share({ title: 'Join Majmua Aamaal', text: 'Join my Live Zikr Session!', url: link }).catch(console.error);
         } else {
-            navigator.clipboard.writeText(link).then(() => { alert("Link Copied!"); });
+            navigator.clipboard.writeText(link).then(() => { showToast("Invite link copied to clipboard"); });
         }
     }
 
     socket.on('updateUserCount', (count) => { 
-        if (!currentSessionId && liveCountElement) { 
-            liveCountElement.innerText = count; 
-            const badgeTextEl = document.querySelector('#live-visitor-badge .live-text');
-            if (badgeTextEl) {
-                badgeTextEl.innerHTML = `<span id="live-count">${count}</span> Online`;
+        if (!currentSessionId) { 
+            const countEl = document.getElementById('live-count');
+            if (countEl) {
+                countEl.innerText = count;
+                const textNode = countEl.nextSibling;
+                if (textNode) textNode.nodeValue = " Online";
             }
         } 
     });
@@ -1144,6 +2825,8 @@
             if (el) el.classList.add('hidden');
         });
         document.getElementById('live-visitor-badge').classList.add('hidden');
+        closeTasbeehDrawer();
+        window.scrollTo({ top: 0, behavior: 'instant' });
     }
     
     function showSuperHome() { hideAll(); document.getElementById('super-home-screen').classList.remove('hidden'); }
@@ -1161,6 +2844,7 @@
         if(targetSection) targetSection.classList.remove('hidden');
         
         awkContentScreen.scrollTop = 0;
+        window.scrollTo({ top: 0, behavior: 'instant' });
     }
     
     function showInnerHome() { hideAll(); document.getElementById('inner-home-screen').classList.remove('hidden'); }
@@ -1196,7 +2880,7 @@
             localStorage.removeItem('kq_session'); 
             localStorage.removeItem('kq_admin');
             window.location.href = "/";
-        } else { alert(msg); }
+        } else { showToast(msg); }
     });
 
     socket.on('sessionList', (sessions) => { availableSessions = sessions; renderSessions(sessions); });
@@ -1222,7 +2906,31 @@
     });
 
     function createSession() { const name = createName.value.trim() || "Khatm Session"; const password = createPass.value.trim(); currentSessionPass = password; socket.emit('createSession', { name, password }); }
-    function renderSessions(list) { if(!sessionsList) return; sessionsList.innerHTML = ""; if (list.length === 0) { sessionsList.innerHTML = "<div style='color:#999; margin-top:10px;'>No active sessions found.</div>"; return; } list.forEach(s => { const div = document.createElement('div'); div.className = 'session-item'; div.innerHTML = `<span class="session-name">${s.name}</span><span class="join-badge">JOIN</span>`; div.onclick = () => initiateJoin(s.id); sessionsList.appendChild(div); }); }
+    function renderSessions(list) {
+        if(!sessionsList) return;
+        sessionsList.innerHTML = "";
+        if (list.length === 0) {
+            sessionsList.innerHTML = "<div style='color:var(--text-muted); font-size:0.9rem; padding:12px 0;'>No active sessions found.</div>";
+            return;
+        }
+        list.forEach(s => {
+            const div = document.createElement('div');
+            div.className = 'session-item';
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'session-name';
+            if (s.hasPassword) {
+                nameSpan.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold);flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+            }
+            nameSpan.appendChild(document.createTextNode(s.name));
+            const badge = document.createElement('span');
+            badge.className = 'join-badge';
+            badge.textContent = 'JOIN';
+            div.appendChild(nameSpan);
+            div.appendChild(badge);
+            div.onclick = () => initiateJoin(s.id);
+            sessionsList.appendChild(div);
+        });
+    }
     function filterSessions() { const query = searchInput.value.toLowerCase(); const filtered = availableSessions.filter(s => s.name.toLowerCase().includes(query)); renderSessions(filtered); }
     function initiateJoin(sessionId) { selectedSessionIdForJoin = sessionId; document.getElementById('password-modal').style.display = 'flex'; if(joinPassInput) { joinPassInput.value = ""; joinPassInput.focus(); } }
     
@@ -1235,6 +2943,121 @@
     
     function closePassModal() { document.getElementById('password-modal').style.display = 'none'; selectedSessionIdForJoin = null; }
 
+    function setFormattedArabicText(element, text) {
+        if (!element) return;
+        let htmlText = text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+        htmlText = htmlText.replace(/(۩ رُكُوع [\d\u0660-\u0669]+ ۩)/g, '<span class="ruku-indicator">$1</span>');
+        element.innerHTML = htmlText;
+    }
+
+    const zikrCounterRow = document.getElementById('zikr-counter-row');
+    const tapBtnLabel = document.getElementById('tap-btn-label');
+    const mainTasbeehStage = document.getElementById('main-tasbeeh-stage');
+    const mainActiveBead = document.getElementById('main-active-bead');
+    let latestMainCount = 0;
+
+    const drawerTasbeehEl = document.getElementById('tasbeeh-drawer');
+    const drawerTasbeehStage = document.getElementById('drawer-tasbeeh-stage');
+    const drawerActiveBead = document.getElementById('drawer-active-bead');
+    const drawerCountDisplay = document.getElementById('drawer-count-display');
+    const drawerTargetBtn = document.getElementById('drawer-target-btn');
+    const drawerTargetLabel = document.getElementById('drawer-target-label');
+    const drawerTargets = [0, 33, 41, 100, 111];
+    let drawerTargetIndex = 0;
+    let drawerCount = 0;
+
+    function animateTasbeehBead(stageEl, activeBeadEl, nextCount) {
+        if (!stageEl) return;
+        const isGold = nextCount > 0 && nextCount % 33 === 0;
+
+        // Spawn dropping bead at the active bead's resting position and slide down
+        const dropBead = document.createElement('div');
+        dropBead.className = 'tasbeeh-bead dropping' + (isGold ? ' is-gold-bead' : '');
+        stageEl.appendChild(dropBead);
+
+        // Subtle gold ripple around pull zone
+        const ripple = document.createElement('div');
+        ripple.className = 'tasbeeh-ripple';
+        stageEl.appendChild(ripple);
+
+        // Nudge upper and lower bead stacks so the string feels connected
+        const topStack = stageEl.querySelector('.tasbeeh-top-stack');
+        const bottomStack = stageEl.querySelector('.tasbeeh-bottom-stack');
+        if (topStack) {
+            topStack.classList.add('shifting');
+            setTimeout(() => topStack.classList.remove('shifting'), 170);
+        }
+        if (bottomStack) {
+            setTimeout(() => {
+                bottomStack.classList.add('receiving');
+                setTimeout(() => bottomStack.classList.remove('receiving'), 150);
+            }, 130);
+        }
+
+        // Highlight upcoming bead if next tap lands on a 33rd Nishani milestone
+        if (activeBeadEl) {
+            activeBeadEl.classList.toggle('is-gold-bead', (nextCount + 1) % 33 === 0);
+        }
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                dropBead.classList.add('dropped');
+            });
+        });
+
+        setTimeout(() => {
+            if (dropBead.parentNode) dropBead.remove();
+            if (ripple.parentNode) ripple.remove();
+        }, 380);
+    }
+
+    function toggleTasbeehDrawer() {
+        if (!drawerTasbeehEl) return;
+        drawerTasbeehEl.classList.toggle('hidden');
+    }
+
+    function closeTasbeehDrawer() {
+        if (drawerTasbeehEl) drawerTasbeehEl.classList.add('hidden');
+    }
+
+    function updateDrawerUI() {
+        const target = drawerTargets[drawerTargetIndex];
+        if (drawerCountDisplay) drawerCountDisplay.innerText = drawerCount;
+        if (drawerTargetBtn) drawerTargetBtn.innerText = target === 0 ? 'Target: ∞' : `Target: ${target}`;
+        if (drawerTargetLabel) drawerTargetLabel.innerText = target === 0 ? '' : `/ ${target}`;
+    }
+
+    function cycleDrawerTarget() {
+        drawerTargetIndex = (drawerTargetIndex + 1) % drawerTargets.length;
+        updateDrawerUI();
+    }
+
+    function resetDrawerCount() {
+        drawerCount = 0;
+        if (drawerActiveBead) drawerActiveBead.classList.remove('is-gold-bead');
+        updateDrawerUI();
+    }
+
+    function handleDrawerTap() {
+        initAudio();
+        drawerCount++;
+        updateDrawerUI();
+        animateTasbeehBead(drawerTasbeehStage, drawerActiveBead, drawerCount);
+        const target = drawerTargets[drawerTargetIndex];
+        if (target > 0 && drawerCount === target) {
+            if (navigator.vibrate && vibrationEnabled) navigator.vibrate([120, 60, 120]);
+            showToast(`Tasbeeh target ${target} reached`);
+        } else if (navigator.vibrate && vibrationEnabled) {
+            navigator.vibrate(15);
+        }
+        playSound();
+    }
+
     function updateUI(data) { 
         if (data.zikr) { 
             if(zikrNum) zikrNum.innerText = data.zikr.id; 
@@ -1242,18 +3065,20 @@
             if(titleEng) titleEng.innerText = data.zikr.titleEng; 
             
             if(data.zikr.type === 'read') {
+                if(zikrCounterRow) zikrCounterRow.style.display = 'none';
                 progressWrapper.style.display = 'none';
                 tapBtn.style.display = 'none';
                 readingContainer.style.display = 'block';
                 arabicBody.innerText = ""; 
                 romanBody.innerText = "";
-                if(readingContent) readingContent.innerText = data.zikr.bodyText;
+                if(readingContent) setFormattedArabicText(readingContent, data.zikr.bodyText);
             } else {
+                if(zikrCounterRow) zikrCounterRow.style.display = 'flex';
                 progressWrapper.style.display = 'block';
-                tapBtn.style.display = 'block';
+                tapBtn.style.display = 'flex';
                 readingContainer.style.display = 'none';
                 if(arabicBody) {
-                    arabicBody.innerText = data.zikr.bodyText;
+                    setFormattedArabicText(arabicBody, data.zikr.bodyText);
                     arabicBody.className = ""; 
                     if(data.zikr.font === 'urdu') arabicBody.classList.add('font-urdu');
                     else arabicBody.classList.add('font-arabic');
@@ -1262,6 +3087,10 @@
             }
             if(targetDisplay) targetDisplay.innerText = "Target: " + data.target; 
         } 
+        latestMainCount = data.currentCount || 0;
+        if (mainActiveBead) {
+            mainActiveBead.classList.toggle('is-gold-bead', (latestMainCount + 1) % 33 === 0);
+        }
         if(countDisplay) countDisplay.innerText = data.currentCount; 
         if(circle && data.target > 0) { 
             const percent = Math.min(data.currentCount / data.target, 1);
@@ -1269,26 +3098,36 @@
             circle.style.strokeDashoffset = offset; 
         } 
         if (data.isFinished) { 
-            if(tapBtn) { tapBtn.disabled = true; tapBtn.innerText = data.isLast ? "COMPLETED" : "Next Zikr"; tapBtn.classList.remove('pulsing'); tapBtn.style.background = "#4b5563"; } 
+            if(tapBtn) { tapBtn.disabled = true; tapBtn.classList.add('is-finished'); tapBtn.classList.remove('pulsing'); }
+            if(tapBtnLabel) tapBtnLabel.innerText = data.isLast ? "COMPLETED" : "Next Zikr";
             if(statusMsg) statusMsg.innerText = "Target Reached! Waiting for Admin..."; 
             if (navigator.vibrate && vibrationEnabled) navigator.vibrate([200, 100, 200]); 
         } else { 
-            if(tapBtn) { tapBtn.disabled = false; tapBtn.innerText = "TAP"; tapBtn.style.background = "var(--btn-gradient)"; } 
+            if(tapBtn) { tapBtn.disabled = false; tapBtn.classList.remove('is-finished'); tapBtn.classList.add('pulsing'); }
+            if(tapBtnLabel) tapBtnLabel.innerText = "Tap bead";
             if(statusMsg) statusMsg.innerText = ""; 
         } 
         if (data.participantCount !== undefined) {
-            const badgeTextEl = document.querySelector('#live-visitor-badge .live-text');
-            if (badgeTextEl && liveCountElement) {
-                liveCountElement.innerText = data.participantCount;
-                badgeTextEl.innerHTML = `<span id="live-count">${data.participantCount}</span> in Group`;
+            const countEl = document.getElementById('live-count');
+            if (countEl) {
+                countEl.innerText = data.participantCount;
+                const textNode = countEl.nextSibling;
+                if (textNode) textNode.nodeValue = " in Group";
             }
         }
     }
     
     socket.on('updateState', updateUI);
-    socket.on('sessionComplete', (msg) => { if(titleUrdu) titleUrdu.innerText = "ختمِ قادریہ مکمل"; if(titleEng) titleEng.innerText = "Session Closed"; if(arabicBody) arabicBody.innerText = "الْحَمْدُ لِلَّٰهِ"; if(romanBody) romanBody.innerText = ""; if(linksContainer) linksContainer.innerHTML = ""; if(progressWrapper) progressWrapper.style.display = 'block'; if(countDisplay) countDisplay.innerText = "✓"; if(tapBtn) tapBtn.style.display = 'none'; if(statusMsg) { statusMsg.innerText = msg; statusMsg.style.color = "#38ef7d"; } playSound(); });
+    socket.on('sessionComplete', (msg) => { if(titleUrdu) titleUrdu.innerText = "ختمِ قادریہ مکمل"; if(titleEng) titleEng.innerText = "Session Closed"; if(arabicBody) arabicBody.innerText = "الْحَمْدُ لِلَّٰهِ"; if(romanBody) romanBody.innerText = ""; if(linksContainer) linksContainer.innerHTML = ""; if(zikrCounterRow) zikrCounterRow.style.display = 'flex'; if(progressWrapper) progressWrapper.style.display = 'block'; if(countDisplay) countDisplay.innerText = "✓"; if(tapBtn) tapBtn.style.display = 'none'; if(statusMsg) { statusMsg.innerText = msg; statusMsg.style.color = "var(--emerald)"; } playSound(); });
     
-    function handleUserTap() { if(!currentSessionId) { alert("Connection lost. Trying to reconnect..."); socket.emit('reJoinSession', { sessionId: localStorage.getItem('kq_session'), adminToken: localStorage.getItem('kq_admin') }); return; } initAudio(); socket.emit('increment', currentSessionId); if (navigator.vibrate && vibrationEnabled) navigator.vibrate(15); playSound(); }
+    function handleUserTap() {
+        if(!currentSessionId) { alert("Connection lost. Trying to reconnect..."); socket.emit('reJoinSession', { sessionId: localStorage.getItem('kq_session'), adminToken: localStorage.getItem('kq_admin') }); return; }
+        initAudio();
+        animateTasbeehBead(mainTasbeehStage, mainActiveBead, latestMainCount + 1);
+        socket.emit('increment', currentSessionId);
+        if (navigator.vibrate && vibrationEnabled) navigator.vibrate(15);
+        playSound();
+    }
     
     const modal = document.getElementById('custom-modal'); const modalText = document.getElementById('modal-text'); const modalConfirmBtn = document.getElementById('modal-confirm-btn');
     function showModal(action) { 
