@@ -9,66 +9,68 @@
     
     <title>Majmua Aamaal</title>
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#051F20">
+    <meta name="theme-color" content="#071324">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/icon-192.png">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Gulzar&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #051F20;
-            --bg-gradient: radial-gradient(ellipse at 50% -10%, #163832 0%, #0B2B26 48%, #051F20 100%);
-            --surface-1: rgba(11, 43, 38, 0.84);
-            --surface-2: rgba(22, 56, 50, 0.55);
-            --surface-elevated: rgba(11, 43, 38, 0.98);
-            --border-subtle: rgba(142, 182, 155, 0.16);
-            --border-gold: rgba(142, 182, 155, 0.36);
-            --gold: #8EB69B;
-            --gold-bright: #DAF1DE;
-            --gold-soft: rgba(35, 83, 71, 0.48);
-            --emerald: #8EB69B;
-            --emerald-soft: rgba(35, 83, 71, 0.45);
-            --on-accent: #051F20;
-            --text-main: #DAF1DE;
-            --text-muted: #8EB69B;
-            --text-subtle: rgba(142, 182, 155, 0.72);
-            --btn-gradient: linear-gradient(135deg, #163832 0%, #235347 100%);
-            --danger: #E07A7A;
-            --danger-soft: rgba(224, 122, 122, 0.14);
-            --amber: #D8B26E;
-            --ring-track: rgba(142, 182, 155, 0.15);
-            --shadow-card: 0 20px 50px -16px rgba(5, 31, 32, 0.75);
-            --shadow-soft: 0 8px 24px -8px rgba(5, 31, 32, 0.5);
-            --pattern-opacity: 0.06;
+            --bg-base: #071324;
+            --bg-gradient: radial-gradient(ellipse at 50% -10%, #173B6B 0%, #0D2240 50%, #071324 100%);
+            --surface-1: rgba(13, 34, 64, 0.86);
+            --surface-2: rgba(22, 54, 97, 0.58);
+            --surface-elevated: rgba(13, 34, 64, 0.98);
+            --border-subtle: rgba(148, 176, 191, 0.18);
+            --border-gold: rgba(217, 178, 76, 0.34);
+            --gold: #D9B24C;
+            --gold-bright: #F2F6F8;
+            --gold-soft: rgba(217, 178, 76, 0.14);
+            --emerald: #2389BB;
+            --emerald-soft: rgba(35, 137, 187, 0.18);
+            --on-accent: #071324;
+            --text-main: #F2F6F8;
+            --text-muted: #94B0BF;
+            --text-subtle: rgba(148, 176, 191, 0.72);
+            --btn-gradient: linear-gradient(135deg, #163661 0%, #224A7E 100%);
+            --card-icon-bg: linear-gradient(145deg, #163661 0%, #0D2240 100%);
+            --danger: #E57373;
+            --danger-soft: rgba(229, 115, 115, 0.14);
+            --amber: #E5B85B;
+            --ring-track: rgba(148, 176, 191, 0.16);
+            --shadow-card: 0 20px 50px -16px rgba(4, 11, 22, 0.82);
+            --shadow-soft: 0 8px 24px -8px rgba(4, 11, 22, 0.55);
+            --pattern-opacity: 0.065;
             --arabic-scale: 1;
             --urdu-scale: 1;
         }
 
         [data-theme="light"] {
-            --bg-base: #DAF1DE;
-            --bg-gradient: radial-gradient(ellipse at 50% 0%, #F2FAF4 0%, #DAF1DE 62%, #C5E4CC 100%);
-            --surface-1: rgba(255, 255, 255, 0.78);
-            --surface-2: rgba(35, 83, 71, 0.06);
-            --surface-elevated: rgba(244, 251, 246, 0.98);
-            --border-subtle: rgba(35, 83, 71, 0.14);
-            --border-gold: rgba(35, 83, 71, 0.32);
-            --gold: #235347;
-            --gold-bright: #163832;
-            --gold-soft: rgba(142, 182, 155, 0.25);
-            --emerald: #235347;
-            --emerald-soft: rgba(142, 182, 155, 0.25);
-            --on-accent: #DAF1DE;
-            --text-main: #051F20;
-            --text-muted: #235347;
-            --text-subtle: #4D7366;
-            --btn-gradient: linear-gradient(135deg, #163832 0%, #235347 100%);
+            --bg-base: #F1F5F8;
+            --bg-gradient: radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, #F1F5F8 62%, #E2EBF2 100%);
+            --surface-1: rgba(255, 255, 255, 0.90);
+            --surface-2: rgba(13, 34, 64, 0.05);
+            --surface-elevated: rgba(255, 255, 255, 0.98);
+            --border-subtle: rgba(13, 34, 64, 0.12);
+            --border-gold: rgba(23, 117, 183, 0.28);
+            --gold: #9E7822;
+            --gold-bright: #0D2240;
+            --gold-soft: rgba(158, 120, 34, 0.12);
+            --emerald: #1775B7;
+            --emerald-soft: rgba(23, 117, 183, 0.12);
+            --on-accent: #FFFFFF;
+            --text-main: #09182E;
+            --text-muted: #3D5A7A;
+            --text-subtle: #5C7896;
+            --btn-gradient: linear-gradient(135deg, #0D2240 0%, #1D4E89 100%);
+            --card-icon-bg: linear-gradient(145deg, #0D2240 0%, #163661 100%);
             --danger: #C93B3B;
             --danger-soft: rgba(201, 59, 59, 0.10);
-            --amber: #A66E1B;
-            --ring-track: rgba(35, 83, 71, 0.14);
-            --shadow-card: 0 18px 42px -14px rgba(11, 43, 38, 0.14);
-            --shadow-soft: 0 6px 20px -6px rgba(11, 43, 38, 0.09);
-            --pattern-opacity: 0.07;
+            --amber: #9E7822;
+            --ring-track: rgba(13, 34, 64, 0.12);
+            --shadow-card: 0 18px 42px -14px rgba(13, 34, 64, 0.14);
+            --shadow-soft: 0 6px 20px -6px rgba(13, 34, 64, 0.09);
+            --pattern-opacity: 0.055;
         }
 
         @font-face { font-family: 'Al Qalam Quran'; src: url('Al Qalam Quran Majeed Web Regular.ttf') format('truetype'); font-display: swap; }
@@ -106,7 +108,7 @@
             z-index: 0;
             opacity: var(--pattern-opacity);
             color: var(--gold);
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%238EB69B' stroke-width='0.8'%3E%3Cpolygon points='48,6 58,28 82,22 68,42 90,48 68,54 82,74 58,68 48,90 38,68 14,74 28,54 6,48 28,42 14,22 38,28'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Crect x='22' y='22' width='52' height='52' opacity='0.4'/%3E%3Crect x='22' y='22' width='52' height='52' transform='rotate(45 48 48)' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%232389BB' stroke-width='0.85'%3E%3Cpolygon points='48,6 58,28 82,22 68,42 90,48 68,54 82,74 58,68 48,90 38,68 14,74 28,54 6,48 28,42 14,22 38,28'/%3E%3Ccircle cx='48' cy='48' r='10' stroke='%23D9B24C'/%3E%3Crect x='22' y='22' width='52' height='52' opacity='0.4'/%3E%3Crect x='22' y='22' width='52' height='52' transform='rotate(45 48 48)' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 96px 96px;
         }
 
@@ -134,7 +136,7 @@
         #global-loader {
             position: fixed;
             inset: 0;
-            background: #051F20;
+            background: #071324;
             z-index: 999999;
             display: flex;
             flex-direction: column;
@@ -146,15 +148,15 @@
         .loader-emblem {
             width: 68px;
             height: 68px;
-            color: #8EB69B;
+            color: #D9B24C;
             animation: spinSlow 10s linear infinite;
-            filter: drop-shadow(0 0 18px rgba(142, 182, 155, 0.3));
+            filter: drop-shadow(0 0 18px rgba(217, 178, 76, 0.32));
         }
         .loader-text {
             font-family: 'Outfit', sans-serif;
             font-size: 0.95rem;
             font-weight: 600;
-            color: #8EB69B;
+            color: #D9B24C;
             letter-spacing: 0.28em;
             text-transform: uppercase;
             animation: pulse-loader 1.8s ease-in-out infinite;
@@ -162,7 +164,7 @@
         .loader-sub {
             font-family: 'Al Qalam Quran', serif;
             font-size: 1.4rem;
-            color: rgba(218, 241, 222, 0.78);
+            color: rgba(242, 246, 248, 0.84);
             margin-top: -8px;
         }
         @keyframes spinSlow { 100% { transform: rotate(360deg); } }
@@ -396,7 +398,7 @@
             flex-shrink: 0;
             overflow: hidden;
             border: 1px solid var(--border-gold);
-            background: #163832;
+            background: var(--card-icon-bg);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -530,7 +532,7 @@
         }
         .awk-card:active { transform: scale(0.96); }
 
-        .border-green { --accent-dot: #DFBA69; }
+        .border-green { --accent-dot: #D9B24C; }
         .border-blue { --accent-dot: #60A5FA; }
         .border-yellow { --accent-dot: #EAB308; }
         .border-pink { --accent-dot: #F472B6; }
@@ -852,8 +854,8 @@
         .home-btn.primary {
             background: var(--btn-gradient);
             border: 1px solid var(--border-gold);
-            color: #DAF1DE;
-            box-shadow: 0 8px 22px -6px rgba(5, 31, 32, 0.55);
+            color: #F2F6F8;
+            box-shadow: 0 8px 22px -6px rgba(7, 19, 36, 0.55);
         }
         .home-btn.primary:hover { filter: brightness(1.06); }
         .home-btn.solo {
@@ -894,7 +896,7 @@
         .join-badge {
             background: var(--btn-gradient);
             border: 1px solid var(--border-gold);
-            color: #DAF1DE;
+            color: #F2F6F8;
             padding: 6px 14px;
             border-radius: 999px;
             font-size: 0.76rem;
@@ -1127,9 +1129,9 @@
         }
         .pulsing { animation: pulse 2.6s infinite; }
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(142, 182, 155, 0.24); }
-            70% { box-shadow: 0 0 0 12px rgba(142, 182, 155, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(142, 182, 155, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(217, 178, 76, 0.24); }
+            70% { box-shadow: 0 0 0 12px rgba(217, 178, 76, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(217, 178, 76, 0); }
         }
 
         /* --- TASBEEH BEAD STAGE --- */
@@ -1170,14 +1172,14 @@
             border-radius: 50%;
             transform: translateX(-50%);
             background:
-                radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.85) 0%, rgba(218, 241, 222, 0.35) 14%, transparent 32%),
-                radial-gradient(circle at 68% 72%, rgba(24, 148, 106, 0.72) 0%, transparent 44%),
-                radial-gradient(circle at 42% 42%, #0E6B4D 0%, #063C2B 52%, #021C14 100%);
-            border: 1px solid rgba(203, 213, 225, 0.45);
+                radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.85) 0%, rgba(242, 246, 248, 0.35) 14%, transparent 32%),
+                radial-gradient(circle at 68% 72%, rgba(35, 137, 187, 0.72) 0%, transparent 45%),
+                radial-gradient(circle at 44% 44%, #2389BB 0%, #154578 55%, #071324 100%);
+            border: 1px solid rgba(148, 176, 191, 0.45);
             box-shadow:
-                0 6px 14px rgba(2, 20, 14, 0.7),
-                inset 0 2px 4px rgba(218, 241, 222, 0.25),
-                inset 0 -4px 8px rgba(1, 14, 10, 0.8);
+                0 6px 14px rgba(4, 11, 22, 0.72),
+                inset 0 2px 4px rgba(242, 246, 248, 0.25),
+                inset 0 -4px 8px rgba(4, 11, 22, 0.82);
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         }
         .tasbeeh-bead::after {
@@ -1208,12 +1210,12 @@
             width: 40px;
             height: 40px;
             top: 50px;
-            border: 1.5px solid #E2E8F0;
+            border: 1.5px solid var(--gold);
             box-shadow:
-                0 10px 22px rgba(2, 24, 16, 0.78),
-                0 0 0 4px rgba(142, 182, 155, 0.22),
+                0 10px 22px rgba(4, 11, 22, 0.78),
+                0 0 0 4px rgba(217, 178, 76, 0.22),
                 inset 0 2px 5px rgba(255, 255, 255, 0.32),
-                inset 0 -5px 9px rgba(1, 14, 10, 0.82);
+                inset 0 -5px 9px rgba(4, 11, 22, 0.82);
             z-index: 4;
         }
         .tasbeeh-stage.compact .tasbeeh-bead.active-bead {
@@ -1223,9 +1225,9 @@
         }
         .tasbeeh-bead.is-gold-bead {
             background:
-                radial-gradient(circle at 30% 26%, #FFFFFF 0%, rgba(248, 250, 252, 0.6) 18%, transparent 36%),
-                radial-gradient(circle at 50% 50%, #F1F5F9 0%, #94A3B8 58%, #334155 100%) !important;
-            border-color: #FFFFFF !important;
+                radial-gradient(circle at 30% 26%, #FFFDF5 0%, rgba(255, 244, 214, 0.65) 18%, transparent 36%),
+                radial-gradient(circle at 50% 50%, #F4D982 0%, #D9B24C 54%, #876314 100%) !important;
+            border-color: #FFF3C4 !important;
         }
         .tasbeeh-charm {
             position: absolute;
@@ -1234,6 +1236,11 @@
             color: #CBD5E1;
             opacity: 0.78;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+        }
+        [data-theme="light"] .tasbeeh-charm {
+            color: #475569;
+            opacity: 0.85;
+            filter: drop-shadow(0 1px 2px rgba(13, 34, 64, 0.25));
         }
         .tasbeeh-bead.top-1 { top: -14px; width: 30px; height: 30px; opacity: 0.72; z-index: 2; }
         .tasbeeh-bead.top-2 { top: 18px; width: 32px; height: 32px; opacity: 0.92; z-index: 3; }
@@ -1503,7 +1510,7 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(4, 10, 9, 0.78);
+            background: rgba(4, 10, 20, 0.80);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             z-index: 9999;
@@ -2570,7 +2577,7 @@
     <div class="modal-content">
         <h3 class="modal-title">Settings</h3>
         <div class="toggle-row">
-            <span class="toggle-label">Appearance<span class="toggle-sub">Minimal Forest or Soft Mint</span></span>
+            <span class="toggle-label">Appearance<span class="toggle-sub">Nili Night or Porcelain Day</span></span>
             <div class="seg-group">
                 <button type="button" class="seg-btn" id="theme-dark-btn" onclick="setTheme('dark')">Night</button>
                 <button type="button" class="seg-btn" id="theme-light-btn" onclick="setTheme('light')">Day</button>
@@ -2613,10 +2620,15 @@
     </div>
 </div>
 
-<script src="/socket.io/socket.io.js"></script>
+<script>
+    (function() {
+        const isCap = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+        document.write(isCap ? '<script src="socket.io.client.js"><\/script>' : '<script src="/socket.io/socket.io.js"><\/script>');
+    })();
+</script>
 <script>
     if (typeof io === 'undefined') {
-        document.write('<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"><\/script>');
+        document.write('<script src="socket.io.client.js"><\/script>');
     }
 </script>
 <script>
@@ -2626,9 +2638,14 @@
         }); 
     }
 
+    const LIVE_SERVER_URL = 'https://majmuaaamaal.onrender.com';
+    const isNativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+
     let socket;
     if (typeof io !== 'undefined') {
-        socket = io({ transports: ['websocket'], upgrade: false });
+        socket = isNativeApp
+            ? io(LIVE_SERVER_URL, { transports: ['websocket', 'polling'] })
+            : io({ transports: ['websocket', 'polling'] });
     } else {
         console.warn("Socket.io failed to load. Collaborative features will be disabled.");
         socket = {
@@ -2685,7 +2702,7 @@
             document.documentElement.removeAttribute('data-theme');
         }
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#DAF1DE' : '#051F20');
+        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#F1F5F8' : '#071324');
         const darkBtn = document.getElementById('theme-dark-btn');
         const lightBtn = document.getElementById('theme-light-btn');
         if (darkBtn) darkBtn.classList.toggle('active', currentTheme === 'dark');
@@ -2794,7 +2811,8 @@
     
     function shareSession() {
         if(!currentSessionId) return;
-        const link = `${window.location.origin}/?join=${currentSessionId}&pass=${encodeURIComponent(currentSessionPass)}`;
+        const shareOrigin = isNativeApp ? LIVE_SERVER_URL : window.location.origin;
+        const link = `${shareOrigin}/?join=${currentSessionId}&pass=${encodeURIComponent(currentSessionPass)}`;
         if (navigator.share) {
             navigator.share({ title: 'Join Majmua Aamaal', text: 'Join my Live Zikr Session!', url: link }).catch(console.error);
         } else {
@@ -2856,6 +2874,40 @@
     function showBenazeerHome() { hideAll(); document.getElementById('benazeer-home-screen').classList.remove('hidden'); }
     function showBenazeerBarkaat() { hideAll(); document.getElementById('benazeer-barkaat-screen').classList.remove('hidden'); }
     function showBenazeerMain() { hideAll(); document.getElementById('benazeer-main-screen').classList.remove('hidden'); }
+
+    function handleAndroidBack() {
+        const settingsModal = document.getElementById('settings-modal');
+        const customModal = document.getElementById('custom-modal');
+        const passwordModal = document.getElementById('password-modal');
+        if (customModal && customModal.style.display === 'flex') { closeModal(); return; }
+        if (passwordModal && passwordModal.style.display === 'flex') { closePassModal(); return; }
+        if (settingsModal && settingsModal.style.display === 'flex') { settingsModal.style.display = 'none'; return; }
+        if (drawerTasbeehEl && !drawerTasbeehEl.classList.contains('hidden')) { closeTasbeehDrawer(); return; }
+
+        const isVisible = (id) => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains('hidden');
+        };
+        if (isVisible('awk-content-screen')) { showAwkHome(); return; }
+        if (isVisible('awk-home-screen')) { showSuperHome(); return; }
+        if (isVisible('benazeer-barkaat-screen') || isVisible('benazeer-main-screen')) { showBenazeerHome(); return; }
+        if (isVisible('benazeer-home-screen')) { showSuperHome(); return; }
+        if (isVisible('fazail-screen') || isVisible('landing-screen')) { showInnerHome(); return; }
+        if (isVisible('create-screen') || isVisible('join-screen')) { showLandingScreen(); return; }
+        if (isVisible('inner-home-screen')) { showSuperHome(); return; }
+        if (isVisible('app-screen')) {
+            if (adminPanel && adminPanel.style.display !== 'none') showModal('end');
+            else showModal('leave');
+            return;
+        }
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+            window.Capacitor.Plugins.App.exitApp();
+        }
+    }
+
+    if (isNativeApp && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        window.Capacitor.Plugins.App.addListener('backButton', handleAndroidBack);
+    }
 
     socket.on('connect', () => { 
         const storedSession = localStorage.getItem('kq_session');

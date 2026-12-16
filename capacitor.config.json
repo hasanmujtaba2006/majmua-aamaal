@@ -1,0 +1,12 @@
+{
+  "appId": "com.majmuaaamaal.app",
+  "appName": "Majmua Aamaal",
+  "webDir": "HTML/public",
+  "backgroundColor": "#071324",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
