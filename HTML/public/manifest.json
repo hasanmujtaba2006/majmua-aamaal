@@ -3,6 +3,6 @@
   "short_name": "Zikr",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#071324",
-  "theme_color": "#071324"
+  "background_color": "#FFFFFF",
+  "theme_color": "#0D3B66"
 }

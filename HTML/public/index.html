@@ -9,17 +9,50 @@
     
     <title>Majmua Aamaal</title>
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#071324">
+    <meta name="theme-color" content="#0D3B66">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/icon-192.png">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Gulzar&display=swap" rel="stylesheet">
     <style>
         :root {
+            --bg-base: #F7F9FC;
+            --bg-gradient: linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 22%, #F4F7FA 100%);
+            --surface-1: #FFFFFF;
+            --surface-2: #F1F5F9;
+            --surface-elevated: #FFFFFF;
+            --border-subtle: #E2E8F0;
+            --border-gold: #BFE0F5;
+            --gold: #0D3B66;
+            --gold-bright: #1775B7;
+            --gold-soft: #E7F3FA;
+            --emerald: #1775B7;
+            --emerald-soft: #E7F3FA;
+            --brass: #B45309;
+            --brass-soft: #FEF3C7;
+            --brass-text: #78350F;
+            --on-accent: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-subtle: #64748B;
+            --btn-gradient: linear-gradient(135deg, #0D3B66 0%, #1775B7 100%);
+            --card-icon-bg: linear-gradient(145deg, #0D3B66 0%, #164E85 100%);
+            --danger: #DC2626;
+            --danger-soft: rgba(220, 38, 38, 0.09);
+            --amber: #B45309;
+            --ring-track: #E2E8F0;
+            --shadow-card: 0 10px 30px -10px rgba(13, 59, 102, 0.12);
+            --shadow-soft: 0 2px 10px -2px rgba(15, 23, 42, 0.06);
+            --pattern-opacity: 0.025;
+            --arabic-scale: 1;
+            --urdu-scale: 1;
+        }
+
+        [data-theme="dark"] {
             --bg-base: #071324;
             --bg-gradient: radial-gradient(ellipse at 50% -10%, #173B6B 0%, #0D2240 50%, #071324 100%);
-            --surface-1: rgba(13, 34, 64, 0.86);
-            --surface-2: rgba(22, 54, 97, 0.58);
+            --surface-1: rgba(13, 34, 64, 0.90);
+            --surface-2: rgba(22, 54, 97, 0.62);
             --surface-elevated: rgba(13, 34, 64, 0.98);
             --border-subtle: rgba(148, 176, 191, 0.18);
             --border-gold: rgba(217, 178, 76, 0.34);
@@ -28,6 +61,9 @@
             --gold-soft: rgba(217, 178, 76, 0.14);
             --emerald: #2389BB;
             --emerald-soft: rgba(35, 137, 187, 0.18);
+            --brass: #D9B24C;
+            --brass-soft: rgba(217, 178, 76, 0.14);
+            --brass-text: #F4D982;
             --on-accent: #071324;
             --text-main: #F2F6F8;
             --text-muted: #94B0BF;
@@ -40,37 +76,7 @@
             --ring-track: rgba(148, 176, 191, 0.16);
             --shadow-card: 0 20px 50px -16px rgba(4, 11, 22, 0.82);
             --shadow-soft: 0 8px 24px -8px rgba(4, 11, 22, 0.55);
-            --pattern-opacity: 0.065;
-            --arabic-scale: 1;
-            --urdu-scale: 1;
-        }
-
-        [data-theme="light"] {
-            --bg-base: #F1F5F8;
-            --bg-gradient: radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, #F1F5F8 62%, #E2EBF2 100%);
-            --surface-1: rgba(255, 255, 255, 0.90);
-            --surface-2: rgba(13, 34, 64, 0.05);
-            --surface-elevated: rgba(255, 255, 255, 0.98);
-            --border-subtle: rgba(13, 34, 64, 0.12);
-            --border-gold: rgba(23, 117, 183, 0.28);
-            --gold: #9E7822;
-            --gold-bright: #0D2240;
-            --gold-soft: rgba(158, 120, 34, 0.12);
-            --emerald: #1775B7;
-            --emerald-soft: rgba(23, 117, 183, 0.12);
-            --on-accent: #FFFFFF;
-            --text-main: #09182E;
-            --text-muted: #3D5A7A;
-            --text-subtle: #5C7896;
-            --btn-gradient: linear-gradient(135deg, #0D2240 0%, #1D4E89 100%);
-            --card-icon-bg: linear-gradient(145deg, #0D2240 0%, #163661 100%);
-            --danger: #C93B3B;
-            --danger-soft: rgba(201, 59, 59, 0.10);
-            --amber: #9E7822;
-            --ring-track: rgba(13, 34, 64, 0.12);
-            --shadow-card: 0 18px 42px -14px rgba(13, 34, 64, 0.14);
-            --shadow-soft: 0 6px 20px -6px rgba(13, 34, 64, 0.09);
-            --pattern-opacity: 0.055;
+            --pattern-opacity: 0.06;
         }
 
         @font-face { font-family: 'Al Qalam Quran'; src: url('Al Qalam Quran Majeed Web Regular.ttf') format('truetype'); font-display: swap; }
@@ -119,7 +125,7 @@
             width: 100%;
             max-width: 720px;
             margin: 0 auto;
-            padding: 16px 16px 48px;
+            padding: 0 14px 86px;
             min-height: 100vh;
         }
 
@@ -136,7 +142,7 @@
         #global-loader {
             position: fixed;
             inset: 0;
-            background: #071324;
+            background: #FFFFFF;
             z-index: 999999;
             display: flex;
             flex-direction: column;
@@ -145,28 +151,34 @@
             gap: 18px;
             transition: opacity 0.45s ease-out;
         }
+        [data-theme="dark"] #global-loader {
+            background: #071324;
+        }
         .loader-emblem {
             width: 68px;
             height: 68px;
-            color: #D9B24C;
+            color: #0D3B66;
             animation: spinSlow 10s linear infinite;
-            filter: drop-shadow(0 0 18px rgba(217, 178, 76, 0.32));
+            filter: drop-shadow(0 6px 16px rgba(13, 59, 102, 0.18));
         }
+        [data-theme="dark"] .loader-emblem { color: #D9B24C; }
         .loader-text {
             font-family: 'Outfit', sans-serif;
             font-size: 0.95rem;
-            font-weight: 600;
-            color: #D9B24C;
-            letter-spacing: 0.28em;
+            font-weight: 700;
+            color: #0D3B66;
+            letter-spacing: 0.26em;
             text-transform: uppercase;
             animation: pulse-loader 1.8s ease-in-out infinite;
         }
+        [data-theme="dark"] .loader-text { color: #D9B24C; }
         .loader-sub {
             font-family: 'Al Qalam Quran', serif;
-            font-size: 1.4rem;
-            color: rgba(242, 246, 248, 0.84);
+            font-size: 1.45rem;
+            color: #1775B7;
             margin-top: -8px;
         }
+        [data-theme="dark"] .loader-sub { color: rgba(242, 246, 248, 0.85); }
         @keyframes spinSlow { 100% { transform: rotate(360deg); } }
         @keyframes pulse-loader {
             0%, 100% { opacity: 0.55; }
@@ -174,69 +186,394 @@
         }
         .fade-out { opacity: 0; pointer-events: none; }
 
-        /* --- TOP NAV & HEADER BAR --- */
-        .top-bar {
+        /* --- VARIANT 2 APOLLO-STYLE TOP HEADER & ICON TABS --- */
+        .app-top-chrome {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--surface-1);
+            border-bottom: 1px solid var(--border-subtle);
+            margin: 0 -14px 12px;
+            padding: 0 14px;
+            transition: background-color 0.25s ease;
+        }
+        .app-top-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 22px;
-            padding: 6px 0;
+            gap: 10px;
+            padding: 12px 0 8px;
         }
-        .brand-lockup {
-            display: flex;
+        .header-greeting-sub {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-subtle);
+            line-height: 1.2;
+        }
+        .header-greeting-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 4px;
+            letter-spacing: -0.01em;
         }
-        .brand-mark {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: var(--gold-soft);
-            border: 1px solid var(--border-gold);
+
+        .durood-banner-strip {
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--gold);
-            flex-shrink: 0;
+            padding: 2px 8px 10px;
         }
-        .brand-title {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--text-main);
-            letter-spacing: -0.01em;
-            line-height: 1.2;
+        .durood-calligraphy-img {
+            display: block;
+            height: clamp(60px, 16vw, 76px);
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
         }
-        .brand-subtitle {
-            font-family: 'Jameel Noori Nastaleeq', serif;
-            font-size: 1.1rem;
-            color: var(--gold);
-            line-height: 1.2;
+        [data-theme="dark"] .durood-calligraphy-img {
+            filter: brightness(0) invert(1);
+            opacity: 0.94;
         }
-        .top-actions {
+
+        /* --- VARIANT 2 HOME MODULES --- */
+        .split-bismillah-bar {
             display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .icon-btn {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
+            align-items: stretch;
             background: var(--surface-1);
             border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 11px 10px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-soft);
+        }
+        .split-half {
+            flex: 1;
+            text-align: center;
+            padding: 0 8px;
+        }
+        .split-half:first-child { border-right: 1px solid var(--border-subtle); }
+        .split-arabic {
+            font-family: 'Al Qalam Quran', serif;
+            font-size: 1.05rem;
+            color: var(--gold);
+            line-height: 1.65;
+            direction: rtl;
+        }
+        .split-caption {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-subtle);
+            margin-top: 2px;
+        }
+
+        .dual-launch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .dual-launch-card {
+            background: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 122px;
+            cursor: pointer;
+            transition: transform 0.16s, box-shadow 0.2s;
+        }
+        .dual-launch-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+        .dual-launch-card:active { transform: scale(0.98); }
+        .dual-launch-title {
+            font-size: 0.94rem;
+            font-weight: 700;
             color: var(--text-main);
+            line-height: 1.25;
+        }
+        .dual-launch-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+        .dual-launch-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-top: 12px;
+        }
+        .dual-launch-link {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .dual-launch-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--card-icon-bg);
+            color: #F2F6F8;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 6px;
+        }
+        .dual-launch-icon img { width: 100%; height: 100%; object-fit: contain; }
+
+        .section-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 6px 0 10px;
+        }
+        .section-heading-clean {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+        }
+        .section-view-all {
+            background: transparent;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gold-bright);
             cursor: pointer;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
             padding: 0;
         }
-        .icon-btn:hover { border-color: var(--border-gold); background: var(--surface-elevated); }
-        .icon-btn:active { transform: scale(0.95); }
 
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .collection-shelf-card {
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 13px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.16s;
+        }
+        .collection-shelf-card:hover { border-color: var(--gold-bright); transform: translateY(-2px); }
+        .collection-shelf-card:active { transform: scale(0.985); }
+        .collection-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .collection-mini-badge {
+            font-size: 0.63rem;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 999px;
+            background: var(--gold);
+            color: var(--on-accent);
+            letter-spacing: 0.03em;
+        }
+        .collection-mini-badge.is-soon {
+            background: var(--surface-2);
+            color: var(--text-subtle);
+        }
+        .collection-icon-pill {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--card-icon-bg);
+            padding: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .collection-icon-pill img { width: 100%; height: 100%; object-fit: contain; }
+        .collection-urdu {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin: 2px 0 4px;
+            min-height: 54px;
+        }
+        .collection-urdu-img {
+            display: block;
+            height: clamp(50px, 11vw, 62px);
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        [data-theme="dark"] .collection-urdu-img {
+            filter: brightness(0) invert(1);
+        }
+        .collection-eng {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+        .collection-meta {
+            font-size: 0.69rem;
+            color: var(--text-subtle);
+        }
+        .collection-footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 2px;
+        }
+        .collection-tag-chip {
+            font-size: 0.64rem;
+            font-weight: 600;
+            padding: 3px 6px;
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--text-muted);
+        }
+        .collection-outline-btn {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 9px;
+            border: 1.5px solid var(--gold);
+            background: var(--surface-1);
+            color: var(--gold);
+            cursor: pointer;
+        }
+
+        .daily-times-shelf {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .daily-times-shelf::-webkit-scrollbar { display: none; }
+        .daily-time-card {
+            min-width: 124px;
+            flex: 1 0 124px;
+            background: var(--brass-soft);
+            border: 1px solid rgba(180, 83, 9, 0.14);
+            border-radius: 18px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 102px;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .daily-time-card:active { transform: scale(0.97); }
+        .daily-time-pill {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.64rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            color: #0F172A;
+        }
+        [data-theme="dark"] .daily-time-pill {
+            background: rgba(7, 19, 36, 0.75);
+            color: #F2F6F8;
+        }
+        .daily-time-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 10px;
+        }
+        .daily-time-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--brass-text);
+            margin-top: 2px;
+        }
+
+        /* --- BOTTOM 5-TAB NAVIGATION & PERSONAL TASBEEH SCREEN --- */
+        .bottom-chrome {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 500;
+            background: var(--surface-1);
+            border-top: 1px solid var(--border-subtle);
+            box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+        }
+        .bottom-chrome-inner {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .bottom-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            padding: 7px 2px 9px;
+        }
+        .bottom-nav-btn {
+            background: transparent;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(0.56rem, 2.25vw, 0.68rem);
+            font-weight: 500;
+            color: var(--text-subtle);
+            cursor: pointer;
+            padding: 2px 1px;
+            white-space: nowrap;
+            transition: color 0.15s;
+        }
+        .bottom-nav-btn.active {
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .tasbeeh-preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: 0 0 18px;
+        }
+        .tasbeeh-preset-btn {
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-2);
+            color: var(--text-muted);
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .tasbeeh-preset-btn.active {
+            background: var(--gold);
+            color: var(--on-accent);
+            border-color: var(--gold);
+        }
+
+        /* --- BACK BUTTONS & TOOLBARS --- */
         .back-btn-modern {
             display: inline-flex;
             align-items: center;
@@ -244,22 +581,21 @@
             background: var(--surface-1);
             color: var(--text-main);
             border: 1px solid var(--border-subtle);
-            padding: 9px 15px;
+            padding: 8px 14px;
             border-radius: 999px;
             cursor: pointer;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             font-family: 'Outfit', sans-serif;
-            font-size: 0.88rem;
-            font-weight: 500;
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-soft);
             transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
         }
-        .back-btn-modern:hover { border-color: var(--border-gold); }
+        .back-btn-modern:hover { border-color: var(--gold-bright); }
         .back-btn-modern:active { transform: scale(0.97); }
 
         .reader-toolbar {
             position: sticky;
-            top: 10px;
+            top: 8px;
             z-index: 40;
             display: flex;
             align-items: center;
@@ -269,9 +605,7 @@
             padding: 8px 10px;
             border-radius: 999px;
             background: var(--surface-elevated);
-            border: 1px solid var(--border-gold);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
             box-shadow: var(--shadow-soft);
         }
         .font-controls {
@@ -291,7 +625,7 @@
             cursor: pointer;
             transition: border-color 0.2s, background-color 0.2s;
         }
-        .font-step-btn:hover { border-color: var(--border-gold); color: var(--gold); }
+        .font-step-btn:hover { border-color: var(--gold); color: var(--gold); }
 
         /* --- HERO BANNER & ORNAMENT --- */
         .header-banner {
@@ -853,9 +1187,9 @@
         .home-btn:active { transform: scale(0.985); }
         .home-btn.primary {
             background: var(--btn-gradient);
-            border: 1px solid var(--border-gold);
-            color: #F2F6F8;
-            box-shadow: 0 8px 22px -6px rgba(7, 19, 36, 0.55);
+            border: 1px solid transparent;
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px -6px rgba(13, 59, 102, 0.35);
         }
         .home-btn.primary:hover { filter: brightness(1.06); }
         .home-btn.solo {
@@ -895,8 +1229,8 @@
         }
         .join-badge {
             background: var(--btn-gradient);
-            border: 1px solid var(--border-gold);
-            color: #F2F6F8;
+            border: 1px solid transparent;
+            color: #FFFFFF;
             padding: 6px 14px;
             border-radius: 999px;
             font-size: 0.76rem;
@@ -1095,7 +1429,7 @@
             white-space: nowrap;
         }
 
-        #tap-btn.tasbeeh-pad {
+        .tasbeeh-pad {
             flex: 1;
             min-width: 0;
             background: var(--surface-2);
@@ -1115,13 +1449,13 @@
             box-shadow: var(--shadow-soft);
             transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
         }
-        #tap-btn.tasbeeh-pad:hover:not(:disabled) {
+        .tasbeeh-pad:hover:not(:disabled) {
             border-color: var(--gold);
             background: var(--surface-elevated);
         }
-        #tap-btn.tasbeeh-pad:active:not(:disabled) { transform: scale(0.99); }
-        #tap-btn.tasbeeh-pad:disabled,
-        #tap-btn.tasbeeh-pad.is-finished {
+        .tasbeeh-pad:active:not(:disabled) { transform: scale(0.99); }
+        .tasbeeh-pad:disabled,
+        .tasbeeh-pad.is-finished {
             opacity: 0.6;
             cursor: default;
             border-color: var(--border-subtle);
@@ -1155,13 +1489,15 @@
             transform: translateX(-50%);
             background: repeating-linear-gradient(
                 180deg,
-                #E2E8F0 0px,
-                #E2E8F0 3px,
+                #CBD5E1 0px,
+                #CBD5E1 3px,
                 #64748B 3px,
                 #64748B 5px
             );
-            opacity: 0.78;
+            opacity: 0.85;
             border-radius: 999px;
+        }
+        [data-theme="dark"] .tasbeeh-cord {
             box-shadow: 0 0 6px rgba(226, 232, 240, 0.25);
         }
         .tasbeeh-bead {
@@ -1172,14 +1508,14 @@
             border-radius: 50%;
             transform: translateX(-50%);
             background:
-                radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.85) 0%, rgba(242, 246, 248, 0.35) 14%, transparent 32%),
+                radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.88) 0%, rgba(242, 246, 248, 0.35) 14%, transparent 32%),
                 radial-gradient(circle at 68% 72%, rgba(35, 137, 187, 0.72) 0%, transparent 45%),
-                radial-gradient(circle at 44% 44%, #2389BB 0%, #154578 55%, #071324 100%);
+                radial-gradient(circle at 44% 44%, #2389BB 0%, #0D3B66 58%, #061A33 100%);
             border: 1px solid rgba(148, 176, 191, 0.45);
             box-shadow:
-                0 6px 14px rgba(4, 11, 22, 0.72),
+                0 5px 12px rgba(13, 59, 102, 0.36),
                 inset 0 2px 4px rgba(242, 246, 248, 0.25),
-                inset 0 -4px 8px rgba(4, 11, 22, 0.82);
+                inset 0 -4px 8px rgba(4, 11, 22, 0.65);
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         }
         .tasbeeh-bead::after {
@@ -1190,7 +1526,7 @@
             width: 9px;
             height: 5px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.85);
             transform: rotate(-28deg);
             filter: blur(0.3px);
         }
@@ -1202,20 +1538,20 @@
             transform: translateX(-50%);
             border-radius: 999px;
             background: linear-gradient(90deg, #475569 0%, #F8FAFC 32%, #94A3B8 55%, #F1F5F9 78%, #334155 100%);
-            border: 0.5px solid rgba(248, 250, 252, 0.7);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+            border: 0.5px solid rgba(100, 116, 139, 0.5);
+            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.25);
             z-index: 5;
         }
         .tasbeeh-bead.active-bead {
             width: 40px;
             height: 40px;
             top: 50px;
-            border: 1.5px solid var(--gold);
+            border: 2px solid #D9B24C;
             box-shadow:
-                0 10px 22px rgba(4, 11, 22, 0.78),
+                0 8px 18px rgba(13, 59, 102, 0.40),
                 0 0 0 4px rgba(217, 178, 76, 0.22),
                 inset 0 2px 5px rgba(255, 255, 255, 0.32),
-                inset 0 -5px 9px rgba(4, 11, 22, 0.82);
+                inset 0 -5px 9px rgba(4, 11, 22, 0.70);
             z-index: 4;
         }
         .tasbeeh-stage.compact .tasbeeh-bead.active-bead {
@@ -1233,14 +1569,14 @@
             position: absolute;
             bottom: 3px;
             right: 12px;
+            color: #475569;
+            opacity: 0.85;
+            filter: drop-shadow(0 1px 2px rgba(13, 34, 64, 0.2));
+        }
+        [data-theme="dark"] .tasbeeh-charm {
             color: #CBD5E1;
             opacity: 0.78;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
-        }
-        [data-theme="light"] .tasbeeh-charm {
-            color: #475569;
-            opacity: 0.85;
-            filter: drop-shadow(0 1px 2px rgba(13, 34, 64, 0.25));
         }
         .tasbeeh-bead.top-1 { top: -14px; width: 30px; height: 30px; opacity: 0.72; z-index: 2; }
         .tasbeeh-bead.top-2 { top: 18px; width: 32px; height: 32px; opacity: 0.92; z-index: 3; }
@@ -1344,7 +1680,7 @@
 
         #tasbeeh-drawer {
             position: fixed;
-            bottom: 14px;
+            bottom: 72px;
             left: 50%;
             transform: translateX(-50%);
             width: calc(100% - 24px);
@@ -1636,87 +1972,150 @@
 
 <main class="app-shell">
 
+<header class="app-top-chrome" id="app-top-chrome">
+    <div class="app-top-header">
+        <div>
+            <div class="header-greeting-sub">Assalamu Alaikum</div>
+            <div class="header-greeting-title" onclick="showSuperHome()" style="cursor:pointer;">Majmua Aamaal <span style="font-size:0.75rem;color:var(--text-subtle);">&#9662;</span></div>
+        </div>
+    </div>
+
+    <div class="durood-banner-strip">
+        <img src="durood-calligraphy.png" alt="Allahumma Salli Wa Sallim Ala Nabiyyina Muhammadin Wa Ala Alihi Wa Sahbihi Ajma'in" class="durood-calligraphy-img">
+    </div>
+</header>
+
 <div id="super-home-screen" class="modern-screen screen-animate hidden">
-    <header class="top-bar">
-        <div class="brand-lockup">
-            <div class="brand-mark" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <rect x="7" y="7" width="18" height="18" rx="1"/>
-                    <rect x="7" y="7" width="18" height="18" rx="1" transform="rotate(45 16 16)"/>
-                    <circle cx="16" cy="16" r="3.5"/>
-                </svg>
+    <div class="split-bismillah-bar">
+        <div class="split-half">
+            <div class="split-arabic">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+            <div class="split-caption">Begin With Blessings</div>
+        </div>
+        <div class="split-half">
+            <div class="split-arabic">اَلصَّلٰوةُ وَالسَّلَامُ عَلَيْكَ</div>
+            <div class="split-caption">Daily Awrad &amp; Khatm</div>
+        </div>
+    </div>
+
+    <div class="dual-launch-grid">
+        <div class="dual-launch-card" onclick="startSoloMode()">
+            <div>
+                <div class="dual-launch-title">Start Solo Zikr</div>
+                <div class="dual-launch-sub">Personal Khatm &amp; interactive Tasbeeh</div>
+            </div>
+            <div class="dual-launch-footer">
+                <span class="dual-launch-link">Start Now</span>
+                <span class="dual-launch-icon"><img src="icon-be-nazeer-amal.png" alt=""></span>
+            </div>
+        </div>
+        <div class="dual-launch-card" onclick="showJoinScreen()">
+            <div>
+                <div class="dual-launch-title">Join Live Group</div>
+                <div class="dual-launch-sub">Real-time synced Mehfil &amp; sessions</div>
+            </div>
+            <div class="dual-launch-footer">
+                <span class="dual-launch-link">Join Now</span>
+                <span class="dual-launch-icon"><img src="icon-khatme-qadirya.png" alt=""></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-header-row">
+        <h2 class="section-heading-clean">Your Collections</h2>
+        <button type="button" class="section-view-all" onclick="showAwkHome()">View All &rarr;</button>
+    </div>
+
+    <div class="collections-grid" id="home-collections-grid">
+        <div class="collection-shelf-card" data-cats="ALL MORNING EVENING NIGHT" onclick="showInnerHome()">
+            <div class="collection-top-row">
+                <span class="collection-mini-badge">LIVE SYNC</span>
+                <div class="collection-icon-pill"><img src="icon-khatme-qadirya.png" alt="Khatme Qadirya"></div>
             </div>
             <div>
-                <div class="brand-title">Majmua Aamaal</div>
-                <div class="brand-subtitle">مجموعہ اعمال</div>
+                <div class="collection-urdu"><img src="title-khatme-qadirya.png" alt="ختمِ قادریہ شریف" class="collection-urdu-img"></div>
+                <div class="collection-eng">Khatme Qadirya</div>
+                <div class="collection-meta">Group &amp; Solo · 111x</div>
+            </div>
+            <div class="collection-footer-row">
+                <span class="collection-tag-chip">19 Zikr</span>
+                <span class="collection-outline-btn">Recite</span>
             </div>
         </div>
-        <div class="top-actions">
-            <button type="button" class="icon-btn" id="theme-quick-btn" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle theme">
-                <svg id="theme-quick-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                </svg>
-            </button>
-            <button type="button" class="icon-btn" onclick="showSettings()" aria-label="Settings" title="Settings">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                </svg>
-            </button>
-        </div>
-    </header>
 
-    <section class="header-banner">
-        <h2 class="header-main-title">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</h2>
-        <div class="ornament-divider" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
-            </svg>
-        </div>
-        <h3 class="header-sub-title">اَلصَّلٰوةُ وَالسَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ</h3>
-    </section>
-
-    <p class="section-eyebrow">Collections</p>
-
-    <div class="cards-stack">
-        <div class="modern-card" onclick="showInnerHome()">
-            <span class="card-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-            </span>
-            <div class="card-text-content">
-                <h3>ختمِ قادریہ شریف</h3><p>Khatme Qadirya Shareef</p>
+        <div class="collection-shelf-card" data-cats="ALL MORNING EVENING" onclick="showBenazeerHome()">
+            <div class="collection-top-row">
+                <span class="collection-mini-badge">PROTECTION</span>
+                <div class="collection-icon-pill"><img src="icon-be-nazeer-amal.png" alt="Be Nazeer Amal"></div>
             </div>
-            <div class="card-icon-box"><img src="icon-khatme-qadirya.png" alt="Khatme Qadirya" class="card-icon-img"></div>
+            <div>
+                <div class="collection-urdu"><img src="title-be-nazeer-amal.png" alt="بے نظیر عمل" class="collection-urdu-img"></div>
+                <div class="collection-eng">Be-Nazeer Amal</div>
+                <div class="collection-meta">Subh &amp; Sham · Naqsh</div>
+            </div>
+            <div class="collection-footer-row">
+                <span class="collection-tag-chip">Dua + Taweez</span>
+                <span class="collection-outline-btn">Open</span>
+            </div>
         </div>
 
-        <div class="modern-card" onclick="showBenazeerHome()">
-            <span class="card-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-            </span>
-            <div class="card-text-content">
-                <h3>بے نظیر عمل</h3><p>Be-Nazeer Amal</p>
+        <div class="collection-shelf-card" data-cats="ALL MORNING EVENING NIGHT" onclick="showAwkHome()">
+            <div class="collection-top-row">
+                <span class="collection-mini-badge">12 SECTIONS</span>
+                <div class="collection-icon-pill"><img src="icon-al-wazifatul-karima.png" alt="Al Wazifatul Karima"></div>
             </div>
-            <div class="card-icon-box"><img src="icon-be-nazeer-amal.png" alt="Be Nazeer Amal" class="card-icon-img"></div>
+            <div>
+                <div class="collection-urdu"><img src="title-al-wazifatul-karima.png" alt="الوَظِيفَةُ الْكَرِيمَة" class="collection-urdu-img"></div>
+                <div class="collection-eng">Al-Wazifatul Karima</div>
+                <div class="collection-meta">Daily Time Slots</div>
+            </div>
+            <div class="collection-footer-row">
+                <span class="collection-tag-chip">Complete</span>
+                <span class="collection-outline-btn">Open</span>
+            </div>
         </div>
 
-        <div class="modern-card" onclick="showAwkHome()">
-            <span class="card-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-            </span>
-            <div class="card-text-content">
-                <h3>الوَظِيفَةُ الْكَرِيمَة</h3><p>Al-Wazifatul Karima</p>
+        <div class="collection-shelf-card" data-cats="ALL" onclick="showToast('Shajra-e-Aaliyah will be available in the next update.')">
+            <div class="collection-top-row">
+                <span class="collection-mini-badge is-soon">SOON</span>
+                <div class="collection-icon-pill"><img src="icon-shajra-e-aaliyah.png" alt="Shajra e Aaliyah"></div>
             </div>
-            <div class="card-icon-box"><img src="icon-al-wazifatul-karima.png" alt="Al Wazifatul Karima" class="card-icon-img"></div>
+            <div>
+                <div class="collection-urdu"><img src="title-shajra-e-aaliyah.png" alt="شجرہ عالیہ" class="collection-urdu-img"></div>
+                <div class="collection-eng">Shajra-e-Aaliyah</div>
+                <div class="collection-meta">Upcoming Update</div>
+            </div>
+            <div class="collection-footer-row">
+                <span class="collection-tag-chip">Silsila</span>
+                <span class="collection-outline-btn">Soon</span>
+            </div>
         </div>
+    </div>
 
-        <div class="modern-card" onclick="showToast('Shajra-e-Aaliyah will be available in the next update.')">
-            <span class="card-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-            </span>
-            <div class="card-text-content">
-                <h3>شجرہ عالیہ</h3><p>Shajra-e-Aaliyah</p>
-                <span class="soon-pill">Coming Soon</span>
+    <div class="section-header-row">
+        <h2 class="section-heading-clean">Daily Times</h2>
+    </div>
+
+    <div class="daily-times-shelf">
+        <div class="daily-time-card" onclick="showAwkContent('awk-subh-sham')">
+            <span class="daily-time-pill">Morning &amp; Eve</span>
+            <div>
+                <div class="daily-time-title">Subh &amp; Sham</div>
+                <div class="daily-time-sub">14 Duas &rarr;</div>
             </div>
-            <div class="card-icon-box"><img src="icon-shajra-e-aaliyah.png" alt="Shajra e Aaliyah" class="card-icon-img"></div>
+        </div>
+        <div class="daily-time-card" onclick="showAwkContent('awk-panjwaqta')">
+            <span class="daily-time-pill">5 Prayers</span>
+            <div>
+                <div class="daily-time-title">Panjwaqta</div>
+                <div class="daily-time-sub">Panj Ganj &rarr;</div>
+            </div>
+        </div>
+        <div class="daily-time-card" onclick="showAwkContent('awk-shab')">
+            <span class="daily-time-pill">Night</span>
+            <div>
+                <div class="daily-time-title">Yaseen &amp; Mulk</div>
+                <div class="daily-time-sub">Surahs &rarr;</div>
+            </div>
         </div>
     </div>
 </div>
@@ -2525,7 +2924,99 @@
     </div>
 </div>
 
+<div class="glass-card screen-animate hidden" id="tasbeeh-screen">
+    <div class="screen-top-row">
+        <button class="back-btn-modern" onclick="showSuperHome()">&larr; Home</button>
+    </div>
+    <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 3.1rem; font-weight: normal; margin: 0 0 2px; color: var(--gold);">تسبیح خانہ</h1>
+    <p class="panel-subheading" style="margin-bottom: 14px;">Personal Tasbeeh Counter &bull; Tap bead to count</p>
+
+    <div class="tasbeeh-preset-row" id="tasbeeh-preset-row">
+        <button type="button" class="tasbeeh-preset-btn active" onclick="setPersonalTasbeehTarget(0)">&infin; Free</button>
+        <button type="button" class="tasbeeh-preset-btn" onclick="setPersonalTasbeehTarget(33)">33</button>
+        <button type="button" class="tasbeeh-preset-btn" onclick="setPersonalTasbeehTarget(41)">41</button>
+        <button type="button" class="tasbeeh-preset-btn" onclick="setPersonalTasbeehTarget(100)">100</button>
+        <button type="button" class="tasbeeh-preset-btn" onclick="setPersonalTasbeehTarget(111)">111</button>
+    </div>
+
+    <div class="zikr-counter-row">
+        <div class="progress-container">
+            <svg class="progress-ring" width="140" height="140" viewBox="0 0 140 140">
+                <circle class="progress-ring__bg" stroke-width="7" fill="transparent" r="60" cx="70" cy="70"/>
+                <circle class="progress-ring__circle" id="tasbeeh-screen-ring" stroke-width="7" stroke-linecap="round" fill="transparent" r="60" cx="70" cy="70"/>
+            </svg>
+            <div class="counter-text" id="tasbeeh-screen-count">0</div>
+            <div class="target-label" id="tasbeeh-screen-target">Target: &infin;</div>
+        </div>
+        <button type="button" id="tasbeeh-screen-tap-btn" class="tasbeeh-pad pulsing" onclick="handleDrawerTap()" aria-label="Tap Tasbeeh bead to count">
+            <div class="tasbeeh-stage compact" id="screen-tasbeeh-stage">
+                <div class="tasbeeh-cord"></div>
+                <div class="tasbeeh-top-stack">
+                    <div class="tasbeeh-bead top-1"></div>
+                    <div class="tasbeeh-silver-spacer" style="top: 9px;"></div>
+                    <div class="tasbeeh-bead top-2"></div>
+                    <div class="tasbeeh-silver-spacer" style="top: 37px;"></div>
+                    <div class="tasbeeh-bead active-bead" id="screen-active-bead"></div>
+                </div>
+                <svg class="tasbeeh-guide-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>
+                </svg>
+                <div class="tasbeeh-bottom-stack">
+                    <div class="tasbeeh-silver-spacer" style="bottom: 42px;"></div>
+                    <div class="tasbeeh-bead bottom-1"></div>
+                    <div class="tasbeeh-bead bottom-2"></div>
+                </div>
+                <svg class="tasbeeh-charm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M16 14.5A5.5 5.5 0 0 1 9.5 6a5.5 5.5 0 1 0 6.5 8.5z"/>
+                    <circle cx="15" cy="8" r="1" fill="currentColor"/>
+                </svg>
+            </div>
+            <span class="tasbeeh-hint">Tap bead</span>
+        </button>
+    </div>
+
+    <div class="admin-btn-row" style="margin-top: 8px;">
+        <button type="button" class="admin-btn" style="color: var(--danger);" onclick="resetDrawerCount()">Reset Count</button>
+        <button type="button" class="admin-btn" style="color: var(--gold);" onclick="showLandingScreen()">Live Khatm &raquo;</button>
+    </div>
+</div>
+
 </main>
+
+<footer class="bottom-chrome" id="bottom-chrome">
+    <div class="bottom-chrome-inner">
+        <nav class="bottom-nav-grid" aria-label="Bottom Navigation">
+            <button type="button" class="bottom-nav-btn active" data-bottom-nav="home" onclick="showSuperHome()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>Home</span>
+            </button>
+            <button type="button" class="bottom-nav-btn" data-bottom-nav="khatm" onclick="showInnerHome()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.5 2.5 5 5 5 9a5 5 0 0 1-10 0c0-4 2.5-6.5 5-9z"/><path d="M12 21v-2"/></svg>
+                <span>Khatm</span>
+            </button>
+            <button type="button" class="bottom-nav-btn" data-bottom-nav="benazeer" onclick="showBenazeerHome()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Be-Nazeer</span>
+            </button>
+            <button type="button" class="bottom-nav-btn" data-bottom-nav="wazaif" onclick="showAwkHome()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Wazaif</span>
+            </button>
+            <button type="button" class="bottom-nav-btn" data-bottom-nav="shajra" onclick="showToast('Shajra-e-Aaliyah will be available in the next update.')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M12 9c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 13c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg>
+                <span>Shajra</span>
+            </button>
+            <button type="button" class="bottom-nav-btn" data-bottom-nav="tasbeeh" onclick="showTasbeehScreen()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.5" fill="currentColor"/><circle cx="18.9" cy="8" r="1.5" fill="currentColor"/><circle cx="18.9" cy="16" r="1.5" fill="currentColor"/><circle cx="12" cy="20" r="1.5" fill="currentColor"/><circle cx="5.1" cy="16" r="1.5" fill="currentColor"/><circle cx="5.1" cy="8" r="1.5" fill="currentColor"/></svg>
+                <span>Tasbeeh</span>
+            </button>
+            <button type="button" class="bottom-nav-btn" data-bottom-nav="settings" onclick="showSettings()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </div>
+</footer>
 
 <div id="app-toast" role="status" aria-live="polite"></div>
 
@@ -2577,10 +3068,10 @@
     <div class="modal-content">
         <h3 class="modal-title">Settings</h3>
         <div class="toggle-row">
-            <span class="toggle-label">Appearance<span class="toggle-sub">Nili Night or Porcelain Day</span></span>
+            <span class="toggle-label">Appearance<span class="toggle-sub">Porcelain Day (Default) or Nili Night</span></span>
             <div class="seg-group">
+                <button type="button" class="seg-btn" id="theme-light-btn" onclick="setTheme('light')">Light</button>
                 <button type="button" class="seg-btn" id="theme-dark-btn" onclick="setTheme('dark')">Night</button>
-                <button type="button" class="seg-btn" id="theme-light-btn" onclick="setTheme('light')">Day</button>
             </div>
         </div>
         <div class="toggle-row">
@@ -2660,7 +3151,7 @@
     let availableSessions = [];
     let selectedSessionIdForJoin = null;
     let vibrationEnabled = localStorage.getItem('vib') !== 'false';
-    let currentTheme = localStorage.getItem('ma_theme') || 'dark';
+    let currentTheme = localStorage.getItem('ma_theme_v2') || 'light';
     let currentTextScale = parseFloat(localStorage.getItem('ma_text_scale')) || 1;
     let toastTimer = null;
 
@@ -2695,14 +3186,14 @@
     if(circle) { circle.style.strokeDasharray = `${circumference} ${circumference}`; circle.style.strokeDashoffset = circumference; }
 
     function applyTheme(theme) {
-        currentTheme = theme === 'light' ? 'light' : 'dark';
-        if (currentTheme === 'light') {
-            document.documentElement.setAttribute('data-theme', 'light');
+        currentTheme = theme === 'dark' ? 'dark' : 'light';
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
         } else {
             document.documentElement.removeAttribute('data-theme');
         }
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#F1F5F8' : '#071324');
+        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'dark' ? '#071324' : '#0D3B66');
         const darkBtn = document.getElementById('theme-dark-btn');
         const lightBtn = document.getElementById('theme-light-btn');
         if (darkBtn) darkBtn.classList.toggle('active', currentTheme === 'dark');
@@ -2716,7 +3207,7 @@
     }
 
     function setTheme(theme) {
-        localStorage.setItem('ma_theme', theme);
+        localStorage.setItem('ma_theme_v2', theme);
         applyTheme(theme);
     }
 
@@ -2830,13 +3321,19 @@
             }
         } 
     });
+
+    function setActiveChromeNav(bottomTab) {
+        document.querySelectorAll('[data-bottom-nav]').forEach(el => {
+            el.classList.toggle('active', el.getAttribute('data-bottom-nav') === bottomTab);
+        });
+    }
     
     function hideAll() { 
         const screens = [
             'super-home-screen', 'awk-home-screen', 'awk-content-screen',
             'benazeer-home-screen', 'benazeer-barkaat-screen', 'benazeer-main-screen',
             'inner-home-screen', 'fazail-screen', 'landing-screen',
-            'create-screen', 'join-screen', 'app-screen'
+            'create-screen', 'join-screen', 'app-screen', 'tasbeeh-screen'
         ];
         screens.forEach(id => {
             const el = document.getElementById(id);
@@ -2847,13 +3344,15 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
     
-    function showSuperHome() { hideAll(); document.getElementById('super-home-screen').classList.remove('hidden'); }
+    function showSuperHome() { hideAll(); document.getElementById('super-home-screen').classList.remove('hidden'); setActiveChromeNav('home'); }
+    function showTasbeehScreen() { hideAll(); document.getElementById('tasbeeh-screen').classList.remove('hidden'); setActiveChromeNav('tasbeeh'); updateDrawerUI(); }
     
-    function showAwkHome() { hideAll(); document.getElementById('awk-home-screen').classList.remove('hidden'); }
+    function showAwkHome() { hideAll(); document.getElementById('awk-home-screen').classList.remove('hidden'); setActiveChromeNav('wazaif'); }
     function showAwkContent(sectionId) { 
         hideAll(); 
         const awkContentScreen = document.getElementById('awk-content-screen');
         awkContentScreen.classList.remove('hidden'); 
+        setActiveChromeNav('wazaif');
         
         const sections = document.querySelectorAll('.awk-section');
         sections.forEach(sec => sec.classList.add('hidden'));
@@ -2865,15 +3364,15 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
     
-    function showInnerHome() { hideAll(); document.getElementById('inner-home-screen').classList.remove('hidden'); }
-    function showFazail() { hideAll(); document.getElementById('fazail-screen').classList.remove('hidden'); }
-    function showLandingScreen() { hideAll(); document.getElementById('landing-screen').classList.remove('hidden'); }
-    function showCreateScreen() { hideAll(); document.getElementById('create-screen').classList.remove('hidden'); }
-    function showJoinScreen() { hideAll(); document.getElementById('join-screen').classList.remove('hidden'); }
+    function showInnerHome() { hideAll(); document.getElementById('inner-home-screen').classList.remove('hidden'); setActiveChromeNav('khatm'); }
+    function showFazail() { hideAll(); document.getElementById('fazail-screen').classList.remove('hidden'); setActiveChromeNav('khatm'); }
+    function showLandingScreen() { hideAll(); document.getElementById('landing-screen').classList.remove('hidden'); setActiveChromeNav('khatm'); }
+    function showCreateScreen() { hideAll(); document.getElementById('create-screen').classList.remove('hidden'); setActiveChromeNav('khatm'); }
+    function showJoinScreen() { hideAll(); document.getElementById('join-screen').classList.remove('hidden'); setActiveChromeNav('khatm'); }
     
-    function showBenazeerHome() { hideAll(); document.getElementById('benazeer-home-screen').classList.remove('hidden'); }
-    function showBenazeerBarkaat() { hideAll(); document.getElementById('benazeer-barkaat-screen').classList.remove('hidden'); }
-    function showBenazeerMain() { hideAll(); document.getElementById('benazeer-main-screen').classList.remove('hidden'); }
+    function showBenazeerHome() { hideAll(); document.getElementById('benazeer-home-screen').classList.remove('hidden'); setActiveChromeNav('benazeer'); }
+    function showBenazeerBarkaat() { hideAll(); document.getElementById('benazeer-barkaat-screen').classList.remove('hidden'); setActiveChromeNav('benazeer'); }
+    function showBenazeerMain() { hideAll(); document.getElementById('benazeer-main-screen').classList.remove('hidden'); setActiveChromeNav('benazeer'); }
 
     function handleAndroidBack() {
         const settingsModal = document.getElementById('settings-modal');
@@ -2888,6 +3387,7 @@
             const el = document.getElementById(id);
             return el && !el.classList.contains('hidden');
         };
+        if (isVisible('tasbeeh-screen')) { showSuperHome(); return; }
         if (isVisible('awk-content-screen')) { showAwkHome(); return; }
         if (isVisible('awk-home-screen')) { showSuperHome(); return; }
         if (isVisible('benazeer-barkaat-screen') || isVisible('benazeer-main-screen')) { showBenazeerHome(); return; }
@@ -2944,6 +3444,7 @@
 
         hideAll(); 
         document.getElementById('app-screen').classList.remove('hidden'); 
+        setActiveChromeNav('khatm');
         document.getElementById('live-visitor-badge').classList.remove('hidden');
         if(sessionTitleDisplay) sessionTitleDisplay.innerText = "Session: " + data.state.sessionName; 
         
@@ -3077,11 +3578,46 @@
         if (drawerTasbeehEl) drawerTasbeehEl.classList.add('hidden');
     }
 
+    const screenTasbeehStage = document.getElementById('screen-tasbeeh-stage');
+    const screenActiveBead = document.getElementById('screen-active-bead');
+    const screenTasbeehCount = document.getElementById('tasbeeh-screen-count');
+    const screenTasbeehTarget = document.getElementById('tasbeeh-screen-target');
+    const screenTasbeehRing = document.getElementById('tasbeeh-screen-ring');
+    const tasbeehRingRadius = screenTasbeehRing && screenTasbeehRing.r ? screenTasbeehRing.r.baseVal.value : 60;
+    const tasbeehRingCircumference = tasbeehRingRadius * 2 * Math.PI;
+    if (screenTasbeehRing) {
+        screenTasbeehRing.style.strokeDasharray = `${tasbeehRingCircumference} ${tasbeehRingCircumference}`;
+        screenTasbeehRing.style.strokeDashoffset = tasbeehRingCircumference;
+    }
+
     function updateDrawerUI() {
         const target = drawerTargets[drawerTargetIndex];
         if (drawerCountDisplay) drawerCountDisplay.innerText = drawerCount;
         if (drawerTargetBtn) drawerTargetBtn.innerText = target === 0 ? 'Target: ∞' : `Target: ${target}`;
         if (drawerTargetLabel) drawerTargetLabel.innerText = target === 0 ? '' : `/ ${target}`;
+        if (screenTasbeehCount) screenTasbeehCount.innerText = drawerCount;
+        if (screenTasbeehTarget) screenTasbeehTarget.innerText = target === 0 ? 'Target: ∞' : `Target: ${target}`;
+        if (screenTasbeehRing) {
+            if (target > 0) {
+                const pct = Math.min(drawerCount / target, 1);
+                screenTasbeehRing.style.strokeDashoffset = tasbeehRingCircumference - pct * tasbeehRingCircumference;
+            } else {
+                const pct33 = (drawerCount % 33) / 33;
+                screenTasbeehRing.style.strokeDashoffset = drawerCount > 0 && drawerCount % 33 === 0 ? 0 : tasbeehRingCircumference - pct33 * tasbeehRingCircumference;
+            }
+        }
+        document.querySelectorAll('.tasbeeh-preset-btn').forEach(btn => {
+            const val = btn.textContent.includes('Free') ? 0 : parseInt(btn.textContent, 10);
+            btn.classList.toggle('active', val === target);
+        });
+    }
+
+    function setPersonalTasbeehTarget(val) {
+        const idx = drawerTargets.indexOf(val);
+        if (idx >= 0) {
+            drawerTargetIndex = idx;
+            updateDrawerUI();
+        }
     }
 
     function cycleDrawerTarget() {
@@ -3092,6 +3628,7 @@
     function resetDrawerCount() {
         drawerCount = 0;
         if (drawerActiveBead) drawerActiveBead.classList.remove('is-gold-bead');
+        if (screenActiveBead) screenActiveBead.classList.remove('is-gold-bead');
         updateDrawerUI();
     }
 
@@ -3100,6 +3637,7 @@
         drawerCount++;
         updateDrawerUI();
         animateTasbeehBead(drawerTasbeehStage, drawerActiveBead, drawerCount);
+        animateTasbeehBead(screenTasbeehStage, screenActiveBead, drawerCount);
         const target = drawerTargets[drawerTargetIndex];
         if (target > 0 && drawerCount === target) {
             if (navigator.vibrate && vibrationEnabled) navigator.vibrate([120, 60, 120]);
