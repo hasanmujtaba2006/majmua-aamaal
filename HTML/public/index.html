@@ -397,13 +397,14 @@
             height: 38px;
             border-radius: 11px;
             background: var(--card-icon-bg);
-            padding: 7px;
+            padding: 0;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
         }
-        .collection-icon-pill img { width: 100%; height: 100%; object-fit: contain; }
+        .collection-icon-pill img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .collection-urdu {
             display: flex;
             justify-content: flex-end;
@@ -2029,7 +2030,7 @@
         <div class="collection-shelf-card" data-cats="ALL MORNING EVENING NIGHT" onclick="showInnerHome()">
             <div class="collection-top-row">
                 <span class="collection-mini-badge">LIVE SYNC</span>
-                <div class="collection-icon-pill"><img src="icon-khatme-qadirya.png" alt="Khatme Qadirya"></div>
+                <div class="collection-icon-pill"><img src="collection-logo-khatme-qadirya.jpg" alt="Khatme Qadirya"></div>
             </div>
             <div>
                 <div class="collection-urdu"><img src="title-khatme-qadirya.png" alt="ختمِ قادریہ شریف" class="collection-urdu-img"></div>
@@ -2045,7 +2046,7 @@
         <div class="collection-shelf-card" data-cats="ALL MORNING EVENING" onclick="showBenazeerHome()">
             <div class="collection-top-row">
                 <span class="collection-mini-badge">PROTECTION</span>
-                <div class="collection-icon-pill"><img src="icon-be-nazeer-amal.png" alt="Be Nazeer Amal"></div>
+                <div class="collection-icon-pill"><img src="collection-logo-be-nazeer-amal.jpg" alt="Be Nazeer Amal"></div>
             </div>
             <div>
                 <div class="collection-urdu"><img src="title-be-nazeer-amal.png" alt="بے نظیر عمل" class="collection-urdu-img"></div>
@@ -2061,7 +2062,7 @@
         <div class="collection-shelf-card" data-cats="ALL MORNING EVENING NIGHT" onclick="showAwkHome()">
             <div class="collection-top-row">
                 <span class="collection-mini-badge">12 SECTIONS</span>
-                <div class="collection-icon-pill"><img src="icon-al-wazifatul-karima.png" alt="Al Wazifatul Karima"></div>
+                <div class="collection-icon-pill"><img src="collection-logo-al-wazifatul-karima.jpg" alt="Al Wazifatul Karima"></div>
             </div>
             <div>
                 <div class="collection-urdu"><img src="title-al-wazifatul-karima.png" alt="الوَظِيفَةُ الْكَرِيمَة" class="collection-urdu-img"></div>
@@ -2077,7 +2078,7 @@
         <div class="collection-shelf-card" data-cats="ALL" onclick="showToast('Shajra-e-Aaliyah will be available in the next update.')">
             <div class="collection-top-row">
                 <span class="collection-mini-badge is-soon">SOON</span>
-                <div class="collection-icon-pill"><img src="icon-shajra-e-aaliyah.png" alt="Shajra e Aaliyah"></div>
+                <div class="collection-icon-pill"><img src="collection-logo-shajra-e-aaliyah.jpg" alt="Shajra e Aaliyah"></div>
             </div>
             <div>
                 <div class="collection-urdu"><img src="title-shajra-e-aaliyah.png" alt="شجرہ عالیہ" class="collection-urdu-img"></div>
