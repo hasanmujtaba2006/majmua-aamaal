@@ -12,6 +12,8 @@
     <meta name="theme-color" content="#0D3B66">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
     <link rel="apple-touch-icon" href="/icon-192.png">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Gulzar&display=swap" rel="stylesheet">
     <style>
@@ -239,38 +241,6 @@
         }
 
         /* --- VARIANT 2 HOME MODULES --- */
-        .split-bismillah-bar {
-            display: flex;
-            align-items: stretch;
-            background: var(--surface-1);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            padding: 11px 10px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow-soft);
-        }
-        .split-half {
-            flex: 1;
-            text-align: center;
-            padding: 0 8px;
-        }
-        .split-half:first-child { border-right: 1px solid var(--border-subtle); }
-        .split-arabic {
-            font-family: 'Al Qalam Quran', serif;
-            font-size: 1.05rem;
-            color: var(--gold);
-            line-height: 1.65;
-            direction: rtl;
-        }
-        .split-caption {
-            font-size: 0.65rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-subtle);
-            margin-top: 2px;
-        }
-
         .dual-launch-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1987,17 +1957,6 @@
 </header>
 
 <div id="super-home-screen" class="modern-screen screen-animate hidden">
-    <div class="split-bismillah-bar">
-        <div class="split-half">
-            <div class="split-arabic">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</div>
-            <div class="split-caption">Begin With Blessings</div>
-        </div>
-        <div class="split-half">
-            <div class="split-arabic">اَلصَّلٰوةُ وَالسَّلَامُ عَلَيْكَ</div>
-            <div class="split-caption">Daily Awrad &amp; Khatm</div>
-        </div>
-    </div>
-
     <div class="dual-launch-grid">
         <div class="dual-launch-card" onclick="startSoloMode()">
             <div>
