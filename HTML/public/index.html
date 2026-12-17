@@ -241,64 +241,6 @@
         }
 
         /* --- VARIANT 2 HOME MODULES --- */
-        .dual-launch-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-        .dual-launch-card {
-            background: var(--gold-soft);
-            border: 1px solid var(--border-gold);
-            border-radius: 18px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 122px;
-            cursor: pointer;
-            transition: transform 0.16s, box-shadow 0.2s;
-        }
-        .dual-launch-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
-        .dual-launch-card:active { transform: scale(0.98); }
-        .dual-launch-title {
-            font-size: 0.94rem;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.25;
-        }
-        .dual-launch-sub {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-            line-height: 1.3;
-        }
-        .dual-launch-footer {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            margin-top: 12px;
-        }
-        .dual-launch-link {
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: var(--gold);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-        .dual-launch-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: var(--card-icon-bg);
-            color: #F2F6F8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6px;
-        }
-        .dual-launch-icon img { width: 100%; height: 100%; object-fit: contain; }
-
         .section-header-row {
             display: flex;
             align-items: center;
@@ -427,56 +369,6 @@
             background: var(--surface-1);
             color: var(--gold);
             cursor: pointer;
-        }
-
-        .daily-times-shelf {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            scrollbar-width: none;
-        }
-        .daily-times-shelf::-webkit-scrollbar { display: none; }
-        .daily-time-card {
-            min-width: 124px;
-            flex: 1 0 124px;
-            background: var(--brass-soft);
-            border: 1px solid rgba(180, 83, 9, 0.14);
-            border-radius: 18px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 102px;
-            cursor: pointer;
-            transition: transform 0.15s;
-        }
-        .daily-time-card:active { transform: scale(0.97); }
-        .daily-time-pill {
-            display: inline-block;
-            width: fit-content;
-            font-size: 0.64rem;
-            font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.88);
-            color: #0F172A;
-        }
-        [data-theme="dark"] .daily-time-pill {
-            background: rgba(7, 19, 36, 0.75);
-            color: #F2F6F8;
-        }
-        .daily-time-title {
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-top: 10px;
-        }
-        .daily-time-sub {
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: var(--brass-text);
-            margin-top: 2px;
         }
 
         /* --- BOTTOM 5-TAB NAVIGATION & PERSONAL TASBEEH SCREEN --- */
@@ -1957,29 +1849,6 @@
 </header>
 
 <div id="super-home-screen" class="modern-screen screen-animate hidden">
-    <div class="dual-launch-grid">
-        <div class="dual-launch-card" onclick="startSoloMode()">
-            <div>
-                <div class="dual-launch-title">Start Solo Zikr</div>
-                <div class="dual-launch-sub">Personal Khatm &amp; interactive Tasbeeh</div>
-            </div>
-            <div class="dual-launch-footer">
-                <span class="dual-launch-link">Start Now</span>
-                <span class="dual-launch-icon"><img src="icon-be-nazeer-amal.png" alt=""></span>
-            </div>
-        </div>
-        <div class="dual-launch-card" onclick="showJoinScreen()">
-            <div>
-                <div class="dual-launch-title">Join Live Group</div>
-                <div class="dual-launch-sub">Real-time synced Mehfil &amp; sessions</div>
-            </div>
-            <div class="dual-launch-footer">
-                <span class="dual-launch-link">Join Now</span>
-                <span class="dual-launch-icon"><img src="icon-khatme-qadirya.png" alt=""></span>
-            </div>
-        </div>
-    </div>
-
     <div class="section-header-row">
         <h2 class="section-heading-clean">Your Collections</h2>
         <button type="button" class="section-view-all" onclick="showAwkHome()">View All &rarr;</button>
@@ -2047,34 +1916,6 @@
             <div class="collection-footer-row">
                 <span class="collection-tag-chip">Silsila</span>
                 <span class="collection-outline-btn">Soon</span>
-            </div>
-        </div>
-    </div>
-
-    <div class="section-header-row">
-        <h2 class="section-heading-clean">Daily Times</h2>
-    </div>
-
-    <div class="daily-times-shelf">
-        <div class="daily-time-card" onclick="showAwkContent('awk-subh-sham')">
-            <span class="daily-time-pill">Morning &amp; Eve</span>
-            <div>
-                <div class="daily-time-title">Subh &amp; Sham</div>
-                <div class="daily-time-sub">14 Duas &rarr;</div>
-            </div>
-        </div>
-        <div class="daily-time-card" onclick="showAwkContent('awk-panjwaqta')">
-            <span class="daily-time-pill">5 Prayers</span>
-            <div>
-                <div class="daily-time-title">Panjwaqta</div>
-                <div class="daily-time-sub">Panj Ganj &rarr;</div>
-            </div>
-        </div>
-        <div class="daily-time-card" onclick="showAwkContent('awk-shab')">
-            <span class="daily-time-pill">Night</span>
-            <div>
-                <div class="daily-time-title">Yaseen &amp; Mulk</div>
-                <div class="daily-time-sub">Surahs &rarr;</div>
             </div>
         </div>
     </div>
