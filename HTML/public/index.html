@@ -48,6 +48,8 @@
             --pattern-opacity: 0.025;
             --arabic-scale: 1;
             --urdu-scale: 1;
+            --bismillah-color: #1B6E63;
+            --surah-header-color: #B45309;
         }
 
         [data-theme="dark"] {
@@ -79,6 +81,8 @@
             --shadow-card: 0 20px 50px -16px rgba(4, 11, 22, 0.82);
             --shadow-soft: 0 8px 24px -8px rgba(4, 11, 22, 0.55);
             --pattern-opacity: 0.06;
+            --bismillah-color: #6EE7C8;
+            --surah-header-color: #F4C97A;
         }
 
         @font-face { font-family: 'Al Qalam Quran'; src: url('Al Qalam Quran Majeed Web Regular.ttf') format('truetype'); font-display: swap; }
@@ -1248,6 +1252,86 @@
             user-select: text;
             text-align: center;
         }
+        .bismillah-line {
+            display: block;
+            font-family: 'Al Qalam Quran', serif;
+            font-size: calc(1.42rem * var(--arabic-scale)) !important;
+            line-height: 1.9;
+            color: var(--bismillah-color) !important;
+            text-align: center;
+            margin: 2px auto 10px;
+            letter-spacing: 0.01em;
+            font-weight: normal;
+            direction: rtl;
+        }
+        .bismillah-inline {
+            font-family: 'Al Qalam Quran', serif;
+            font-size: 0.84em;
+            color: var(--bismillah-color) !important;
+            font-weight: normal;
+        }
+        .surah-mini-title {
+            color: var(--surah-header-color) !important;
+        }
+        .arabic-text, .reading-text {
+            line-height: 2.35 !important;
+        }
+        .ayah-end {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 1.55em;
+            height: 1.55em;
+            padding: 0.08em 0.2em 0;
+            border-radius: 50%;
+            border: 1.6px solid var(--text-main);
+            box-shadow: inset 0 0 0 1.5px var(--surface-2), inset 0 0 0 2.4px var(--border-gold);
+            font-family: 'Al Qalam Quran', serif;
+            font-size: 0.54em;
+            line-height: 1;
+            vertical-align: middle;
+            margin: 0 0.2em;
+            color: var(--text-main);
+            direction: rtl;
+            white-space: nowrap;
+        }
+        .ayah-end .ayah-waqf {
+            position: absolute;
+            top: -1.18em;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Al Qalam Quran', serif;
+            font-size: 1.28em;
+            line-height: 1;
+            color: var(--surah-header-color);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .mid-waqf {
+            display: inline-block;
+            font-family: 'Al Qalam Quran', serif;
+            font-size: 0.72em;
+            line-height: 1;
+            vertical-align: super;
+            color: var(--surah-header-color);
+            margin: 0 0.12em 0 0.06em;
+            white-space: nowrap;
+        }
+        .mushaf-word-waqf {
+            white-space: nowrap;
+        }
+        .ayah-rosette {
+            display: inline-block;
+            width: 0.62em;
+            height: 0.62em;
+            border-radius: 50%;
+            border: 1.5px solid var(--surah-header-color);
+            box-shadow: inset 0 0 0 1.5px var(--surface-2);
+            vertical-align: middle;
+            margin: 0 0.25em;
+            opacity: 0.85;
+        }
         .ruku-indicator {
             display: block;
             margin: 22px auto;
@@ -1937,7 +2021,7 @@
             </div>
             <div class="collection-icon-pill"><img src="collection-logo-khatm-e-khwajgan.jpg" alt="Khatm e Khwajgan"></div>
             <div class="collection-center-titles">
-                <div class="collection-urdu"><span class="collection-urdu-text">ختمِ خواجگان</span></div>
+                <div class="collection-urdu"><img src="title-khatm-e-khwajgan.png" alt="ختم خواجگان چشت" class="collection-urdu-img"></div>
                 <div class="collection-eng">Khatm e Khwajgan</div>
                 <div class="collection-meta">Group &amp; Solo · 111x</div>
             </div>
@@ -1986,15 +2070,15 @@
             <span class="collection-outline-btn">Soon</span>
         </div>
 
-        <div class="collection-shelf-card" data-cats="ALL" onclick="showToast('Tosha Shareef Recipe is coming soon.')">
+        <div class="collection-shelf-card" data-cats="ALL" onclick="showToast('Tosha Gause Aazam recipe is coming soon.')">
             <div class="collection-top-row">
                 <span class="collection-mini-badge is-soon">SOON</span>
                 <span class="collection-tag-chip">Recipe</span>
             </div>
-            <div class="collection-icon-pill"><img src="collection-logo-tosha-shareef.jpg" alt="Tosha Shareef Recipe"></div>
+            <div class="collection-icon-pill"><img src="collection-logo-tosha-gause-aazam.jpg" alt="Tosha Gause Aazam"></div>
             <div class="collection-center-titles">
-                <div class="collection-urdu"><span class="collection-urdu-text">توشہ شریف</span></div>
-                <div class="collection-eng">Tosha Shareef Recipe</div>
+                <div class="collection-urdu"><img src="title-tosha-gause-aazam.png" alt="توشہ غوث اعظم" class="collection-urdu-img"></div>
+                <div class="collection-eng">Tosha Gause Aazam</div>
                 <div class="collection-meta">Coming Soon</div>
             </div>
             <span class="collection-outline-btn">Soon</span>
@@ -2335,16 +2419,16 @@
             
             <div style="margin-top: 24px;"></div>
                 <p style="color: var(--gold); margin-bottom: 5px;">(۳) الحمد و قل ایک ایک بار:</p>
-                <h3 class="surah-mini-title">سوره فاتحه</h3>
-                <div class="arabic-text">بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ<br>الْحَمْدُ لِلَّهِ رَبِّ الْعَلَمِينَ الرَّحْمَنِ الرَّحِيمِ مُلِكِ يَوْمِ الدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ  اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ  صِرْطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</div>
-                <h3 class="surah-mini-title">سوره کافرون</h3>
-                <div class="arabic-text">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ<br>قُلْ يَأَيُّهَا الْكَفِرُونَ  لَا أَعْبُدُ مَا تَعْبُدُونَ ﴿٢﴾ وَلَا أَنْتُمْ عَبدُونَ مَا اعْبُدُ  وَلَا أَنَا عَابِدُ مَا عَبَدُتُمْ ﴾ وَلَا أَنْتُمْ عَبدُونَ مَا أَعْبُدُ لَكُمْ دِينَكُمْ وَلِيَ دِينِ</div>
-                <h3 class="surah-mini-title">سوره اخلاص</h3>
-                <div class="arabic-text">بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ<br>قُلْ هُوَ اللهُ أَحَدٌ وَ اللهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِنَا وَلَمْ يُولَدُ ﴿٣﴾ وَلَمْ يَكُنْ لَّهُ كُفُوًا أَحَدٌ</div>
-                <h3 class="surah-mini-title">سوره فلق</h3>
-                <div class="arabic-text">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ<br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَ مِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ  وَ مِنْ شَرِّ النَّفْتِ فِي الْعُقَدِ ﴿ وَ مِنْ شَرِّ حَاسِدٍ إِذَا حَسَده</div>
-                <h3 class="surah-mini-title">سوره ناس</h3>
-                <div class="arabic-text">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ<br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَهِ النَّاسِ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ</div>
+                <h3 class="surah-mini-title">سُوْرَةُ الْفَاتِحَةِ</h3>
+                <div class="arabic-text"><span class="bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۙ۝١ الرَّحْمٰنِ الرَّحِيْمِ ۙ۝٢ مٰلِكِ يَوْمِ الدِّيْنِ ؕ۝٣ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ؕ۝٤ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۙ۝٥ صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ ۝٧</div>
+                <h3 class="surah-mini-title">سُوْرَةُ الْكٰفِرُوْنَ</h3>
+                <div class="arabic-text"><span class="bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَ ۙ۝١ لَآ اَعْبُدُ مَا تَعْبُدُوْنَ ۙ۝٢ وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ ۚ۝٣ وَلَآ اَنَا عَابِدٌ مَّا عَبَدْتُّمْ ۙ۝٤ وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ ؕ۝٥ لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ ۝٦</div>
+                <h3 class="surah-mini-title">سُوْرَةُ الْاِخْلَاصِ</h3>
+                <div class="arabic-text"><span class="bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ۝١ اَللّٰهُ الصَّمَدُ ۚ۝٢ لَمْ يَلِدْ ۙ وَلَمْ يُوْلَدْ ۙ۝٣ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ۝٤</div>
+                <h3 class="surah-mini-title">سُوْرَةُ الْفَلَقِ</h3>
+                <div class="arabic-text"><span class="bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۙ۝١ مِنْ شَرِّ مَا خَلَقَ ۙ۝٢ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۙ۝٣ وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ ۙ۝٤ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ۝٥</div>
+                <h3 class="surah-mini-title">سُوْرَةُ النَّاسِ</h3>
+                <div class="arabic-text"><span class="bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۙ۝١ مَلِكِ النَّاسِ ۙ۝٢ اِلٰهِ النَّاسِ ۙ۝٣ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۙ۝٤ الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ۙ۝٥ مِنَ الْجِنَّةِ وَالنَّاسِ ۝٦</div>
             
             <div style="margin-top: 24px;"></div>
                 <p style="color: var(--gold); margin-bottom: 5px;">(۴) ایک ایک بار:</p>
@@ -2363,7 +2447,7 @@
             
             <div style="margin-top: 24px;"></div>
                 <p style="color: var(--gold); margin-bottom: 5px;">(۷) سورہ کافرون پر خاتمہ کرے:</p>
-                <div class="arabic-text">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ<br>قُلْ يَأَيُّهَا الْكَفِرُونَ  لَا أَعْبُدُ مَا تَعْبُدُونَ ﴿٢﴾ وَلَا أَنْتُمْ عَبدُونَ مَا اعْبُدُ ﴿٣﴾ وَلَا أَنَا عَابِدُ مَا عَبَدُتُمْ  وَلَا أَنْتُمْ عَبدُونَ مَا أَعْبُدُ لَكُمْ دِينَكُمْ وَلِيَ دِينِ</div>
+                <div class="arabic-text"><span class="bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَ ۙ۝١ لَآ اَعْبُدُ مَا تَعْبُدُوْنَ ۙ۝٢ وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ ۚ۝٣ وَلَآ اَنَا عَابِدٌ مَّا عَبَدْتُّمْ ۙ۝٤ وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ ؕ۝٥ لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ ۝٦</div>
                 <div class="urdu-text">(فائدہ: اس کے بعد کلام کی حاجت ہو تو بات کر کے پھر پڑھ لے کہ اسی پر خاتمہ ہوگا۔ ان شاء اللہ)</div>
             </div>
         </div>
@@ -2489,12 +2573,12 @@
     <div class="fazail-content" style="text-align: center; width: 100%;">
         <p style="color: var(--gold); font-size: 1.2rem; margin-bottom: 12px;">اول و آخر تین بار یہ درود شریف پڑھیں</p>
         <div class="verse-block">
-            <div class="arabic-text">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+            <div class="arabic-text bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
             <div class="urdu-text">(اللہ کے نام سے شروع جو نہایت مہربان رحم والا)</div>
             <div class="arabic-text" style="margin-top: 15px;">اَلصَّلٰوةُ وَالسَّلَامُ عَلَيْكَ يَا دَافِعَ الْبَلَاءِ وَالْوَبَاءِ وَالْقَحْطِ وَالْمَرَضِ وَالْآلَمِ بِإِذْنِ اللَّهِ وَعَلَىٰ اٰلِكَ وَاَصْحَابِكَ يَا مُحَلِّلُ بِإِذْنِ اللَّهِ</div>
             <div class="urdu-text">(رحمت کاملہ اور سلامتی نازل ہو آپ پر اے بلاء، وباء، خشک سالی، بیماری اور غم کے دور فرمانے والے اللہ کے حکم سے اور صلوٰۃ وسلام ہو آپ کے آل و اصحاب پراے مشکلات کو حل فرمانے والے اللہ کے حکم سے۔)</div>
 
-            <div class="arabic-text">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+            <div class="arabic-text bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
             <div class="arabic-text">اَللَّهُمَّ رَبَّ السَّمٰوَاتِ وَرَبَّ الْعَرْشِ الْعَظِيمِ ، كُنْ لِي جَارًا مِّنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ، وَ شَرِّ الْجِنِّ وَالْإِنْسِ وَ اَتْبَاعِهِمْ أَنْ يُغِيرَ عَلَيْنَا أَحَدٌ مِّنْهُمْ وَيُطْغِيَنِي ، عَزَّ جَارُكَ وَجَلَّ ثَنَاءُكَ وَلَا إِلٰهَ غَيْرُكَ ، لَا إِلٰهَ إِلَّا اللَّهُ الْحَلِيمُ الْكَرِيمُ</div>
             <div class="arabic-text">سُبْحَانَ رَبِّ السَّمٰوَاتِ السَّبْعِ وَرَبِّ الْعَرْشِ الْعَظِيمِ ، لَا إِلٰهَ إِلَّا أَنْتَ عَزَّ جَارُكَ وَجَلَّ ثَنَاءُكَ وَلَا إِلٰهَ غَيْرُكَ</div>
             <div class="arabic-text">بِسْمِ اللَّهِ عَلَىٰ نَفْسِي بِسْمِ اللَّهِ عَلَىٰ دِينِي بِسْمِ اللَّهِ عَلَىٰ أَهْلِي وَمَالِي وَوَلَدِي بِسْمِ اللَّهِ عَلَىٰ مَا أَعْطَانِي بِسْمِ اللَّهِ عَلَىٰ جَمِيعِ أَهْلِ السُّـنَّةِ</div>
@@ -2513,8 +2597,8 @@
             <div class="arabic-text">كٓهٰيٰعٓصٓ حٰمٓعٓسٓقٓ ، قُلْ مَنْ يَكْلَؤُكُمْ بِاللَّيْلِ وَالنَّهَارِ مِنْ شَرِّ كُلِّ حَاسِدٍ وَّحَاقِدٍ وَّسَارِقٍ وَّطَارِقٍ وَّحَيَّةٍ وَّمَيْتَةٍ وَّعَقْرَبٍ وَّاَسَدٍ وَّفِيلٍ وَّذِئْبٍ وَّكَلْبٍ</div>
             <p style="color: var(--gold); font-size: 1.1rem; margin-bottom: 5px;">سوره اخلاص سات مرتبہ:</p>
             <div class="arabic-text">اَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</div>
-            <div class="arabic-text" style="margin-top: 15px;">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</div>
-            <div class="arabic-text" style="margin-top: 15px;">قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَّهُ كُفُوًا أَحَدٌ ۝</div>
+            <div class="arabic-text bismillah-line" style="margin-top: 15px;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+            <div class="arabic-text" style="margin-top: 8px;">قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ۝١ اَللّٰهُ الصَّمَدُ ۚ۝٢ لَمْ يَلِدْ ۙ وَلَمْ يُوْلَدْ ۙ۝٣ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ۝٤</div>
             <div class="arabic-text">مُحِيطٌ عَلَىٰ كُلِّ شَيْءٍ ، مَا شَاءَ اللَّهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ</div>
             <div class="arabic-text">اَللَّهُمَّ هُوَ الْحَافِظُ ، اَللَّهُمَّ هُوَ الْغَافِرُ ، اَللَّهُمَّ هُوَ الشَّافِى ، اَللَّهُمَّ هُوَ الْوَافِي ، اَللَّهُمَّ هُوَ الْكَافِى ، اَللَّهُمَّ هُوَ الْمَجِيدُ ، اَللَّهُمَّ هُوَ الْأَحَدُ ، اَللَّهُمَّ هُوَ الصَّمَدُ</div>
             <div class="arabic-text">اَللَّهُمَّ يَا وَلِيَّ الْوَلَاءِ وَيَا كَاشِفَ الضُّرِّ وَالْبَلَاءِ وَيَا سَامِعَ الدُّعَاءِ ، رُدَّ عَنِّي الْبَلَاءَ وَالْوَبَاءَ وَالْجَلَاءَ وَالْفَجَاءَ بِحُرْمَةِ النَّبِيِّ الْمُصْطَفَىٰ صَلَّى اللَّهُ تَعَالَىٰ عَلَيْهِ وَسَلَّمَ</div>
@@ -2598,23 +2682,23 @@
     </div>
 
     <div class="fazail-content hidden" id="fazail-khwajgan-content" style="text-align: center; width: 100%;">
-        <div class="khwajgan-note-banner">ہر وظیفہ کے شروع میں بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ پڑھیں</div>
+        <div class="khwajgan-note-banner">ہر وظیفہ کے شروع میں <span class="bismillah-inline">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span> پڑھیں</div>
 
         <div class="verse-block">
             <div class="khwajgan-item-count">﴿۱﴾ سورۂ فاتحہ شریف (۷ مرتبہ)</div>
-            <div class="arabic-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ<br>الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ ۝ الرَّحْمٰنِ الرَّحِيْمِ ۝ مَالِكِ يَوْمِ الدِّيْنِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝ صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ ۝</div>
+            <div class="arabic-text"><span class="bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۙ۝١ الرَّحْمٰنِ الرَّحِيْمِ ۙ۝٢ مٰلِكِ يَوْمِ الدِّيْنِ ؕ۝٣ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ؕ۝٤ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۙ۝٥ صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ ۝٧</div>
             <div style="margin-top: 22px;"></div>
             <div class="khwajgan-item-count">﴿۲﴾ درود شریف (۱۰۰ مرتبہ)</div>
             <div class="urdu-text">کوئی بھی درود شریف ۱۰۰ مرتبہ پڑھیں</div>
             <div style="margin-top: 22px;"></div>
             <div class="khwajgan-item-count">﴿۳﴾ سورۂ أَلَمْ نَشْرَحْ شریف (۹۷ مرتبہ)</div>
-            <div class="arabic-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ<br>أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ۝ وَوَضَعْنَا عَنكَ وَزْرَكَ ۝ الَّذِي أَنقَضَ ظَهْرَكَ ۝ وَرَفَعْنَا لَكَ ذِكْرَكَ ۝ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ فَإِذَا فَرَغْتَ فَانصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَب ۝</div>
+            <div class="arabic-text"><span class="bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>اَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ۙ۝١ وَوَضَعْنَا عَنْكَ وِزْرَكَ ۙ۝٢ الَّذِيْٓ اَنْقَضَ ظَهْرَكَ ۙ۝٣ وَرَفَعْنَا لَكَ ذِكْرَكَ ؕ۝٤ فَاِنَّ مَعَ الْعُسْرِ يُسْرًا ۙ۝٥ اِنَّ مَعَ الْعُسْرِ يُسْرًا ؕ۝٦ فَاِذَا فَرَغْتَ فَانْصَبْ ۙ۝٧ وَاِلٰى رَبِّكَ فَارْغَبْ ۝٨</div>
             <div style="margin-top: 22px;"></div>
             <div class="khwajgan-item-count">﴿۴﴾ سورۂ اخلاص شریف (۱۰۰ مرتبہ)</div>
-            <div class="arabic-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ<br>قُلْ هُوَ اللّٰهُ أَحَدٌ ۝ اللّٰهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ۝</div>
+            <div class="arabic-text"><span class="bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ۝١ اَللّٰهُ الصَّمَدُ ۚ۝٢ لَمْ يَلِدْ ۙ وَلَمْ يُوْلَدْ ۙ۝٣ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ۝٤</div>
             <div style="margin-top: 22px;"></div>
             <div class="khwajgan-item-count">﴿۵﴾ سورۂ فاتحہ شریف (۷ مرتبہ)</div>
-            <div class="arabic-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ<br>الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ ۝ الرَّحْمٰنِ الرَّحِيْمِ ۝ مَالِكِ يَوْمِ الدِّيْنِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝ صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ ۝</div>
+            <div class="arabic-text"><span class="bismillah-line">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۙ۝١ الرَّحْمٰنِ الرَّحِيْمِ ۙ۝٢ مٰلِكِ يَوْمِ الدِّيْنِ ؕ۝٣ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ؕ۝٤ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۙ۝٥ صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ ۝٧</div>
             <div style="margin-top: 22px;"></div>
             <div class="khwajgan-item-count">﴿۶﴾ درود خضری شریف (۱۰۰ مرتبہ)</div>
             <div class="arabic-text">صَلَّى اللّٰهُ عَلٰى حَبِيْبِهِ مُحَمَّدٍ وَّآلِهِ وَبَارِكْ وَسَلِّمْ ۝</div>
@@ -3233,6 +3317,17 @@
         updateVibBtn();
         applyTheme(currentTheme);
         applyTextScale(currentTextScale);
+        // Apply Bismillah styling + Mushaf ayah medallions & waqf marks to static reader blocks
+        document.querySelectorAll('.arabic-text').forEach(el => {
+            let updated = el.innerHTML;
+            if (!el.classList.contains('bismillah-line') && !el.querySelector('.bismillah-line, .bismillah-inline')) {
+                updated = updated.replace(BISMILLAH_REGEX, m => '<span class="bismillah-inline">' + m + '</span>');
+            }
+            if (/[\u0615\u06D6-\u06DD]/.test(updated)) {
+                updated = formatMushafSymbols(updated);
+            }
+            if (updated !== el.innerHTML) el.innerHTML = updated;
+        });
         
         // Loader Logic
         setTimeout(() => {
@@ -3528,6 +3623,34 @@
     
     function closePassModal() { document.getElementById('password-modal').style.display = 'none'; selectedSessionIdForJoin = null; }
 
+    const BISMILLAH_REGEX = /بِسْمِ[\s\u0640]*الل[\u064E-\u065F\u0670]*هِ[\s\u0640]*الر[\u064E-\u065F\u0670]*حْم[\u064E-\u065F\u0670]*نِ[\s\u0640]*الر[\u064E-\u065F\u0670]*ح[\u064E-\u065F\u0670]*[يی]ْ?مِ/g;
+
+    const WAQF_LABELS = {
+        '\u06D6': 'صلے',
+        '\u06D7': 'قلا',
+        '\u06D8': 'م',
+        '\u06D9': 'لا',
+        '\u06DA': 'ج',
+        '\u06DB': '؞',
+        '\u06DC': 'س',
+        '\u0615': 'ط'
+    };
+
+    function formatMushafSymbols(htmlText) {
+        // 1. Waqf + Ayah circle + Arabic digits -> ornate double-ring medallion with waqf perched on top
+        htmlText = htmlText.replace(/(?:([\u0615\u06D6-\u06DC])\s*)?\u06DD([\u0660-\u0669\u06F0-\u06F9]+)/g, (m, waqf, digits) => {
+            const waqfHtml = waqf ? '<span class="ayah-waqf">' + (WAQF_LABELS[waqf] || waqf) + '</span>' : '';
+            return '<span class="ayah-end">' + waqfHtml + digits + '</span>';
+        });
+        // 2. Remaining mid-ayah waqf marks -> wrap whole preceding word + superscript waqf so Arabic joining never breaks!
+        htmlText = htmlText.replace(/([^\s<>]+)[ \t]*([\u0615\u06D6-\u06DC])/g, (m, word, waqf) => {
+            return '<span class="mushaf-word-waqf">' + word + '<span class="mid-waqf">' + (WAQF_LABELS[waqf] || waqf) + '</span></span>';
+        });
+        // 3. Standalone ۝ without digits (e.g., end of Kalimaat/Durood) -> clean ornamental ring
+        htmlText = htmlText.replace(/\u06DD(?![\u0660-\u0669\u06F0-\u06F9])/g, '<span class="ayah-rosette" aria-hidden="true"></span>');
+        return htmlText;
+    }
+
     function setFormattedArabicText(element, text) {
         if (!element) return;
         let htmlText = text
@@ -3536,7 +3659,16 @@
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
-        htmlText = htmlText.replace(/(۩ رُكُوع [\d\u0660-\u0669]+ ۩)/g, '<span class="ruku-indicator">$1</span>');
+        // Style standalone Bismillah lines smaller and in distinct Mushaf color
+        htmlText = htmlText.replace(/^(بِسْمِ[\s\u0640]*الل[\u064E-\u065F\u0670]*هِ[\s\u0640]*الر[\u064E-\u065F\u0670]*حْم[\u064E-\u065F\u0670]*نِ[\s\u0640]*الر[\u064E-\u065F\u0670]*ح[\u064E-\u065F\u0670]*[يی]ْ?مِ)[ \t]*\r?\n?/gm, '<span class="bismillah-line">$1</span>');
+        // Style any remaining inline Bismillah
+        htmlText = htmlText.replace(new RegExp('(' + BISMILLAH_REGEX.source + ')', 'g'), (match, g1, offset, full) => {
+            const before = full.slice(Math.max(0, offset - 35), offset);
+            if (before.endsWith('class="bismillah-line">') || before.endsWith('class="bismillah-inline">')) return match;
+            return '<span class="bismillah-inline">' + g1 + '</span>';
+        });
+        htmlText = formatMushafSymbols(htmlText);
+        htmlText = htmlText.replace(/(۩ رُكُوْ?ع [\d\u0660-\u0669]+ ۩)/g, '<span class="ruku-indicator">$1</span>');
         element.innerHTML = htmlText;
     }
 
