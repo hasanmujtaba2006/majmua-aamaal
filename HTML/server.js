@@ -22,6 +22,7 @@ function loadSessions() {
             for (const id in loaded) {
                 loaded[id].users = [];
                 loaded[id].adminId = null;
+                loaded[id].khatmType = loaded[id].khatmType === 'khwajgan' ? 'khwajgan' : 'qadirya';
                 // Set a timeout to clean up the session if no admin rejoins in 10 minutes
                 loaded[id].timeout = setTimeout(() => {
                     if (sessions && sessions[id] && !sessions[id].adminId) {
@@ -55,6 +56,7 @@ function saveSessions() {
                 name: s.name,
                 password: s.password,
                 adminToken: s.adminToken,
+                khatmType: s.khatmType || 'qadirya',
                 currentZikrIndex: s.currentZikrIndex,
                 currentCount: s.currentCount,
                 users: [],
@@ -156,11 +158,59 @@ const zikrData = [
     { id: 22, type: 'count', target: 111, titleUrdu: "درود شریف", titleEng: "Durood Shareef", bodyText: "اللّٰهُمَّ صَلِّ عَلٰی سَیِّدِنَا وَنَبِیِّنَا وَمَوْلَانَا مُحَمَّدٍ مَعْدِنِ الْجُوْدِوَالْکَرَمِ وَآلِهِ الْکِرَامِ وَابْنِہِ الْکَرِیْمِ وَبَارِكْ وَسَلِّمْ", font: 'arabic' }
 ];
 
+const surahFatihaText = `بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ ۝ الرَّحْمٰنِ الرَّحِيْمِ ۝ مَالِكِ يَوْمِ الدِّيْنِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝ صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ ۝`;
+
+const khwajganZikrData = [
+    { id: 1, type: 'count', target: 7, titleUrdu: "سورۂ فاتحہ شریف", titleEng: "Surah Fatiha Shareef", bodyText: surahFatihaText, font: 'arabic' },
+    { id: 2, type: 'count', target: 100, titleUrdu: "درود شریف", titleEng: "Durood Shareef", bodyText: "اللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا وَنَبِيِّنَا وَمَوْلَانَا مُحَمَّدٍ مَعْدِنِ الْجُوْدِ وَالْكَرَمِ وَآلِهِ الْكِرَامِ وَابْنِهِ الْكَرِيْمِ وَبَارِكْ وَسَلِّمْ", bodyUrdu: "کوئی بھی درود شریف پڑھیں (۱۰۰ مرتبہ)", font: 'arabic' },
+    { id: 3, type: 'count', target: 97, titleUrdu: "سورۂ أَلَمْ نَشْرَحْ شریف", titleEng: "Surah Alam Nashrah Shareef", bodyText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nأَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ۝ وَوَضَعْنَا عَنكَ وَزْرَكَ ۝ الَّذِي أَنقَضَ ظَهْرَكَ ۝ وَرَفَعْنَا لَكَ ذِكْرَكَ ۝ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ فَإِذَا فَرَغْتَ فَانصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَب ۝", font: 'arabic' },
+    { id: 4, type: 'count', target: 100, titleUrdu: "سورۂ اخلاص شریف", titleEng: "Surah Ikhlas Shareef", bodyText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ هُوَ اللّٰهُ أَحَدٌ ۝ اللّٰهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ۝", font: 'arabic' },
+    { id: 5, type: 'count', target: 7, titleUrdu: "سورۂ فاتحہ شریف", titleEng: "Surah Fatiha Shareef", bodyText: surahFatihaText, font: 'arabic' },
+    { id: 6, type: 'count', target: 100, titleUrdu: "درود خضری شریف", titleEng: "Durood Khizri Shareef", bodyText: "صَلَّى اللّٰهُ عَلٰى حَبِيْبِهِ مُحَمَّدٍ وَّآلِهِ وَبَارِكْ وَسَلِّمْ ۝", bodyUrdu: "اللہ تعالیٰ درود بھیجے اپنے حبیب محمد صلی اللہ علیہ وسلم اور آپ کی اولاد پر برکت اور سلامتی عطا فرمائے۔", font: 'arabic' },
+    { id: 7, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا قَاضِيَ الْحَاجَاتِ ۝", bodyUrdu: "اے اللہ! اے حاجتوں کو پورا کرنے والے!", font: 'arabic' },
+    { id: 8, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا حَلَّ الْمُشْكِلَاتِ ۝", bodyUrdu: "اے اللہ! اے مشکلوں کو حل فرمانے والے!", font: 'arabic' },
+    { id: 9, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا رَافِعَ الدَّرَجَاتِ ۝", bodyUrdu: "اے اللہ! اے درجات بلند کرنے والے!", font: 'arabic' },
+    { id: 10, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا شَافِيَ الْاَمْرَاضِ ۝", bodyUrdu: "اے اللہ! اے بیماریوں سے شفاء عطا فرمانے والے!", font: 'arabic' },
+    { id: 11, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا مُعْطِيَ الْخَيْرَاتِ وَالْحَسَنَاتِ ۝", bodyUrdu: "اے اللہ! اے بھلائیوں اور نیکیوں کی توفیق دینے والے!", font: 'arabic' },
+    { id: 12, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا مُسَبِّبَ الْاَسْبَابِ ۝", bodyUrdu: "اے اللہ! اے اسباب (وسائل) کے مہیا کرنے والے!", font: 'arabic' },
+    { id: 13, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا كَافِيَ الْمُهِمَّاتِ ۝", bodyUrdu: "اے اللہ! اے مشکل کاموں سے بے پرواہ کرنے والے!", font: 'arabic' },
+    { id: 14, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا دَافِعَ الْبَلِيَّاتِ ۝", bodyUrdu: "اے اللہ! اے بلاؤں کو دور کرنے والے!", font: 'arabic' },
+    { id: 15, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا مُنْزِلَ الْبَرَكَاتِ ۝", bodyUrdu: "اے اللہ! اے برکتوں کے نازل فرمانے والے!", font: 'arabic' },
+    { id: 16, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا رَازِقَ الْعِبَادِ ۝", bodyUrdu: "اے اللہ! اے بندوں کو رزق دینے والے!", font: 'arabic' },
+    { id: 17, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا مُجِيْبَ الدَّعَوَاتِ ۝", bodyUrdu: "اے اللہ! اے دعاؤں کو قبول کرنے والے!", font: 'arabic' },
+    { id: 18, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا مُفَتِّحَ الْاَبْوَابِ ۝", bodyUrdu: "اے اللہ! اے (بھلائیوں کے) دروازے کھولنے والے!", font: 'arabic' },
+    { id: 19, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا خَيْرَ النَّاصِرِيْنَ ۝", bodyUrdu: "اے اللہ! اے سب سے بہتر مدد فرمانے والے!", font: 'arabic' },
+    { id: 20, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا خَيْرَ الرَّازِقِيْنَ ۝", bodyUrdu: "اے اللہ! اے سب سے بہتر رزق دینے والے!", font: 'arabic' },
+    { id: 21, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا خَيْرَ الْحَافِظِيْنَ ۝", bodyUrdu: "اے اللہ! اے سب سے بہتر نگہبان!", font: 'arabic' },
+    { id: 22, type: 'count', target: 111, titleUrdu: "کلماتِ دعا", titleEng: "Khatm e Khwajgan", bodyText: "اَللّٰهُمَّ يَا غِيَاثَ الْمُسْتَغِيْثِيْنَ ۝", bodyUrdu: "اے اللہ! اے سب فریاد مانگنے والوں کے فریادرس!", font: 'arabic' },
+    { id: 23, type: 'count', target: 111, titleUrdu: "استغاثہ", titleEng: "Istighatha", bodyText: "اَغِثْنِيْ يَا رَسُوْلَ اللّٰهِ صَلَّى اللّٰهُ عَلَيْكَ وَسَلَّمَ ۝", bodyUrdu: "اے اللہ کے رسول صلی اللہ علیہ وسلم! میری مدد فرمائیے", font: 'arabic' },
+    { id: 24, type: 'count', target: 111, titleUrdu: "استغاثہ", titleEng: "Istighatha", bodyText: "اَلْمَدَدْ خْوَاهَمْ زِ تو اے شَاہِ نقشبند رضی اللہ تعالیٰ عنہ", bodyUrdu: "اے شاہ نقشبند رضی اللہ تعالیٰ عنہ! ہم آپ سے مدد چاہتے ہیں", font: 'urdu' },
+    { id: 25, type: 'count', target: 111, titleUrdu: "استغاثہ", titleEng: "Istighatha", bodyText: "اَلْمَدَدْ خْوَاهَمْ زِ تو اے غَرِیْبْ نَوَازْ رضی اللہ تعالیٰ عنہ", bodyUrdu: "اے غریب نواز رضی اللہ تعالیٰ عنہ! ہم آپ سے مدد مانگتے ہیں", font: 'urdu' },
+    { id: 26, type: 'count', target: 111, titleUrdu: "استغاثہ", titleEng: "Istighatha", bodyText: "اَلْمَدَدْ خْوَاهَمْ زِ تو اے شہاب الدین سہروردی رضی اللہ تعالیٰ عنہ", bodyUrdu: "اے حضرت شہاب الدین سہروردی رضی اللہ تعالیٰ عنہ! ہم آپ سے مدد مانگتے ہیں", font: 'urdu' },
+    { id: 27, type: 'count', target: 111, titleUrdu: "استغاثہ", titleEng: "Istighatha", bodyText: "اَلْمَدَدْ خْوَاهَمْ زِ تو اے احمد رضا بریلوی رضی اللہ تعالیٰ عنہ", bodyUrdu: "اے امام احمد رضا بریلوی رضی اللہ تعالیٰ عنہ! ہم آپ سے مدد مانگتے ہیں", font: 'urdu' },
+    { id: 28, type: 'count', target: 111, titleUrdu: "دعا", titleEng: "Dua", bodyText: "بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ ۝", bodyUrdu: "تیری رحمت کے صدقے اے سب مہربانوں سے بڑھ کر مہربان!", font: 'arabic' },
+    { id: 29, type: 'count', target: 111, titleUrdu: "اختتامی دعا", titleEng: "Ameen", bodyText: "اَللّٰهُمَّ آمِيْن ۝", bodyUrdu: "اے اللہ! قبول فرما۔", font: 'arabic' }
+];
+
+const KHATM_DATASETS = {
+    qadirya: zikrData,
+    khwajgan: khwajganZikrData
+};
+
+function normalizeKhatmType(type) {
+    return type === 'khwajgan' ? 'khwajgan' : 'qadirya';
+}
+
+function getSessionZikrList(session) {
+    return KHATM_DATASETS[normalizeKhatmType(session && session.khatmType)];
+}
+
 function getPublicSessionList() {
     return Object.values(sessions).map(s => ({
         id: s.id,
         name: s.name,
-        hasPassword: !!s.password
+        hasPassword: !!s.password,
+        khatmType: normalizeKhatmType(s.khatmType)
     }));
 }
 
@@ -168,11 +218,12 @@ io.on('connection', (socket) => {
     io.emit('updateUserCount', io.engine.clientsCount);
     socket.emit('sessionList', getPublicSessionList());
 
-    socket.on('createSession', ({ name, password }) => {
+    socket.on('createSession', ({ name, password, khatmType }) => {
         const sessionId = 'sess_' + Math.random().toString(36).substr(2, 9);
         const adminToken = 'adm_' + Math.random().toString(36).substr(2, 9);
         sessions[sessionId] = {
             id: sessionId, name: name, password: password, adminToken: adminToken, adminId: socket.id,
+            khatmType: normalizeKhatmType(khatmType),
             currentZikrIndex: 0, currentCount: 0, users: [socket.id], timeout: null 
         };
         socket.join(sessionId);
@@ -229,8 +280,9 @@ io.on('connection', (socket) => {
     socket.on('increment', (sessionId) => {
         const session = sessions[sessionId];
         if (!session) return;
-        const zikr = zikrData[session.currentZikrIndex];
-        if (zikr.type === 'count' && session.currentCount < zikr.target) {
+        const list = getSessionZikrList(session);
+        const zikr = list[session.currentZikrIndex];
+        if (zikr && zikr.type === 'count' && session.currentCount < zikr.target) {
             session.currentCount++;
             if (session.currentCount >= zikr.target) {
                 broadcastSessionState(sessionId);
@@ -247,12 +299,16 @@ io.on('connection', (socket) => {
     socket.on('nextZikr', (sessionId) => {
         const session = sessions[sessionId];
         if (!session || socket.id !== session.adminId) return;
-        if (session.currentZikrIndex < zikrData.length - 1) {
+        const list = getSessionZikrList(session);
+        if (session.currentZikrIndex < list.length - 1) {
             session.currentZikrIndex++;
             session.currentCount = 0;
             broadcastSessionState(sessionId);
         } else {
-            io.to(sessionId).emit('sessionComplete', "MashaAllah! Khatm Complete.");
+            const doneMsg = normalizeKhatmType(session.khatmType) === 'khwajgan'
+                ? "MashaAllah! Khatm e Khwajgan Complete."
+                : "MashaAllah! Khatm Complete.";
+            io.to(sessionId).emit('sessionComplete', doneMsg);
         }
     });
 
@@ -314,14 +370,17 @@ io.on('connection', (socket) => {
 
 function getSessionState(sessionId) {
     const session = sessions[sessionId];
-    const zikr = zikrData[session.currentZikrIndex];
+    const khatmType = normalizeKhatmType(session.khatmType);
+    const list = getSessionZikrList(session);
+    const zikr = list[session.currentZikrIndex];
     return {
+        khatmType: khatmType,
         sessionName: session.name,
         currentCount: session.currentCount,
         target: zikr.target,
         zikr: zikr,
         isFinished: (zikr.type === 'count' && session.currentCount >= zikr.target),
-        isLast: (session.currentZikrIndex === zikrData.length - 1),
+        isLast: (session.currentZikrIndex === list.length - 1),
         participantCount: session.users.length
     };
 }

@@ -269,9 +269,9 @@
             min-height: 0;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            grid-template-rows: repeat(2, minmax(195px, 1fr));
+            grid-auto-rows: minmax(195px, 1fr);
             gap: 11px;
-            margin-bottom: 0;
+            margin-bottom: 14px;
         }
         .collection-shelf-card {
             background: var(--surface-1);
@@ -350,6 +350,14 @@
         }
         [data-theme="dark"] .collection-urdu-img {
             filter: brightness(0) invert(1);
+        }
+        .collection-urdu-text {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: clamp(1.7rem, 4.8vw, 2.15rem);
+            font-weight: normal;
+            color: var(--text-main);
+            line-height: 1.35;
+            direction: rtl;
         }
         .collection-eng {
             font-size: clamp(0.8rem, 3.3vw, 0.92rem);
@@ -1263,6 +1271,39 @@
             font-style: italic;
             user-select: text;
         }
+        #roman-body.urdu-translation {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: calc(1.32rem * var(--urdu-scale));
+            line-height: 2;
+            font-style: normal;
+            direction: rtl;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+        .khwajgan-note-banner {
+            background: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin: 14px 0 18px;
+            text-align: center;
+            color: var(--gold);
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: calc(1.45rem * var(--urdu-scale));
+            line-height: 2;
+            direction: rtl;
+        }
+        .khwajgan-item-count {
+            display: inline-block;
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: calc(1.1rem * var(--urdu-scale));
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            border-radius: 999px;
+            padding: 1px 12px;
+            margin-bottom: 8px;
+        }
 
         .zikr-counter-row {
             width: 100%;
@@ -1875,7 +1916,7 @@
     </div>
 
     <div class="collections-grid" id="home-collections-grid">
-        <div class="collection-shelf-card" data-cats="ALL MORNING EVENING NIGHT" onclick="showInnerHome()">
+        <div class="collection-shelf-card" data-cats="ALL MORNING EVENING NIGHT" onclick="showKhatmHome('qadirya')">
             <div class="collection-top-row">
                 <span class="collection-mini-badge">LIVE SYNC</span>
                 <span class="collection-tag-chip">19 Zikr</span>
@@ -1884,6 +1925,20 @@
             <div class="collection-center-titles">
                 <div class="collection-urdu"><img src="title-khatme-qadirya.png" alt="ختمِ قادریہ شریف" class="collection-urdu-img"></div>
                 <div class="collection-eng">Khatme Qadirya</div>
+                <div class="collection-meta">Group &amp; Solo · 111x</div>
+            </div>
+            <span class="collection-outline-btn">Recite</span>
+        </div>
+
+        <div class="collection-shelf-card" data-cats="ALL MORNING EVENING NIGHT" onclick="showKhatmHome('khwajgan')">
+            <div class="collection-top-row">
+                <span class="collection-mini-badge">LIVE SYNC</span>
+                <span class="collection-tag-chip">29 Zikr</span>
+            </div>
+            <div class="collection-icon-pill"><img src="collection-logo-khatm-e-khwajgan.jpg" alt="Khatm e Khwajgan"></div>
+            <div class="collection-center-titles">
+                <div class="collection-urdu"><span class="collection-urdu-text">ختمِ خواجگان</span></div>
+                <div class="collection-eng">Khatm e Khwajgan</div>
                 <div class="collection-meta">Group &amp; Solo · 111x</div>
             </div>
             <span class="collection-outline-btn">Recite</span>
@@ -1927,6 +1982,20 @@
                 <div class="collection-urdu"><img src="title-shajra-e-aaliyah.png" alt="شجرہ عالیہ" class="collection-urdu-img"></div>
                 <div class="collection-eng">Shajra-e-Aaliyah</div>
                 <div class="collection-meta">Upcoming Update</div>
+            </div>
+            <span class="collection-outline-btn">Soon</span>
+        </div>
+
+        <div class="collection-shelf-card" data-cats="ALL" onclick="showToast('Tosha Shareef Recipe is coming soon.')">
+            <div class="collection-top-row">
+                <span class="collection-mini-badge is-soon">SOON</span>
+                <span class="collection-tag-chip">Recipe</span>
+            </div>
+            <div class="collection-icon-pill"><img src="collection-logo-tosha-shareef.jpg" alt="Tosha Shareef Recipe"></div>
+            <div class="collection-center-titles">
+                <div class="collection-urdu"><span class="collection-urdu-text">توشہ شریف</span></div>
+                <div class="collection-eng">Tosha Shareef Recipe</div>
+                <div class="collection-meta">Coming Soon</div>
             </div>
             <span class="collection-outline-btn">Soon</span>
         </div>
@@ -2498,12 +2567,12 @@
     <div class="screen-top-row">
         <button class="back-btn-modern" onclick="showSuperHome()">&larr; Main Menu</button>
     </div>
-    <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 3.3rem; font-weight: normal; margin: 0 0 2px; color: var(--gold);">ختمِ قادریہ</h1>
-    <p class="panel-subheading">Live Global Zikr Application</p>
+    <h1 id="inner-home-title-urdu" style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 3.3rem; font-weight: normal; margin: 0 0 2px; color: var(--gold);">ختمِ قادریہ</h1>
+    <p class="panel-subheading" id="inner-home-sub">Live Global Zikr Application</p>
 
     <div class="home-card-inner" onclick="showFazail()">
-        <div class="card-title-urdu-inner">فضائل و برکات</div>
-        <div class="card-title-eng-inner">Fazail &amp; Method</div>
+        <div class="card-title-urdu-inner" id="inner-home-fazail-urdu">فضائل و برکات</div>
+        <div class="card-title-eng-inner" id="inner-home-fazail-eng">Fazail &amp; Method</div>
     </div>
 
     <div class="home-card-inner" onclick="showLandingScreen()">
@@ -2521,11 +2590,132 @@
             <button type="button" class="font-step-btn" onclick="adjustTextScale(0.1)" aria-label="Increase text size">A+</button>
         </div>
     </div>
-    <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2.9rem; font-weight: normal; margin: 0 0 12px; color: var(--gold);">فضائل و برکات</h1>
-    <div class="fazail-content">
+    <h1 id="fazail-heading" style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2.9rem; font-weight: normal; margin: 0 0 12px; color: var(--gold);">فضائل و برکات</h1>
+    <div class="fazail-content" id="fazail-qadirya-content">
         <p>بلاشبہ جس کام کی نسبت کاملین کی طرف ہو اس کو مقبولیت حاصل ہوتی ہے۔ معاملات و معمولات کا دارو مدار اللہ رب العزت کے فضل و کرم ہی پر ہوتا ہے۔ بلاشبہ ختم قادریہ شریف کی نسبت حضور غوث پاک رضی اللہ تعالیٰ عنہ کی طرف ہے، صدیوں سے صالحین کے معمولات میں شامل رہا ہے اور اس کی بے شمار برکتیں ہیں جن میں چند کا تذکرہ کیا جارہا ہے جن کا مشائخ کرام نے اپنی کتابوں میں ذکر فرمایا ہے، اس ورد سے بے نمازیوں کو توبہ کی توفیق نصیب ہو گئی۔ جو نماز تو پڑھتے تھے مگر جماعت سے نہیں، اس ورد کی برکت سے باجماعت نماز کے پابند ہو گئے، اللہ تعالیٰ کی ذات پر توکل اور اعتماد کی توفیق حاصل ہو گئی، نماز تہجد کے پابند ہو گئے، اس کی برکت سے سالہا سال کا لاپتہ شخص مل گیا، آپریشن والے امراض سے شفا نصیب ہو گئی۔ اس کی برکت سے رشتوں کی رکاوٹیں دور ہو جاتی ہیں، روزی میں برکت اور حصول میں آسانی فراہم ہو جاتی ہے، اثرات بد یعنی سحر، آسیب، جادو، ٹونا اور بد نظری کا خاتمہ ہو جاتا ہے۔ حرام روزی سے تائب ہو جاتے ہیں، نیز سودی کاروبار سے نجات حاصل ہو جاتی ہے۔ مسلسل تین ختم شریف میں شریک ہونے والے پڑھنے والے پر بارگاہِ غوثیت سے بے شمار فیوض و برکات کا نزول ہوتا ہے۔ الغرض بیماریوں سے شفا پانے، بلاؤں کو دور کرنے، مشکلوں کے آسان ہونے، قیدیوں کی رہائی کے لئے، قرض سے چھٹکارہ پانے، ہر طرح کی بلا و آفت کے دفعیہ کے لئے ورد کیا جائے۔</p>
         <div class="fazail-h">پڑھنے کا طریقہ:</div>
         <p>ہر کام رضائے الہی عزوجل کی نیت سے کرنا ضروری ہے اور مزید جائز مقاصد میں کامیابی اور مشکلات سے نجات کی نیت شامل کر لیں۔ کسی پاک صاف جگہ پر سفید چادر بچھائیں اور تین، پانچ، سات یا گیارہ لوگ مل کر پڑھیں۔ ختم قادریہ شریف پڑھنے سے قبل وضو کرلیں اور اگر ممکن ہو تو غسل کر کے دھلے ہوئے کپڑے پہن کر دنیاوی تفکرات سے ذہن خالی کر لیں، وظیفہ نمبر ۱۰، تا ۱۷، پر خاص تصور قائم کر لیں کہ میں غوث پاک رضی اللہ تعالیٰ عنہ کو بطور وسیلہ پکار رہا ہوں، اللہ تعالیٰ ان کے وسیلے سے میری تمام مشکلات آسان فرمادے گا۔ تمام اوراد پڑھنے سے پہلے بسم اللہ شریف پڑھیں اور تمام اوراد کو ۱۱۱ مرتبہ پڑھیں، سورہ یٰسین شریف اور قصیدہ غوثیہ کو ایک بار پڑھ لیں۔</p>
+    </div>
+
+    <div class="fazail-content hidden" id="fazail-khwajgan-content" style="text-align: center; width: 100%;">
+        <div class="khwajgan-note-banner">ہر وظیفہ کے شروع میں بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ پڑھیں</div>
+
+        <div class="verse-block">
+            <div class="khwajgan-item-count">﴿۱﴾ سورۂ فاتحہ شریف (۷ مرتبہ)</div>
+            <div class="arabic-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ<br>الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ ۝ الرَّحْمٰنِ الرَّحِيْمِ ۝ مَالِكِ يَوْمِ الدِّيْنِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝ صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ ۝</div>
+            <div style="margin-top: 22px;"></div>
+            <div class="khwajgan-item-count">﴿۲﴾ درود شریف (۱۰۰ مرتبہ)</div>
+            <div class="urdu-text">کوئی بھی درود شریف ۱۰۰ مرتبہ پڑھیں</div>
+            <div style="margin-top: 22px;"></div>
+            <div class="khwajgan-item-count">﴿۳﴾ سورۂ أَلَمْ نَشْرَحْ شریف (۹۷ مرتبہ)</div>
+            <div class="arabic-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ<br>أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ۝ وَوَضَعْنَا عَنكَ وَزْرَكَ ۝ الَّذِي أَنقَضَ ظَهْرَكَ ۝ وَرَفَعْنَا لَكَ ذِكْرَكَ ۝ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ فَإِذَا فَرَغْتَ فَانصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَب ۝</div>
+            <div style="margin-top: 22px;"></div>
+            <div class="khwajgan-item-count">﴿۴﴾ سورۂ اخلاص شریف (۱۰۰ مرتبہ)</div>
+            <div class="arabic-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ<br>قُلْ هُوَ اللّٰهُ أَحَدٌ ۝ اللّٰهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ۝</div>
+            <div style="margin-top: 22px;"></div>
+            <div class="khwajgan-item-count">﴿۵﴾ سورۂ فاتحہ شریف (۷ مرتبہ)</div>
+            <div class="arabic-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ<br>الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ ۝ الرَّحْمٰنِ الرَّحِيْمِ ۝ مَالِكِ يَوْمِ الدِّيْنِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝ صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ ۝</div>
+            <div style="margin-top: 22px;"></div>
+            <div class="khwajgan-item-count">﴿۶﴾ درود خضری شریف (۱۰۰ مرتبہ)</div>
+            <div class="arabic-text">صَلَّى اللّٰهُ عَلٰى حَبِيْبِهِ مُحَمَّدٍ وَّآلِهِ وَبَارِكْ وَسَلِّمْ ۝</div>
+            <div class="urdu-text">اللہ تعالیٰ درود بھیجے اپنے حبیب محمد صلی اللہ علیہ وسلم اور آپ کی اولاد پر برکت اور سلامتی عطا فرمائے۔</div>
+        </div>
+
+        <div class="khwajgan-note-banner">مندرجہ ذیل تمام کلمات ایک سو گیارہ (۱۱۱) مرتبہ پڑھیں</div>
+
+        <div class="verse-block">
+            <div class="khwajgan-item-count">﴿۷﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا قَاضِيَ الْحَاجَاتِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے حاجتوں کو پورا کرنے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۸﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا حَلَّ الْمُشْكِلَاتِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے مشکلوں کو حل فرمانے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۹﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا رَافِعَ الدَّرَجَاتِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے درجات بلند کرنے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۱۰﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا شَافِيَ الْاَمْرَاضِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے بیماریوں سے شفاء عطا فرمانے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۱۱﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا مُعْطِيَ الْخَيْرَاتِ وَالْحَسَنَاتِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے بھلائیوں اور نیکیوں کی توفیق دینے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۱۲﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا مُسَبِّبَ الْاَسْبَابِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے اسباب (وسائل) کے مہیا کرنے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۱۳﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا كَافِيَ الْمُهِمَّاتِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے مشکل کاموں سے بے پرواہ کرنے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۱۴﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا دَافِعَ الْبَلِيَّاتِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے بلاؤں کو دور کرنے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۱۵﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا مُنْزِلَ الْبَرَكَاتِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے برکتوں کے نازل فرمانے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۱۶﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا رَازِقَ الْعِبَادِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے بندوں کو رزق دینے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۱۷﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا مُجِيْبَ الدَّعَوَاتِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے دعاؤں کو قبول کرنے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۱۸﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا مُفَتِّحَ الْاَبْوَابِ ۝</div>
+            <div class="urdu-text">اے اللہ! اے (بھلائیوں کے) دروازے کھولنے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۱۹﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا خَيْرَ النَّاصِرِيْنَ ۝</div>
+            <div class="urdu-text">اے اللہ! اے سب سے بہتر مدد فرمانے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۲۰﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا خَيْرَ الرَّازِقِيْنَ ۝</div>
+            <div class="urdu-text">اے اللہ! اے سب سے بہتر رزق دینے والے!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۲۱﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا خَيْرَ الْحَافِظِيْنَ ۝</div>
+            <div class="urdu-text">اے اللہ! اے سب سے بہتر نگہبان!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۲۲﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ يَا غِيَاثَ الْمُسْتَغِيْثِيْنَ ۝</div>
+            <div class="urdu-text">اے اللہ! اے سب فریاد مانگنے والوں کے فریادرس!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۲۳﴾</div>
+            <div class="arabic-text">اَغِثْنِيْ يَا رَسُوْلَ اللّٰهِ صَلَّى اللّٰهُ عَلَيْكَ وَسَلَّمَ ۝</div>
+            <div class="urdu-text">اے اللہ کے رسول صلی اللہ علیہ وسلم! میری مدد فرمائیے</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۲۴﴾</div>
+            <div class="font-urdu">اَلْمَدَدْ خْوَاهَمْ زِ تو اے شَاہِ نقشبند رضی اللہ تعالیٰ عنہ</div>
+            <div class="urdu-text">اے شاہ نقشبند رضی اللہ تعالیٰ عنہ! ہم آپ سے مدد چاہتے ہیں</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۲۵﴾</div>
+            <div class="font-urdu">اَلْمَدَدْ خْوَاهَمْ زِ تو اے غَرِیْبْ نَوَازْ رضی اللہ تعالیٰ عنہ</div>
+            <div class="urdu-text">اے غریب نواز رضی اللہ تعالیٰ عنہ! ہم آپ سے مدد مانگتے ہیں</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۲۶﴾</div>
+            <div class="font-urdu">اَلْمَدَدْ خْوَاهَمْ زِ تو اے شہاب الدین سہروردی رضی اللہ تعالیٰ عنہ</div>
+            <div class="urdu-text">اے حضرت شہاب الدین سہروردی رضی اللہ تعالیٰ عنہ! ہم آپ سے مدد مانگتے ہیں</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۲۷﴾</div>
+            <div class="font-urdu">اَلْمَدَدْ خْوَاهَمْ زِ تو اے احمد رضا بریلوی رضی اللہ تعالیٰ عنہ</div>
+            <div class="urdu-text">اے امام احمد رضا بریلوی رضی اللہ تعالیٰ عنہ! ہم آپ سے مدد مانگتے ہیں</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۲۸﴾</div>
+            <div class="arabic-text">بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ ۝</div>
+            <div class="urdu-text">تیری رحمت کے صدقے اے سب مہربانوں سے بڑھ کر مہربان!</div>
+            <div style="margin-top: 20px;"></div>
+            <div class="khwajgan-item-count">﴿۲۹﴾</div>
+            <div class="arabic-text">اَللّٰهُمَّ آمِيْن ۝</div>
+            <div class="urdu-text">اے اللہ! قبول فرما۔</div>
+        </div>
     </div>
 </div>
 
@@ -2554,7 +2744,7 @@
         <button class="back-btn-modern" onclick="showLandingScreen()">&larr; Back</button>
     </div>
     <h1 class="panel-heading">Create Group</h1>
-    <p class="panel-subheading">Start a synchronized Khatm session</p>
+    <p class="panel-subheading" id="create-subtitle">Start a synchronized Khatm session</p>
     <input type="text" id="create-name" class="input-field" placeholder="Group Name" />
     <input type="password" id="create-pass" class="input-field" placeholder="Set Password (Optional)" />
     <button class="home-btn primary" onclick="createSession()">Start Session</button>
@@ -2565,7 +2755,7 @@
         <button class="back-btn-modern" onclick="showLandingScreen()">&larr; Back</button>
     </div>
     <h1 class="panel-heading">Join Group</h1>
-    <p class="panel-subheading">Select an active session to join</p>
+    <p class="panel-subheading" id="join-subtitle">Select an active session to join</p>
     <input type="text" id="search-input" class="input-field" placeholder="Search Groups..." onkeyup="filterSessions()" />
     <div id="sessions-list" class="session-list">
         <div style="color: var(--text-muted); font-size: 0.9rem; padding: 12px 0;">Searching for active sessions...</div>
@@ -2578,7 +2768,7 @@
         <div id="session-title-display"></div>
         <div id="live-visitor-badge" class="hidden"><span class="live-dot"></span><span class="live-text"><span id="live-count">1</span> Online</span></div>
     </div>
-    <p class="app-khatm-label">Khatme Qadirya</p>
+    <p class="app-khatm-label" id="app-khatm-label">Khatme Qadirya</p>
     <div class="zikr-header">
         <div class="zikr-badge" id="zikr-num">1</div>
         <div class="title-box">
@@ -2881,7 +3071,62 @@
     }
     let currentSessionId = null;
     let currentSessionPass = ""; 
+    let activeKhatmType = 'qadirya';
     let pendingAction = null;
+
+    const KHATM_META = {
+        qadirya: {
+            titleUrdu: 'ختمِ قادریہ',
+            titleEng: 'Khatme Qadirya',
+            defaultGroupName: 'Khatm Session',
+            soloName: 'My Personal Zikr',
+            completeUrdu: 'ختمِ قادریہ مکمل',
+            completeMsg: 'MashaAllah! Khatm Complete.',
+            fazailTitleUrdu: 'فضائل و برکات',
+            fazailTitleEng: 'Fazail & Method',
+            sub: 'Live Global Zikr Application'
+        },
+        khwajgan: {
+            titleUrdu: 'ختمِ خواجگان',
+            titleEng: 'Khatm e Khwajgan',
+            defaultGroupName: 'Khatm e Khwajgan Session',
+            soloName: 'My Khatm e Khwajgan',
+            completeUrdu: 'ختمِ خواجگان مکمل',
+            completeMsg: 'MashaAllah! Khatm e Khwajgan Complete.',
+            fazailTitleUrdu: 'طریقہ و اوراد',
+            fazailTitleEng: 'Method & Full Text',
+            sub: 'Live Global Zikr Application'
+        }
+    };
+
+    function getActiveKhatmMeta() {
+        return KHATM_META[activeKhatmType] || KHATM_META.qadirya;
+    }
+
+    function applyKhatmMetaUI() {
+        const meta = getActiveKhatmMeta();
+        const innerTitle = document.getElementById('inner-home-title-urdu');
+        const innerSub = document.getElementById('inner-home-sub');
+        const fazailCardUrdu = document.getElementById('inner-home-fazail-urdu');
+        const fazailCardEng = document.getElementById('inner-home-fazail-eng');
+        const fazailHeading = document.getElementById('fazail-heading');
+        const fazailQadirya = document.getElementById('fazail-qadirya-content');
+        const fazailKhwajgan = document.getElementById('fazail-khwajgan-content');
+        const createSub = document.getElementById('create-subtitle');
+        const joinSub = document.getElementById('join-subtitle');
+        const appLabel = document.getElementById('app-khatm-label');
+
+        if (innerTitle) innerTitle.innerText = meta.titleUrdu;
+        if (innerSub) innerSub.innerText = meta.sub;
+        if (fazailCardUrdu) fazailCardUrdu.innerText = meta.fazailTitleUrdu;
+        if (fazailCardEng) fazailCardEng.innerText = meta.fazailTitleEng;
+        if (fazailHeading) fazailHeading.innerText = meta.fazailTitleUrdu;
+        if (fazailQadirya) fazailQadirya.classList.toggle('hidden', activeKhatmType === 'khwajgan');
+        if (fazailKhwajgan) fazailKhwajgan.classList.toggle('hidden', activeKhatmType !== 'khwajgan');
+        if (createSub) createSub.innerText = `Start a synchronized ${meta.titleEng} session`;
+        if (joinSub) joinSub.innerText = `Select an active ${meta.titleEng} session to join`;
+        if (appLabel) appLabel.innerText = meta.titleEng;
+    }
     let availableSessions = [];
     let selectedSessionIdForJoin = null;
     let vibrationEnabled = localStorage.getItem('vib') !== 'false';
@@ -3032,14 +3277,20 @@
     function showSettings() { document.getElementById('settings-modal').style.display='flex'; }
     function toggleVibration() { vibrationEnabled = !vibrationEnabled; localStorage.setItem('vib', vibrationEnabled); updateVibBtn(); }
     function updateVibBtn() { if(!vibToggleBtn) return; if(vibrationEnabled) { vibToggleBtn.innerText = "ON"; vibToggleBtn.style.background = "var(--emerald)"; vibToggleBtn.style.color = "var(--on-accent)"; } else { vibToggleBtn.innerText = "OFF"; vibToggleBtn.style.background = "var(--danger)"; vibToggleBtn.style.color = "#fff"; } }
-    function startSoloMode() { const name = "My Personal Zikr"; const password = "solo_" + Math.random().toString(36).substr(2,5); socket.emit('createSession', { name, password }); }
+    function startSoloMode() {
+        const meta = getActiveKhatmMeta();
+        const name = meta.soloName;
+        const password = "solo_" + Math.random().toString(36).substr(2,5);
+        socket.emit('createSession', { name, password, khatmType: activeKhatmType });
+    }
     
     function shareSession() {
         if(!currentSessionId) return;
+        const meta = getActiveKhatmMeta();
         const shareOrigin = isNativeApp ? LIVE_SERVER_URL : window.location.origin;
         const link = `${shareOrigin}/?join=${currentSessionId}&pass=${encodeURIComponent(currentSessionPass)}`;
         if (navigator.share) {
-            navigator.share({ title: 'Join Majmua Aamaal', text: 'Join my Live Zikr Session!', url: link }).catch(console.error);
+            navigator.share({ title: 'Join Majmua Aamaal', text: `Join my Live ${meta.titleEng} Session!`, url: link }).catch(console.error);
         } else {
             navigator.clipboard.writeText(link).then(() => { showToast("Invite link copied to clipboard"); });
         }
@@ -3098,11 +3349,42 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
     
-    function showInnerHome() { hideAll(); document.getElementById('inner-home-screen').classList.remove('hidden'); setActiveChromeNav('khatm'); }
-    function showFazail() { hideAll(); document.getElementById('fazail-screen').classList.remove('hidden'); setActiveChromeNav('khatm'); }
-    function showLandingScreen() { hideAll(); document.getElementById('landing-screen').classList.remove('hidden'); setActiveChromeNav('khatm'); }
-    function showCreateScreen() { hideAll(); document.getElementById('create-screen').classList.remove('hidden'); setActiveChromeNav('khatm'); }
-    function showJoinScreen() { hideAll(); document.getElementById('join-screen').classList.remove('hidden'); setActiveChromeNav('khatm'); }
+    function showKhatmHome(type) {
+        activeKhatmType = type === 'khwajgan' ? 'khwajgan' : 'qadirya';
+        applyKhatmMetaUI();
+        showInnerHome();
+    }
+    function showInnerHome() {
+        applyKhatmMetaUI();
+        hideAll();
+        document.getElementById('inner-home-screen').classList.remove('hidden');
+        setActiveChromeNav('khatm');
+    }
+    function showFazail() {
+        applyKhatmMetaUI();
+        hideAll();
+        document.getElementById('fazail-screen').classList.remove('hidden');
+        setActiveChromeNav('khatm');
+    }
+    function showLandingScreen() {
+        applyKhatmMetaUI();
+        hideAll();
+        document.getElementById('landing-screen').classList.remove('hidden');
+        setActiveChromeNav('khatm');
+    }
+    function showCreateScreen() {
+        applyKhatmMetaUI();
+        hideAll();
+        document.getElementById('create-screen').classList.remove('hidden');
+        setActiveChromeNav('khatm');
+    }
+    function showJoinScreen() {
+        applyKhatmMetaUI();
+        hideAll();
+        document.getElementById('join-screen').classList.remove('hidden');
+        setActiveChromeNav('khatm');
+        filterSessions();
+    }
     
     function showBenazeerHome() { hideAll(); document.getElementById('benazeer-home-screen').classList.remove('hidden'); setActiveChromeNav('benazeer'); }
     function showBenazeerBarkaat() { hideAll(); document.getElementById('benazeer-barkaat-screen').classList.remove('hidden'); setActiveChromeNav('benazeer'); }
@@ -3169,10 +3451,12 @@
         } else { showToast(msg); }
     });
 
-    socket.on('sessionList', (sessions) => { availableSessions = sessions; renderSessions(sessions); });
+    socket.on('sessionList', (sessions) => { availableSessions = sessions; filterSessions(); });
     
     socket.on('joinedSession', (data) => { 
         currentSessionId = data.sessionId; 
+        activeKhatmType = (data.state && data.state.khatmType === 'khwajgan') ? 'khwajgan' : 'qadirya';
+        applyKhatmMetaUI();
         localStorage.setItem('kq_session', currentSessionId);
         if(data.adminToken) localStorage.setItem('kq_admin', data.adminToken); 
 
@@ -3192,7 +3476,13 @@
         updateUI(data.state); 
     });
 
-    function createSession() { const name = createName.value.trim() || "Khatm Session"; const password = createPass.value.trim(); currentSessionPass = password; socket.emit('createSession', { name, password }); }
+    function createSession() {
+        const meta = getActiveKhatmMeta();
+        const name = createName.value.trim() || meta.defaultGroupName;
+        const password = createPass.value.trim();
+        currentSessionPass = password;
+        socket.emit('createSession', { name, password, khatmType: activeKhatmType });
+    }
     function renderSessions(list) {
         if(!sessionsList) return;
         sessionsList.innerHTML = "";
@@ -3218,7 +3508,15 @@
             sessionsList.appendChild(div);
         });
     }
-    function filterSessions() { const query = searchInput.value.toLowerCase(); const filtered = availableSessions.filter(s => s.name.toLowerCase().includes(query)); renderSessions(filtered); }
+    function filterSessions() {
+        const query = searchInput ? searchInput.value.toLowerCase() : "";
+        const filtered = availableSessions.filter(s => {
+            const typeMatch = (s.khatmType || 'qadirya') === activeKhatmType;
+            const queryMatch = !query || (s.name || '').toLowerCase().includes(query);
+            return typeMatch && queryMatch;
+        });
+        renderSessions(filtered);
+    }
     function initiateJoin(sessionId) { selectedSessionIdForJoin = sessionId; document.getElementById('password-modal').style.display = 'flex'; if(joinPassInput) { joinPassInput.value = ""; joinPassInput.focus(); } }
     
     function submitJoin() { 
@@ -3383,6 +3681,13 @@
     }
 
     function updateUI(data) { 
+        if (data.khatmType) {
+            const nextType = data.khatmType === 'khwajgan' ? 'khwajgan' : 'qadirya';
+            if (nextType !== activeKhatmType) {
+                activeKhatmType = nextType;
+                applyKhatmMetaUI();
+            }
+        }
         if (data.zikr) { 
             if(zikrNum) zikrNum.innerText = data.zikr.id; 
             if(titleUrdu) titleUrdu.innerText = data.zikr.titleUrdu; 
@@ -3395,6 +3700,7 @@
                 readingContainer.style.display = 'block';
                 arabicBody.innerText = ""; 
                 romanBody.innerText = "";
+                if(romanBody) romanBody.classList.remove('urdu-translation');
                 if(readingContent) setFormattedArabicText(readingContent, data.zikr.bodyText);
             } else {
                 if(zikrCounterRow) zikrCounterRow.style.display = 'flex';
@@ -3407,7 +3713,15 @@
                     if(data.zikr.font === 'urdu') arabicBody.classList.add('font-urdu');
                     else arabicBody.classList.add('font-arabic');
                 }
-                if(romanBody) romanBody.innerText = data.zikr.bodyRoman || ""; 
+                if(romanBody) {
+                    if (data.zikr.bodyUrdu) {
+                        romanBody.className = 'urdu-translation';
+                        romanBody.innerText = data.zikr.bodyUrdu;
+                    } else {
+                        romanBody.className = '';
+                        romanBody.innerText = data.zikr.bodyRoman || "";
+                    }
+                }
             }
             if(targetDisplay) targetDisplay.innerText = "Target: " + data.target; 
         } 
@@ -3442,7 +3756,20 @@
     }
     
     socket.on('updateState', updateUI);
-    socket.on('sessionComplete', (msg) => { if(titleUrdu) titleUrdu.innerText = "ختمِ قادریہ مکمل"; if(titleEng) titleEng.innerText = "Session Closed"; if(arabicBody) arabicBody.innerText = "الْحَمْدُ لِلَّٰهِ"; if(romanBody) romanBody.innerText = ""; if(linksContainer) linksContainer.innerHTML = ""; if(zikrCounterRow) zikrCounterRow.style.display = 'flex'; if(progressWrapper) progressWrapper.style.display = 'block'; if(countDisplay) countDisplay.innerText = "✓"; if(tapBtn) tapBtn.style.display = 'none'; if(statusMsg) { statusMsg.innerText = msg; statusMsg.style.color = "var(--emerald)"; } playSound(); });
+    socket.on('sessionComplete', (msg) => {
+        const meta = getActiveKhatmMeta();
+        if(titleUrdu) titleUrdu.innerText = meta.completeUrdu;
+        if(titleEng) titleEng.innerText = "Session Closed";
+        if(arabicBody) { arabicBody.className = 'font-arabic'; arabicBody.innerText = "الْحَمْدُ لِلَّٰهِ"; }
+        if(romanBody) { romanBody.className = ''; romanBody.innerText = ""; }
+        if(linksContainer) linksContainer.innerHTML = "";
+        if(zikrCounterRow) zikrCounterRow.style.display = 'flex';
+        if(progressWrapper) progressWrapper.style.display = 'block';
+        if(countDisplay) countDisplay.innerText = "✓";
+        if(tapBtn) tapBtn.style.display = 'none';
+        if(statusMsg) { statusMsg.innerText = msg || meta.completeMsg; statusMsg.style.color = "var(--emerald)"; }
+        playSound();
+    });
     
     function handleUserTap() {
         if(!currentSessionId) { alert("Connection lost. Trying to reconnect..."); socket.emit('reJoinSession', { sessionId: localStorage.getItem('kq_session'), adminToken: localStorage.getItem('kq_admin') }); return; }
