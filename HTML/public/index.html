@@ -459,6 +459,596 @@
             color: var(--on-accent);
             border-color: var(--gold);
         }
+        .tasbeeh-preset-btn.is-custom-trigger {
+            border-style: dashed;
+        }
+        .tasbeeh-preset-btn.is-custom-trigger.active {
+            border-style: solid;
+        }
+        .tasbeeh-custom-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: -6px auto 16px;
+            max-width: 300px;
+        }
+        .tasbeeh-custom-input {
+            flex: 1;
+            min-width: 0;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-gold);
+            background: var(--surface-2);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-align: center;
+            outline: none;
+        }
+        .tasbeeh-custom-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-soft);
+        }
+        .tasbeeh-custom-apply-btn {
+            padding: 9px 16px;
+            border-radius: 12px;
+            border: none;
+            background: var(--gold);
+            color: var(--on-accent);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .tasbeeh-custom-cancel-btn {
+            padding: 9px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-2);
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .tasbeeh-status-msg {
+            min-height: 20px;
+            margin: 6px 0 4px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--emerald);
+            text-align: center;
+        }
+        .tasbeeh-save-btn {
+            background: var(--gold-soft) !important;
+            border-color: var(--border-gold) !important;
+            color: var(--gold) !important;
+        }
+        .tasbeeh-saved-section {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+            width: 100%;
+            text-align: left;
+        }
+        .tasbeeh-saved-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .tasbeeh-saved-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tasbeeh-saved-total {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            border-radius: 999px;
+            padding: 2px 8px;
+        }
+        .tasbeeh-clear-all-btn {
+            background: transparent;
+            border: none;
+            color: var(--danger);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+        .tasbeeh-saved-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .tasbeeh-saved-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+        .tasbeeh-saved-meta {
+            min-width: 0;
+            flex: 1;
+        }
+        .tasbeeh-saved-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .tasbeeh-saved-date {
+            font-size: 0.72rem;
+            color: var(--text-subtle);
+            margin-top: 2px;
+        }
+        .tasbeeh-saved-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .tasbeeh-saved-count-badge {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            background: var(--surface-1);
+            border: 1px solid var(--border-gold);
+            border-radius: 999px;
+            padding: 4px 10px;
+            white-space: nowrap;
+        }
+        .tasbeeh-saved-icon-btn {
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            border-radius: 9px;
+            padding: 5px 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.15s, color 0.15s;
+        }
+        .tasbeeh-saved-icon-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .tasbeeh-saved-icon-btn.is-delete:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        .tasbeeh-saved-empty {
+            font-size: 0.82rem;
+            color: var(--text-subtle);
+            text-align: center;
+            padding: 14px 10px;
+            background: var(--surface-2);
+            border: 1px dashed var(--border-subtle);
+            border-radius: 14px;
+        }
+        .tasbeeh-chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: 2px 0 12px;
+        }
+        .tasbeeh-chip-btn {
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-2);
+            color: var(--text-muted);
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tasbeeh-chip-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .site-online-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--emerald-soft);
+            border: 1px solid var(--border-gold);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+        .site-online-badge:hover { border-color: var(--gold); }
+        .site-online-badge:active { transform: scale(0.96); }
+        .site-online-badge.is-offline {
+            background: var(--danger-soft);
+            border-color: rgba(220, 38, 38, 0.35);
+            color: var(--danger);
+        }
+        .site-online-badge.is-offline .live-dot {
+            background-color: var(--danger);
+            box-shadow: none;
+            animation: none;
+        }
+        .site-online-badge.is-connecting .live-dot {
+            background-color: var(--amber);
+            box-shadow: 0 0 6px var(--amber);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 10px 0 6px;
+        }
+        .stats-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px 10px;
+            text-align: center;
+        }
+        .stats-card.is-primary {
+            grid-column: span 2;
+            background: var(--gold-soft);
+            border-color: var(--border-gold);
+        }
+        .stats-value {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1.15;
+        }
+        .stats-card.is-primary .stats-value {
+            font-size: 2.1rem;
+        }
+        .stats-label {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 3px;
+        }
+        .stats-status-line {
+            font-size: 0.78rem;
+            color: var(--text-subtle);
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* --- TOSHA GAUSE AAZAM SECTION & RECIPE CALCULATOR --- */
+        .tosha-mode-switch {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            padding: 5px;
+            border-radius: 14px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            margin: 10px 0 16px;
+        }
+        .tosha-mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 9px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .tosha-mode-btn.active {
+            background: var(--gold);
+            color: var(--on-accent);
+        }
+        .tosha-input-row {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .tosha-qty-input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border-gold);
+            background: var(--surface-2);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+        }
+        .tosha-qty-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-soft);
+        }
+        .tosha-unit-group {
+            display: inline-flex;
+            padding: 4px;
+            border-radius: 14px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            gap: 3px;
+            flex-shrink: 0;
+        }
+        .tosha-unit-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 0 13px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .tosha-unit-btn.active {
+            background: var(--gold);
+            color: var(--on-accent);
+        }
+        .tosha-chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .tosha-chip-btn {
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-2);
+            color: var(--text-muted);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .tosha-chip-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .tosha-chip-btn.active {
+            background: var(--gold);
+            color: var(--on-accent);
+            border-color: var(--gold);
+        }
+        .tosha-summary-card {
+            background: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .tosha-summary-main {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1.2;
+        }
+        .tosha-summary-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+        .tosha-summary-pills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .tosha-summary-pill {
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 8px 6px;
+        }
+        .tosha-summary-pill strong {
+            display: block;
+            font-size: 0.84rem;
+            color: var(--text-main);
+        }
+        .tosha-summary-pill span {
+            display: block;
+            font-size: 0.68rem;
+            color: var(--text-subtle);
+            margin-top: 2px;
+        }
+        .tosha-group-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .tosha-group-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 8px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .tosha-group-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .tosha-group-urdu {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+        .tosha-ing-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px dashed var(--border-subtle);
+        }
+        .tosha-ing-row:last-child { border-bottom: none; padding-bottom: 2px; }
+        .tosha-ing-left {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .tosha-ing-eng {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .tosha-ing-urdu {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 1.18rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+        .tosha-ing-weight {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .tosha-ing-weight strong {
+            display: block;
+            font-size: 0.98rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .tosha-ing-weight span {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-subtle);
+        }
+        .tosha-ref-details {
+            margin-top: 14px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            text-align: left;
+        }
+        .tosha-ref-details summary {
+            padding: 12px 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .tosha-ref-details summary::-webkit-details-marker { display: none; }
+        .tosha-ref-details summary::after {
+            content: '+';
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .tosha-ref-details[open] summary::after { content: '−'; }
+        .tosha-ref-table-wrap {
+            padding: 0 10px 12px;
+            overflow-x: auto;
+        }
+        .tosha-ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+            color: var(--text-main);
+        }
+        .tosha-ref-table th,
+        .tosha-ref-table td {
+            padding: 7px 6px;
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+        .tosha-ref-table th:first-child,
+        .tosha-ref-table td:first-child { text-align: left; font-weight: 600; }
+        .tosha-ref-table th {
+            background: var(--gold-soft);
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .tosha-ref-note {
+            font-size: 0.72rem;
+            color: var(--text-subtle);
+            margin: 8px 4px 0;
+            line-height: 1.45;
+        }
+        .tosha-urdu-list {
+            margin: 8px 0 16px;
+            padding-right: 22px;
+            padding-left: 0;
+            direction: rtl;
+            text-align: right;
+        }
+        .tosha-urdu-list li {
+            margin-bottom: 8px;
+            line-height: 2.1;
+            font-size: calc(1.22rem * var(--urdu-scale));
+            color: var(--text-main);
+        }
+        .tosha-dua-box {
+            background: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            border-right: 4px solid var(--gold);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin: 12px 0 18px;
+            direction: rtl;
+            text-align: right;
+            line-height: 2.25;
+            font-size: calc(1.28rem * var(--urdu-scale));
+            color: var(--text-main);
+        }
+        .tosha-note-box {
+            background: var(--surface-2);
+            border: 1px dashed var(--border-gold);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-top: 18px;
+            direction: rtl;
+            text-align: right;
+            line-height: 2.05;
+            font-size: calc(1.1rem * var(--urdu-scale));
+            color: var(--text-muted);
+        }
 
         /* --- BACK BUTTONS & TOOLBARS --- */
         .back-btn-modern {
@@ -1781,7 +2371,13 @@
             gap: 4px;
             color: var(--text-main);
         }
-        .drawer-bead-btn:active { transform: scale(0.99); }
+        .drawer-bead-btn:active:not(:disabled) { transform: scale(0.99); }
+        .drawer-bead-btn:disabled,
+        .drawer-bead-btn.is-finished {
+            opacity: 0.58;
+            cursor: default;
+            border-color: var(--border-subtle);
+        }
         #status-msg {
             margin-top: 6px;
             min-height: 24px;
@@ -1987,6 +2583,10 @@
             <div class="header-greeting-sub">Assalamu Alaikum</div>
             <div class="header-greeting-title" onclick="showSuperHome()" style="cursor:pointer;">Majmua Aamaal <span style="font-size:0.75rem;color:var(--text-subtle);">&#9662;</span></div>
         </div>
+        <button type="button" id="site-online-badge" class="site-online-badge is-connecting" onclick="openLiveStatsModal()" aria-label="View currently active users">
+            <span class="live-dot"></span>
+            <span id="site-online-text">Online</span>
+        </button>
     </div>
 
     <div class="durood-banner-strip">
@@ -2070,18 +2670,18 @@
             <span class="collection-outline-btn">Soon</span>
         </div>
 
-        <div class="collection-shelf-card" data-cats="ALL" onclick="showToast('Tosha Gause Aazam recipe is coming soon.')">
+        <div class="collection-shelf-card" data-cats="ALL" onclick="showToshaHome()">
             <div class="collection-top-row">
-                <span class="collection-mini-badge is-soon">SOON</span>
-                <span class="collection-tag-chip">Recipe</span>
+                <span class="collection-mini-badge">RECIPE + TOOL</span>
+                <span class="collection-tag-chip">Calculator</span>
             </div>
             <div class="collection-icon-pill"><img src="collection-logo-tosha-gause-aazam.jpg" alt="Tosha Gause Aazam"></div>
             <div class="collection-center-titles">
                 <div class="collection-urdu"><img src="title-tosha-gause-aazam.png" alt="توشہ غوث اعظم" class="collection-urdu-img"></div>
                 <div class="collection-eng">Tosha Gause Aazam</div>
-                <div class="collection-meta">Coming Soon</div>
+                <div class="collection-meta">Tareeqa · Fazilat · Qty</div>
             </div>
-            <span class="collection-outline-btn">Soon</span>
+            <span class="collection-outline-btn">Open</span>
         </div>
     </div>
 </div>
@@ -2940,11 +3540,18 @@
     <p class="panel-subheading" style="margin-bottom: 14px;">Personal Tasbeeh Counter &bull; Tap bead to count</p>
 
     <div class="tasbeeh-preset-row" id="tasbeeh-preset-row">
-        <button type="button" class="tasbeeh-preset-btn active" onclick="setPersonalTasbeehTarget(0)">&infin; Free</button>
-        <button type="button" class="tasbeeh-preset-btn" onclick="setPersonalTasbeehTarget(33)">33</button>
-        <button type="button" class="tasbeeh-preset-btn" onclick="setPersonalTasbeehTarget(41)">41</button>
-        <button type="button" class="tasbeeh-preset-btn" onclick="setPersonalTasbeehTarget(100)">100</button>
-        <button type="button" class="tasbeeh-preset-btn" onclick="setPersonalTasbeehTarget(111)">111</button>
+        <button type="button" class="tasbeeh-preset-btn active" data-preset="0" onclick="setPersonalTasbeehTarget(0)">&infin; Free</button>
+        <button type="button" class="tasbeeh-preset-btn" data-preset="33" onclick="setPersonalTasbeehTarget(33)">33</button>
+        <button type="button" class="tasbeeh-preset-btn" data-preset="41" onclick="setPersonalTasbeehTarget(41)">41</button>
+        <button type="button" class="tasbeeh-preset-btn" data-preset="100" onclick="setPersonalTasbeehTarget(100)">100</button>
+        <button type="button" class="tasbeeh-preset-btn" data-preset="111" onclick="setPersonalTasbeehTarget(111)">111</button>
+        <button type="button" class="tasbeeh-preset-btn is-custom-trigger" id="tasbeeh-custom-btn" onclick="toggleCustomTargetRow()">Custom</button>
+    </div>
+
+    <div class="tasbeeh-custom-row hidden" id="tasbeeh-custom-row">
+        <input type="number" id="tasbeeh-custom-input" class="tasbeeh-custom-input" min="1" max="100000" inputmode="numeric" placeholder="Enter limit (e.g. 313)" />
+        <button type="button" class="tasbeeh-custom-apply-btn" onclick="applyCustomTasbeehTarget()">Set</button>
+        <button type="button" class="tasbeeh-custom-cancel-btn" onclick="toggleCustomTargetRow(false)" aria-label="Close custom limit">&times;</button>
     </div>
 
     <div class="zikr-counter-row">
@@ -2979,13 +3586,239 @@
                     <circle cx="15" cy="8" r="1" fill="currentColor"/>
                 </svg>
             </div>
-            <span class="tasbeeh-hint">Tap bead</span>
+            <span class="tasbeeh-hint" id="tasbeeh-screen-hint">Tap bead</span>
         </button>
     </div>
 
-    <div class="admin-btn-row" style="margin-top: 8px;">
+    <div id="tasbeeh-screen-status" class="tasbeeh-status-msg" aria-live="polite"></div>
+
+    <div class="admin-btn-row" style="margin-top: 6px;">
         <button type="button" class="admin-btn" style="color: var(--danger);" onclick="resetDrawerCount()">Reset Count</button>
-        <button type="button" class="admin-btn" style="color: var(--gold);" onclick="showLandingScreen()">Live Khatm &raquo;</button>
+        <button type="button" class="admin-btn tasbeeh-save-btn" onclick="openSaveDhikrModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save Count
+        </button>
+    </div>
+
+    <div class="tasbeeh-saved-section" id="tasbeeh-saved-section">
+        <div class="tasbeeh-saved-head">
+            <h3 class="tasbeeh-saved-title">Saved Dhikr <span class="tasbeeh-saved-total" id="tasbeeh-saved-total">0 total</span></h3>
+            <button type="button" class="tasbeeh-clear-all-btn hidden" id="tasbeeh-clear-all-btn" onclick="showModal('clear_dhikr')">Clear All</button>
+        </div>
+        <div class="tasbeeh-saved-list" id="tasbeeh-saved-list"></div>
+    </div>
+</div>
+
+<div class="modern-screen screen-animate hidden" id="tosha-home-screen">
+    <div class="screen-top-row">
+        <button class="back-btn-modern" onclick="showSuperHome()">&larr; Main Menu</button>
+    </div>
+    <div class="benazeer-title-container">
+        <h1 class="benazeer-main-title">توشہ غوثِ اعظمؒ</h1>
+        <p style="font-size: 0.85rem; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; margin: 4px 0 0;">Tosha Gause Aazam</p>
+    </div>
+    <div class="bn-btn-container">
+        <div class="bn-btn" onclick="showToshaCalc()">
+            <div class="bn-btn-num-box">۱</div>
+            <div class="bn-btn-text-box">ترکیب و مقدار<div style="font-family:'Outfit',sans-serif; font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Ingredient Calculator (By Weight or Portion)</div></div>
+        </div>
+        <div class="bn-btn" onclick="showToshaTareeqa()">
+            <div class="bn-btn-num-box">۲</div>
+            <div class="bn-btn-text-box">فاتحہ کا طریقہ<div style="font-family:'Outfit',sans-serif; font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Method of Fatiha &amp; Dua</div></div>
+        </div>
+        <div class="bn-btn" onclick="showToshaFazilat()">
+            <div class="bn-btn-num-box">۳</div>
+            <div class="bn-btn-text-box">فضائل و مقاصد<div style="font-family:'Outfit',sans-serif; font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Virtues &amp; Significance</div></div>
+        </div>
+    </div>
+</div>
+
+<div class="glass-card screen-animate hidden" id="tosha-calc-screen">
+    <div class="reader-toolbar" style="width:100%;">
+        <button class="back-btn-modern" onclick="showToshaHome()">&larr; Back</button>
+        <button type="button" class="tasbeeh-trigger-btn" onclick="copyToshaRecipe()">Copy List</button>
+    </div>
+    <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2.85rem; font-weight: normal; margin: 0 0 2px; color: var(--gold);">توشہ غوثِ اعظمؒ کی ترکیب</h1>
+    <p class="panel-subheading" style="margin-bottom: 10px;">Enter the quantity you want to prepare to get exact ingredient weights</p>
+
+    <div class="tosha-mode-switch" role="tablist" aria-label="Calculation mode">
+        <button type="button" class="tosha-mode-btn active" id="tosha-mode-weight" onclick="setToshaCalcMode('weight')">By Total Weight</button>
+        <button type="button" class="tosha-mode-btn" id="tosha-mode-portion" onclick="setToshaCalcMode('portion')">By Portion</button>
+    </div>
+
+    <div id="tosha-weight-controls">
+        <div class="tosha-input-row">
+            <input type="number" id="tosha-weight-input" class="tosha-qty-input" min="0.01" step="any" inputmode="decimal" value="1" placeholder="Enter total weight" oninput="updateToshaCalc()" />
+            <div class="tosha-unit-group" role="group" aria-label="Weight unit">
+                <button type="button" class="tosha-unit-btn active" id="tosha-unit-kg" onclick="setToshaWeightUnit('kg')">kg</button>
+                <button type="button" class="tosha-unit-btn" id="tosha-unit-g" onclick="setToshaWeightUnit('g')">gm</button>
+            </div>
+        </div>
+        <div class="tosha-chip-row" id="tosha-weight-chips">
+            <button type="button" class="tosha-chip-btn" onclick="setToshaWeightPreset(500, 'g')">500 g</button>
+            <button type="button" class="tosha-chip-btn active" onclick="setToshaWeightPreset(1, 'kg')">1 kg</button>
+            <button type="button" class="tosha-chip-btn" onclick="setToshaWeightPreset(2, 'kg')">2 kg</button>
+            <button type="button" class="tosha-chip-btn" onclick="setToshaWeightPreset(5, 'kg')">5 kg</button>
+            <button type="button" class="tosha-chip-btn" onclick="setToshaWeightPreset(6.12, 'kg')">6.12 kg (¼)</button>
+            <button type="button" class="tosha-chip-btn" onclick="setToshaWeightPreset(12.24, 'kg')">12.24 kg (½)</button>
+            <button type="button" class="tosha-chip-btn" onclick="setToshaWeightPreset(24.48, 'kg')">24.48 kg (1)</button>
+        </div>
+    </div>
+
+    <div id="tosha-portion-controls" class="hidden">
+        <div class="tosha-input-row">
+            <input type="number" id="tosha-portion-input" class="tosha-qty-input" min="0.01" step="any" inputmode="decimal" value="0.25" placeholder="Portion multiplier (e.g. 0.5 or 1)" oninput="updateToshaCalc()" />
+        </div>
+        <div class="tosha-chip-row" id="tosha-portion-chips">
+            <button type="button" class="tosha-chip-btn" onclick="setToshaPortionPreset(0.125)">⅛ Portion</button>
+            <button type="button" class="tosha-chip-btn active" onclick="setToshaPortionPreset(0.25)">¼ Quarter</button>
+            <button type="button" class="tosha-chip-btn" onclick="setToshaPortionPreset(0.5)">½ Half</button>
+            <button type="button" class="tosha-chip-btn" onclick="setToshaPortionPreset(1)">1 Full</button>
+            <button type="button" class="tosha-chip-btn" onclick="setToshaPortionPreset(2)">2 Full</button>
+        </div>
+    </div>
+
+    <div class="tosha-summary-card">
+        <div class="tosha-summary-main" id="tosha-summary-total">1 kg (1,000 g)</div>
+        <div class="tosha-summary-sub" id="tosha-summary-equiv">≈ 0.04 of Full Portion (24.48 kg)</div>
+        <div class="tosha-summary-pills">
+            <div class="tosha-summary-pill">
+                <strong id="tosha-sub-base">250.2 g each</strong>
+                <span>Base (×3)</span>
+            </div>
+            <div class="tosha-summary-pill">
+                <strong id="tosha-sub-dry">59.6 g each</strong>
+                <span>Dry Fruits (×4)</span>
+            </div>
+            <div class="tosha-summary-pill">
+                <strong id="tosha-sub-spice">3.8 g each</strong>
+                <span>Spices (×3)</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="tosha-ingredients-output"></div>
+
+    <div class="admin-btn-row" style="margin-top: 12px;">
+        <button type="button" class="admin-btn tasbeeh-save-btn" onclick="copyToshaRecipe()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Ingredient List
+        </button>
+    </div>
+
+    <details class="tosha-ref-details">
+        <summary>Traditional Portion Chart (¼, ½, Full)</summary>
+        <div class="tosha-ref-table-wrap">
+            <table class="tosha-ref-table">
+                <thead>
+                    <tr>
+                        <th>Ingredient</th>
+                        <th>¼ Quarter</th>
+                        <th>½ Half</th>
+                        <th>1 Full</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Sooji (سوجی)</td><td>1531 g</td><td>3062 g</td><td>6124 g</td></tr>
+                    <tr><td>Cheeni (چینی)</td><td>1531 g</td><td>3062 g</td><td>6124 g</td></tr>
+                    <tr><td>Ghee (گھی)</td><td>1531 g</td><td>3062 g</td><td>6124 g</td></tr>
+                    <tr><td>Badam (بادام)</td><td>372 g*</td><td>729 g</td><td>1458 g</td></tr>
+                    <tr><td>Kishmish (کشمش)</td><td>372 g*</td><td>729 g</td><td>1458 g</td></tr>
+                    <tr><td>Narial (ناریل)</td><td>372 g*</td><td>729 g</td><td>1458 g</td></tr>
+                    <tr><td>Pista (پستہ)</td><td>372 g*</td><td>729 g</td><td>1458 g</td></tr>
+                    <tr><td>Laung (لونگ)</td><td>23 g</td><td>46 g</td><td>92 g</td></tr>
+                    <tr><td>Daarchini (دارچینی)</td><td>23 g</td><td>46 g</td><td>92 g</td></tr>
+                    <tr><td>Chhoti Ilaichi (چھوٹی الائچی)</td><td>23 g</td><td>46 g</td><td>92 g</td></tr>
+                    <tr style="font-weight:700;"><td>Total Weight</td><td>6,150 g*</td><td>12,240 g</td><td>24,480 g</td></tr>
+                </tbody>
+            </table>
+            <p class="tosha-ref-note">* The traditional chart lists 372 g each for dry fruits at ¼ portion (total 6,150 g). The calculator scales proportionally from the exact Full/Half ratio (1,458 g / 729 g = 364.5 g each at ¼, total 6,120 g) so all custom weights sum accurately.</p>
+        </div>
+    </details>
+</div>
+
+<div class="glass-card fazail-container screen-animate hidden" id="tosha-tareeqa-screen">
+    <div class="reader-toolbar" style="width:100%;">
+        <button class="back-btn-modern" onclick="showToshaHome()">&larr; Back</button>
+        <div class="font-controls">
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(-0.1)" aria-label="Decrease text size">A-</button>
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(0.1)" aria-label="Increase text size">A+</button>
+        </div>
+    </div>
+    <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2.85rem; font-weight: normal; margin: 0 0 12px; color: var(--gold);">توشہ غوثِ اعظمؒ کی فاتحہ کا طریقہ</h1>
+    <div class="fazail-content">
+        <p>عام طور پر توشہ غوثِ اعظمؒ تیار کرنے کے بعد اس پر نہایت ادب، طہارت اور خلوصِ نیت کے ساتھ فاتحہ پڑھی جاتی ہے۔ اس کا آسان اور معروف طریقہ درج ذیل ہے:</p>
+
+        <div class="fazail-h">1. تیاری اور ادب</div>
+        <p>سب سے پہلے باوضو ہو جائیں اور پاک صاف جگہ پر توشہ (اور اگر چاہیں تو کچھ پانی، خوشبو/اگر بتی) اپنے سامنے رکھیں۔ قبلہ رخ ہو کر ادب سے بیٹھ جائیں۔</p>
+
+        <div class="fazail-h">2. فاتحہ کی قراءت</div>
+        <p>درج ذیل ترتیب سے سورتیں اور درود شریف پڑھیں:</p>
+        <ul class="tosha-urdu-list">
+            <li>درود شریف: 3 بار (یا 11 بار، جو بھی آسانی ہو)۔</li>
+            <li>سورۂ فاتحہ (الحمد شریف): 1 بار۔</li>
+            <li>سورۂ اخلاص (قل ہو اللہ احد): 3 بار۔</li>
+            <li>سورۂ فلق (قل اعوذ برب الفلق): 1 بار۔</li>
+            <li>سورۂ ناس (قل اعوذ برب الناس): 1 بار۔</li>
+            <li>آیت الکرسی: 1 بار (بعض بزرگوں کے معمول کے مطابق یہ بھی پڑھی جاتی ہے)۔</li>
+            <li>درود شریف: آخر میں پھر 3 بار (یا 11 بار)۔</li>
+        </ul>
+
+        <div class="fazail-h">3. ایصالِ ثواب اور دعا</div>
+        <p>ہاتھ اٹھا کر اللہ تعالیٰ کی بارگاہ میں اس طرح عرض کریں:</p>
+        <div class="tosha-dua-box">"اے اللہ! جو کچھ ہم نے پڑھا ہے اور یہ جو توشہ (نیاز) تیار کیا ہے، اس میں جو بھی غلطی یا کمی رہ گئی ہو اسے اپنے فضل سے معاف فرما اور اسے اپنی بارگاہ میں قبول فرما۔ اس کا ثواب سب سے پہلے حضور نبی کریم ﷺ، پھر آپ کے تمام صحابہ کرامؓ، اہلِ بیت اطہارؓ، تمام انبیائے کرامؑ اور بالخصوص حضور غوثِ اعظم حضرت شیخ عبدالقادر جیلانیؒ کی روحِ مبارک کو پہنچا۔ اور تمام اولیائے کرامؒ اور مرحومین کو اس کا ثواب عطا فرما۔"</div>
+
+        <div class="fazail-h">4. اپنی حاجات کی دعا</div>
+        <p>ایصالِ ثواب کے بعد اپنے مقصد کے لیے دعا کریں—چاہے وہ بیماری سے شفا ہو، کسی ہنگامی پریشانی سے نجات ہو، رزق میں برکت ہو یا کوئی اور جائز حاجت۔</p>
+
+        <div class="fazail-h">5. تقسیم</div>
+        <p>دعا کے بعد توشہ پر دم کر دیں (یا صرف نیت کر لیں) اور پھر اسے پہلے گھر کے افراد کو اور پھر رشتہ داروں، ہمسایوں اور خاص طور پر غریبوں اور مساکین میں محبت و ادب کے ساتھ تقسیم کر دیں۔</p>
+
+        <div class="tosha-note-box">نوٹ: اگر آپ کو سورتیں یاد نہ ہوں تو کسی عالمِ دین یا گھر کے کسی بڑے سے بھی فاتحہ پڑھوا سکتے ہیں، اور اپنی زبان میں دل سے دعا مانگ سکتے ہیں۔</div>
+
+        <div class="admin-btn-row" style="margin-top: 20px;">
+            <button type="button" class="admin-btn" onclick="showToshaFazilat()">Fazilat &rarr;</button>
+            <button type="button" class="admin-btn tasbeeh-save-btn" onclick="showToshaCalc()">Ingredient Calculator</button>
+        </div>
+    </div>
+</div>
+
+<div class="glass-card fazail-container screen-animate hidden" id="tosha-fazilat-screen">
+    <div class="reader-toolbar" style="width:100%;">
+        <button class="back-btn-modern" onclick="showToshaHome()">&larr; Back</button>
+        <div class="font-controls">
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(-0.1)" aria-label="Decrease text size">A-</button>
+            <button type="button" class="font-step-btn" onclick="adjustTextScale(0.1)" aria-label="Increase text size">A+</button>
+        </div>
+    </div>
+    <h1 style="font-family: 'Jameel Noori Nastaleeq', serif; font-size: 2.85rem; font-weight: normal; margin: 0 0 12px; color: var(--gold);">توشہ غوثِ اعظمؒ کی فضیلت</h1>
+    <div class="fazail-content">
+        <p>توشہ غوثِ اعظمؒ سنی اور صوفی عقیدہ رکھنے والے مسلمانوں میں ایک بہت ہی معروف اور متبرک نیاز ہے، جو حضور غوثِ اعظم حضرت شیخ عبدالقادر جیلانی رحمۃ اللہ علیہ کی طرف منسوب ہے۔ عام طور پر بزرگوں اور اہلِ محبت کی روایات میں اس کی درج ذیل فضیلتیں اور مقاصد تفصیل سے بیان کیے جاتے ہیں:</p>
+
+        <div class="fazail-h">1. بیماری سے شفا اور صحت کی دعا</div>
+        <p>جب کسی شخص کو کوئی سخت یا پرانی بیماری لاحق ہو جائے، یا علاج کے باوجود آرام نہ آ رہا ہو، تو عام طور پر لوگ شفا کی نیت سے توشہ غوثِ اعظمؒ کی منت مانتے ہیں۔ یہ عقیدہ رکھا جاتا ہے کہ اللہ کے ولی کے وسیلے اور اس نیاز کی برکت سے اللہ تعالیٰ مریض کو شفا اور تندرستی عطا فرماتا ہے۔ تاہم دوا اور علاج جاری رکھنا بھی شریعت کے عین مطابق ضروری مانا جاتا ہے۔</p>
+
+        <div class="fazail-h">2. کسی ہنگامی صورتِ حال میں آسانی</div>
+        <p>زندگی میں اچانک کوئی مصیبت، حادثہ، مالی تنگی، یا ہنگامی پریشانی آ جائے جس سے نکلنے کا کوئی راستہ نظر نہ آ رہا ہو، تو عام طور پر لوگ اس مشکل سے فوری نجات اور آسانی کے لیے توشہ کی نیت کرتے ہیں۔ اہلِ محبت کا یہ معمول رہا ہے کہ ہنگامی حالات میں اللہ تعالیٰ سے دعا کرتے ہوئے توشہ کا اہتمام کیا جاتا ہے، اور اس کی برکت سے پریشانیاں دور ہونے اور کام آسان ہونے کی امید رکھی جاتی ہے۔</p>
+
+        <div class="fazail-h">3. مرادوں اور حاجات کا پورا ہونا</div>
+        <p>لوگ اپنی جائز مرادوں، دلی مقاصد، روزگار، شادی یا اولاد جیسی حاجات کے لیے بھی توشہ غوثِ اعظمؒ کی نیت یا منت مانتے ہیں۔ یہ یقین رکھا جاتا ہے کہ خلوصِ نیت کے ساتھ کی گئی دعا اور اس نیاز کی برکت سے اللہ تعالیٰ بندے کی جائز خواہشات کو پورا فرماتا ہے۔</p>
+
+        <div class="fazail-h">4. ایصالِ ثواب اور روحانی فیض</div>
+        <p>توشہ تیار کر کے اس پر قرآنِ کریم، درود شریف اور فاتحہ پڑھ کر غوثِ اعظم رحمۃ اللہ علیہ کی روحِ مبارک کو ایصالِ ثواب کیا جاتا ہے۔ اس عمل سے دل کو روحانی سکون، ایمان میں پختگی اور اولیائے کرام کے ساتھ قلبی نسبت مضبوط ہوتی ہے۔</p>
+
+        <div class="fazail-h">5. رزق اور گھر میں خیر و برکت</div>
+        <p>یہ تبرک عام طور پر گیارہویں شریف (ربیع الثانی کی 11 تاریخ) یا کسی بھی مبارک موقع پر پکایا جاتا ہے۔ گھروں میں اس کی تیاری اور تقسیم کو خیر و برکت، رزق میں وسعت، اور خاندان میں محبت و اتفاق بڑھانے کا ذریعہ سمجھا جاتا ہے۔</p>
+
+        <div class="fazail-h">6. صدقہ اور کھانا کھلانے کا ثواب</div>
+        <p>چونکہ اس میں سوجی، گھی، چینی اور خشک میوے ڈال کر رشتہ داروں، ہمسایوں اور خاص طور پر غریبوں اور مساکین میں تقسیم کیا جاتا ہے، اس لیے اس سے کھانا کھلانے (اطعام الطعام) اور صدقہ و خیرات کرنے کا بڑا ثواب حاصل ہوتا ہے۔</p>
+
+        <div class="tosha-note-box">نوٹ: کسی بھی نیاز یا تبرک کا اصل مقصد اللہ تعالیٰ کی رضا حاصل کرنا، ایصالِ ثواب کرنا اور مخلوقِ خدا کو کھانا کھلانا ہے۔ اس پورے عمل میں طہارت، خلوصِ نیت اور شرعی حدود کا خیال رکھا جاتا ہے۔</div>
+
+        <div class="admin-btn-row" style="margin-top: 20px;">
+            <button type="button" class="admin-btn" onclick="showToshaTareeqa()">Fatiha Tareeqa &rarr;</button>
+            <button type="button" class="admin-btn tasbeeh-save-btn" onclick="showToshaCalc()">Ingredient Calculator</button>
+        </div>
     </div>
 </div>
 
@@ -3044,7 +3877,7 @@
                 <button type="button" class="drawer-mini-btn" onclick="resetDrawerCount()">Reset</button>
             </div>
         </div>
-        <button type="button" class="drawer-bead-btn" onclick="handleDrawerTap()" aria-label="Tap bead to count">
+        <button type="button" class="drawer-bead-btn" id="drawer-bead-btn" onclick="handleDrawerTap()" aria-label="Tap bead to count">
             <div class="tasbeeh-stage compact" id="drawer-tasbeeh-stage">
                 <div class="tasbeeh-cord"></div>
                 <div class="tasbeeh-top-stack">
@@ -3067,7 +3900,7 @@
                     <circle cx="15" cy="8" r="1" fill="currentColor"/>
                 </svg>
             </div>
-            <span class="tasbeeh-hint" style="font-size:0.72rem;">Tap bead</span>
+            <span class="tasbeeh-hint" id="drawer-tasbeeh-hint" style="font-size:0.72rem;">Tap bead</span>
         </button>
     </div>
 </div>
@@ -3119,6 +3952,65 @@
     </div>
 </div>
 
+<div id="save-dhikr-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <h3 class="modal-title">Save Dhikr Count</h3>
+        <p id="save-dhikr-summary" class="panel-subheading" style="margin: -6px 0 12px; font-weight: 600; color: var(--text-main);">0</p>
+        <input type="text" id="save-dhikr-name" class="input-field" maxlength="60" placeholder="Dhikr name (e.g. SubhanAllah)" style="width:100%; font-size:0.96rem;" />
+        <div class="tasbeeh-chip-row">
+            <button type="button" class="tasbeeh-chip-btn" onclick="pickDhikrName('SubhanAllah')">SubhanAllah</button>
+            <button type="button" class="tasbeeh-chip-btn" onclick="pickDhikrName('Alhamdulillah')">Alhamdulillah</button>
+            <button type="button" class="tasbeeh-chip-btn" onclick="pickDhikrName('Allahu Akbar')">Allahu Akbar</button>
+            <button type="button" class="tasbeeh-chip-btn" onclick="pickDhikrName('Astaghfirullah')">Astaghfirullah</button>
+            <button type="button" class="tasbeeh-chip-btn" onclick="pickDhikrName('Durood Shareef')">Durood Shareef</button>
+            <button type="button" class="tasbeeh-chip-btn" onclick="pickDhikrName('La ilaha illallah')">La ilaha illallah</button>
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.84rem; color:var(--text-muted); cursor:pointer;">
+            <input type="checkbox" id="save-dhikr-reset-cb" />
+            Reset counter to 0 after saving
+        </label>
+        <div class="modal-buttons">
+            <button type="button" class="modal-btn modal-cancel" onclick="closeSaveDhikrModal()">Cancel</button>
+            <button type="button" class="modal-btn modal-confirm" onclick="saveCurrentDhikr()">Save</button>
+        </div>
+    </div>
+</div>
+
+<div id="live-stats-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <h3 class="modal-title">Live Activity</h3>
+        <div class="stats-grid">
+            <div class="stats-card is-primary">
+                <div class="stats-value" id="stat-online-total">--</div>
+                <div class="stats-label">Currently Active (Site &amp; App)</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-value" id="stat-online-web">--</div>
+                <div class="stats-label">Website Visitors</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-value" id="stat-online-app">--</div>
+                <div class="stats-label">App Users</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-value" id="stat-active-rooms">--</div>
+                <div class="stats-label">Live Khatm Rooms</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-value" id="stat-peak-today">--</div>
+                <div class="stats-label">Peak Today</div>
+            </div>
+        </div>
+        <div class="stats-status-line" id="stat-conn-line">
+            <span class="live-dot"></span>
+            <span id="stat-conn-text">Connecting to live server...</span>
+        </div>
+        <div class="modal-buttons" style="margin-top: 16px;">
+            <button type="button" class="modal-btn modal-confirm" onclick="closeLiveStatsModal()">Close</button>
+        </div>
+    </div>
+</div>
+
 <script>
     (function() {
         const isCap = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -3139,12 +4031,22 @@
 
     const LIVE_SERVER_URL = 'https://majmuaaamaal.onrender.com';
     const isNativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    const VISITOR_PLATFORM = isNativeApp ? 'app' : 'web';
+    let visitorId = localStorage.getItem('ma_visitor_id');
+    if (!visitorId) {
+        visitorId = 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+        try { localStorage.setItem('ma_visitor_id', visitorId); } catch(e) {}
+    }
 
     let socket;
+    const socketOptions = {
+        transports: ['websocket', 'polling'],
+        auth: { clientId: visitorId, platform: VISITOR_PLATFORM }
+    };
     if (typeof io !== 'undefined') {
         socket = isNativeApp
-            ? io(LIVE_SERVER_URL, { transports: ['websocket', 'polling'] })
-            : io({ transports: ['websocket', 'polling'] });
+            ? io(LIVE_SERVER_URL, socketOptions)
+            : io(socketOptions);
     } else {
         console.warn("Socket.io failed to load. Collaborative features will be disabled.");
         socket = {
@@ -3348,6 +4250,20 @@
                 if (e.key === 'Enter') createSession();
             });
         }
+        const customLimitInput = document.getElementById('tasbeeh-custom-input');
+        if (customLimitInput) {
+            customLimitInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') applyCustomTasbeehTarget();
+            });
+        }
+        const saveDhikrNameInput = document.getElementById('save-dhikr-name');
+        if (saveDhikrNameInput) {
+            saveDhikrNameInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') saveCurrentDhikr();
+            });
+        }
+        updateDrawerUI();
+        renderSavedDhikr();
 
         const storedSession = localStorage.getItem('kq_session');
         const storedAdminToken = localStorage.getItem('kq_admin');
@@ -3391,7 +4307,75 @@
         }
     }
 
-    socket.on('updateUserCount', (count) => { 
+    let latestOnlineStats = {
+        onlineCount: 0,
+        webCount: 0,
+        appCount: 0,
+        activeSessions: 0,
+        peakToday: 0,
+        visitsToday: 0
+    };
+
+    function setSiteConnectionStatus(state) {
+        const badge = document.getElementById('site-online-badge');
+        const text = document.getElementById('site-online-text');
+        const connText = document.getElementById('stat-conn-text');
+        if (badge) {
+            badge.classList.toggle('is-offline', state === 'offline');
+            badge.classList.toggle('is-connecting', state === 'connecting');
+        }
+        if (state === 'offline') {
+            if (text) text.innerText = 'Offline';
+            if (connText) connText.innerText = 'Offline — reconnecting...';
+        } else if (state === 'connecting') {
+            if (text) text.innerText = 'Online';
+            if (connText) connText.innerText = 'Connecting to live server...';
+        } else {
+            if (text) text.innerText = `${latestOnlineStats.onlineCount} Online`;
+            if (connText) connText.innerText = 'Live updates active';
+        }
+    }
+
+    function updateOnlineStatsUI(stats) {
+        if (!stats || typeof stats !== 'object') return;
+        latestOnlineStats = { ...latestOnlineStats, ...stats };
+        const text = document.getElementById('site-online-text');
+        const totalEl = document.getElementById('stat-online-total');
+        const webEl = document.getElementById('stat-online-web');
+        const appEl = document.getElementById('stat-online-app');
+        const roomsEl = document.getElementById('stat-active-rooms');
+        const peakEl = document.getElementById('stat-peak-today');
+
+        setSiteConnectionStatus('online');
+        if (text) text.innerText = `${latestOnlineStats.onlineCount} Online`;
+        if (totalEl) totalEl.innerText = latestOnlineStats.onlineCount;
+        if (webEl) webEl.innerText = latestOnlineStats.webCount;
+        if (appEl) appEl.innerText = latestOnlineStats.appCount;
+        if (roomsEl) roomsEl.innerText = latestOnlineStats.activeSessions;
+        if (peakEl) peakEl.innerText = latestOnlineStats.peakToday;
+    }
+
+    function openLiveStatsModal() {
+        const modalEl = document.getElementById('live-stats-modal');
+        if (modalEl) modalEl.style.display = 'flex';
+        if (socket && socket.connected) {
+            socket.emit('requestOnlineStats');
+        } else {
+            setSiteConnectionStatus('offline');
+        }
+    }
+
+    function closeLiveStatsModal() {
+        const modalEl = document.getElementById('live-stats-modal');
+        if (modalEl) modalEl.style.display = 'none';
+    }
+
+    socket.on('updateOnlineStats', updateOnlineStatsUI);
+
+    socket.on('updateUserCount', (count) => {
+        latestOnlineStats.onlineCount = Number(count) || 0;
+        const badgeText = document.getElementById('site-online-text');
+        if (badgeText) badgeText.innerText = `${latestOnlineStats.onlineCount} Online`;
         if (!currentSessionId) { 
             const countEl = document.getElementById('live-count');
             if (countEl) {
@@ -3413,7 +4397,8 @@
             'super-home-screen', 'awk-home-screen', 'awk-content-screen',
             'benazeer-home-screen', 'benazeer-barkaat-screen', 'benazeer-main-screen',
             'inner-home-screen', 'fazail-screen', 'landing-screen',
-            'create-screen', 'join-screen', 'app-screen', 'tasbeeh-screen'
+            'create-screen', 'join-screen', 'app-screen', 'tasbeeh-screen',
+            'tosha-home-screen', 'tosha-calc-screen', 'tosha-tareeqa-screen', 'tosha-fazilat-screen'
         ];
         screens.forEach(id => {
             const el = document.getElementById(id);
@@ -3425,7 +4410,7 @@
     }
     
     function showSuperHome() { hideAll(); document.getElementById('super-home-screen').classList.remove('hidden'); setActiveChromeNav('home'); }
-    function showTasbeehScreen() { hideAll(); document.getElementById('tasbeeh-screen').classList.remove('hidden'); setActiveChromeNav('tasbeeh'); updateDrawerUI(); }
+    function showTasbeehScreen() { hideAll(); document.getElementById('tasbeeh-screen').classList.remove('hidden'); setActiveChromeNav('tasbeeh'); updateDrawerUI(); renderSavedDhikr(); }
     
     function showAwkHome() { hideAll(); document.getElementById('awk-home-screen').classList.remove('hidden'); setActiveChromeNav('wazaif'); }
     function showAwkContent(sectionId) { 
@@ -3485,12 +4470,21 @@
     function showBenazeerBarkaat() { hideAll(); document.getElementById('benazeer-barkaat-screen').classList.remove('hidden'); setActiveChromeNav('benazeer'); }
     function showBenazeerMain() { hideAll(); document.getElementById('benazeer-main-screen').classList.remove('hidden'); setActiveChromeNav('benazeer'); }
 
+    function showToshaHome() { hideAll(); document.getElementById('tosha-home-screen').classList.remove('hidden'); setActiveChromeNav('home'); }
+    function showToshaCalc() { hideAll(); document.getElementById('tosha-calc-screen').classList.remove('hidden'); setActiveChromeNav('home'); updateToshaCalc(); }
+    function showToshaTareeqa() { hideAll(); document.getElementById('tosha-tareeqa-screen').classList.remove('hidden'); setActiveChromeNav('home'); }
+    function showToshaFazilat() { hideAll(); document.getElementById('tosha-fazilat-screen').classList.remove('hidden'); setActiveChromeNav('home'); }
+
     function handleAndroidBack() {
         const settingsModal = document.getElementById('settings-modal');
         const customModal = document.getElementById('custom-modal');
         const passwordModal = document.getElementById('password-modal');
+        const saveDhikrModal = document.getElementById('save-dhikr-modal');
+        const liveStatsModal = document.getElementById('live-stats-modal');
         if (customModal && customModal.style.display === 'flex') { closeModal(); return; }
         if (passwordModal && passwordModal.style.display === 'flex') { closePassModal(); return; }
+        if (saveDhikrModal && saveDhikrModal.style.display === 'flex') { closeSaveDhikrModal(); return; }
+        if (liveStatsModal && liveStatsModal.style.display === 'flex') { closeLiveStatsModal(); return; }
         if (settingsModal && settingsModal.style.display === 'flex') { settingsModal.style.display = 'none'; return; }
         if (drawerTasbeehEl && !drawerTasbeehEl.classList.contains('hidden')) { closeTasbeehDrawer(); return; }
 
@@ -3499,6 +4493,8 @@
             return el && !el.classList.contains('hidden');
         };
         if (isVisible('tasbeeh-screen')) { showSuperHome(); return; }
+        if (isVisible('tosha-calc-screen') || isVisible('tosha-tareeqa-screen') || isVisible('tosha-fazilat-screen')) { showToshaHome(); return; }
+        if (isVisible('tosha-home-screen')) { showSuperHome(); return; }
         if (isVisible('awk-content-screen')) { showAwkHome(); return; }
         if (isVisible('awk-home-screen')) { showSuperHome(); return; }
         if (isVisible('benazeer-barkaat-screen') || isVisible('benazeer-main-screen')) { showBenazeerHome(); return; }
@@ -3520,13 +4516,23 @@
         window.Capacitor.Plugins.App.addListener('backButton', handleAndroidBack);
     }
 
-    socket.on('connect', () => { 
+    socket.on('connect', () => {
+        setSiteConnectionStatus('online');
+        socket.emit('registerVisitor', { clientId: visitorId, platform: VISITOR_PLATFORM });
         const storedSession = localStorage.getItem('kq_session');
         const storedAdminToken = localStorage.getItem('kq_admin');
         const params = new URLSearchParams(window.location.search);
         if (storedSession && !params.get('join')) {
             socket.emit('reJoinSession', { sessionId: storedSession, adminToken: storedAdminToken });
         }
+    });
+
+    socket.on('disconnect', () => {
+        setSiteConnectionStatus('offline');
+    });
+
+    socket.on('connect_error', () => {
+        setSiteConnectionStatus('offline');
     });
     
     socket.on('forceExit', (msg) => { 
@@ -3681,12 +4687,59 @@
     const drawerTasbeehEl = document.getElementById('tasbeeh-drawer');
     const drawerTasbeehStage = document.getElementById('drawer-tasbeeh-stage');
     const drawerActiveBead = document.getElementById('drawer-active-bead');
+    const drawerBeadBtn = document.getElementById('drawer-bead-btn');
+    const drawerTasbeehHint = document.getElementById('drawer-tasbeeh-hint');
     const drawerCountDisplay = document.getElementById('drawer-count-display');
     const drawerTargetBtn = document.getElementById('drawer-target-btn');
     const drawerTargetLabel = document.getElementById('drawer-target-label');
-    const drawerTargets = [0, 33, 41, 100, 111];
-    let drawerTargetIndex = 0;
+    const TASBEEH_PRESETS = [0, 33, 41, 100, 111];
+    const TASBEEH_STATE_KEY = 'ma_tasbeeh_state_v1';
+    const SAVED_DHIKR_KEY = 'ma_saved_dhikr_v1';
+
+    let personalTarget = 0;
     let drawerCount = 0;
+    let savedDhikrList = [];
+
+    (function loadTasbeehPersistence() {
+        try {
+            const rawState = localStorage.getItem(TASBEEH_STATE_KEY);
+            if (rawState) {
+                const parsed = JSON.parse(rawState);
+                if (parsed && Number.isFinite(parsed.count) && parsed.count >= 0) {
+                    drawerCount = Math.floor(parsed.count);
+                }
+                if (parsed && Number.isFinite(parsed.target) && parsed.target >= 0) {
+                    personalTarget = Math.floor(parsed.target);
+                }
+            }
+        } catch(e) {}
+        try {
+            const rawSaved = localStorage.getItem(SAVED_DHIKR_KEY);
+            if (rawSaved) {
+                const parsedSaved = JSON.parse(rawSaved);
+                if (Array.isArray(parsedSaved)) savedDhikrList = parsedSaved;
+            }
+        } catch(e) {}
+    })();
+
+    function persistTasbeehState() {
+        try {
+            localStorage.setItem(TASBEEH_STATE_KEY, JSON.stringify({
+                count: drawerCount,
+                target: personalTarget
+            }));
+        } catch(e) {}
+    }
+
+    function persistSavedDhikr() {
+        try {
+            localStorage.setItem(SAVED_DHIKR_KEY, JSON.stringify(savedDhikrList));
+        } catch(e) {}
+    }
+
+    function isPersonalTargetReached() {
+        return personalTarget > 0 && drawerCount >= personalTarget;
+    }
 
     function animateTasbeehBead(stageEl, activeBeadEl, nextCount) {
         if (!stageEl) return;
@@ -3744,9 +4797,15 @@
 
     const screenTasbeehStage = document.getElementById('screen-tasbeeh-stage');
     const screenActiveBead = document.getElementById('screen-active-bead');
+    const screenTasbeehTapBtn = document.getElementById('tasbeeh-screen-tap-btn');
+    const screenTasbeehHint = document.getElementById('tasbeeh-screen-hint');
+    const screenTasbeehStatus = document.getElementById('tasbeeh-screen-status');
     const screenTasbeehCount = document.getElementById('tasbeeh-screen-count');
     const screenTasbeehTarget = document.getElementById('tasbeeh-screen-target');
     const screenTasbeehRing = document.getElementById('tasbeeh-screen-ring');
+    const tasbeehCustomBtn = document.getElementById('tasbeeh-custom-btn');
+    const tasbeehCustomRow = document.getElementById('tasbeeh-custom-row');
+    const tasbeehCustomInput = document.getElementById('tasbeeh-custom-input');
     const tasbeehRingRadius = screenTasbeehRing && screenTasbeehRing.r ? screenTasbeehRing.r.baseVal.value : 60;
     const tasbeehRingCircumference = tasbeehRingRadius * 2 * Math.PI;
     if (screenTasbeehRing) {
@@ -3755,12 +4814,16 @@
     }
 
     function updateDrawerUI() {
-        const target = drawerTargets[drawerTargetIndex];
+        const target = personalTarget;
+        const reached = isPersonalTargetReached();
+        const isCustom = target > 0 && !TASBEEH_PRESETS.includes(target);
+
         if (drawerCountDisplay) drawerCountDisplay.innerText = drawerCount;
         if (drawerTargetBtn) drawerTargetBtn.innerText = target === 0 ? 'Target: ∞' : `Target: ${target}`;
         if (drawerTargetLabel) drawerTargetLabel.innerText = target === 0 ? '' : `/ ${target}`;
         if (screenTasbeehCount) screenTasbeehCount.innerText = drawerCount;
         if (screenTasbeehTarget) screenTasbeehTarget.innerText = target === 0 ? 'Target: ∞' : `Target: ${target}`;
+
         if (screenTasbeehRing) {
             if (target > 0) {
                 const pct = Math.min(drawerCount / target, 1);
@@ -3770,22 +4833,83 @@
                 screenTasbeehRing.style.strokeDashoffset = drawerCount > 0 && drawerCount % 33 === 0 ? 0 : tasbeehRingCircumference - pct33 * tasbeehRingCircumference;
             }
         }
-        document.querySelectorAll('.tasbeeh-preset-btn').forEach(btn => {
-            const val = btn.textContent.includes('Free') ? 0 : parseInt(btn.textContent, 10);
+
+        document.querySelectorAll('.tasbeeh-preset-btn[data-preset]').forEach(btn => {
+            const val = parseInt(btn.getAttribute('data-preset'), 10);
             btn.classList.toggle('active', val === target);
         });
+        if (tasbeehCustomBtn) {
+            tasbeehCustomBtn.classList.toggle('active', isCustom);
+            tasbeehCustomBtn.textContent = isCustom ? `Custom: ${target}` : 'Custom';
+        }
+
+        if (screenTasbeehTapBtn) {
+            screenTasbeehTapBtn.disabled = reached;
+            screenTasbeehTapBtn.classList.toggle('is-finished', reached);
+            screenTasbeehTapBtn.classList.toggle('pulsing', !reached);
+        }
+        if (drawerBeadBtn) {
+            drawerBeadBtn.disabled = reached;
+            drawerBeadBtn.classList.toggle('is-finished', reached);
+        }
+        if (screenTasbeehHint) screenTasbeehHint.innerText = reached ? 'Limit reached' : 'Tap bead';
+        if (drawerTasbeehHint) drawerTasbeehHint.innerText = reached ? 'Limit reached' : 'Tap bead';
+        if (screenTasbeehStatus) {
+            if (reached) {
+                screenTasbeehStatus.innerText = drawerCount > target
+                    ? `Limit ${target} already reached — tap Reset Count to start again.`
+                    : `MashaAllah! Target ${target} reached. Tap Reset Count to restart or Save Count.`;
+            } else {
+                screenTasbeehStatus.innerText = '';
+            }
+        }
+        persistTasbeehState();
     }
 
-    function setPersonalTasbeehTarget(val) {
-        const idx = drawerTargets.indexOf(val);
-        if (idx >= 0) {
-            drawerTargetIndex = idx;
-            updateDrawerUI();
+    function toggleCustomTargetRow(forceShow) {
+        if (!tasbeehCustomRow) return;
+        const shouldShow = typeof forceShow === 'boolean'
+            ? forceShow
+            : tasbeehCustomRow.classList.contains('hidden');
+        tasbeehCustomRow.classList.toggle('hidden', !shouldShow);
+        if (shouldShow && tasbeehCustomInput) {
+            tasbeehCustomInput.value = (personalTarget > 0 && !TASBEEH_PRESETS.includes(personalTarget)) ? String(personalTarget) : '';
+            tasbeehCustomInput.focus();
         }
     }
 
+    function applyCustomTasbeehTarget() {
+        if (!tasbeehCustomInput) return;
+        const raw = tasbeehCustomInput.value.trim();
+        const val = parseInt(raw, 10);
+        if (!raw || !Number.isFinite(val) || val < 1 || val > 100000) {
+            showToast('Please enter a valid limit between 1 and 100000.');
+            return;
+        }
+        personalTarget = val;
+        toggleCustomTargetRow(false);
+        updateDrawerUI();
+        if (drawerCount >= personalTarget) {
+            showToast(`Target set to ${val} (already reached — Reset or Save).`);
+        } else {
+            showToast(`Custom limit set to ${val}.`);
+        }
+    }
+
+    function setPersonalTasbeehTarget(val) {
+        const num = parseInt(val, 10);
+        if (!Number.isFinite(num) || num < 0) return;
+        personalTarget = num;
+        toggleCustomTargetRow(false);
+        updateDrawerUI();
+    }
+
     function cycleDrawerTarget() {
-        drawerTargetIndex = (drawerTargetIndex + 1) % drawerTargets.length;
+        const cycle = (personalTarget > 0 && !TASBEEH_PRESETS.includes(personalTarget))
+            ? [...TASBEEH_PRESETS, personalTarget]
+            : TASBEEH_PRESETS;
+        const idx = cycle.indexOf(personalTarget);
+        personalTarget = cycle[(idx + 1) % cycle.length];
         updateDrawerUI();
     }
 
@@ -3797,19 +4921,181 @@
     }
 
     function handleDrawerTap() {
+        if (isPersonalTargetReached()) {
+            showToast(`Target ${personalTarget} reached. Reset or change limit to continue.`);
+            return;
+        }
         initAudio();
         drawerCount++;
         updateDrawerUI();
         animateTasbeehBead(drawerTasbeehStage, drawerActiveBead, drawerCount);
         animateTasbeehBead(screenTasbeehStage, screenActiveBead, drawerCount);
-        const target = drawerTargets[drawerTargetIndex];
-        if (target > 0 && drawerCount === target) {
+        if (personalTarget > 0 && drawerCount === personalTarget) {
             if (navigator.vibrate && vibrationEnabled) navigator.vibrate([120, 60, 120]);
-            showToast(`Tasbeeh target ${target} reached`);
+            showToast(`MashaAllah! Target ${personalTarget} reached.`);
         } else if (navigator.vibrate && vibrationEnabled) {
             navigator.vibrate(15);
         }
         playSound();
+    }
+
+    function openSaveDhikrModal() {
+        if (drawerCount <= 0) {
+            showToast('Count is 0 — tap the bead first to save.');
+            return;
+        }
+        const modalEl = document.getElementById('save-dhikr-modal');
+        const summaryEl = document.getElementById('save-dhikr-summary');
+        const nameInput = document.getElementById('save-dhikr-name');
+        const resetCb = document.getElementById('save-dhikr-reset-cb');
+        if (summaryEl) {
+            summaryEl.innerText = personalTarget > 0
+                ? `Saving: ${drawerCount} / ${personalTarget}`
+                : `Saving: ${drawerCount} (Free count)`;
+        }
+        if (nameInput) nameInput.value = '';
+        if (resetCb) resetCb.checked = false;
+        if (modalEl) modalEl.style.display = 'flex';
+        if (nameInput) setTimeout(() => nameInput.focus(), 80);
+    }
+
+    function closeSaveDhikrModal() {
+        const modalEl = document.getElementById('save-dhikr-modal');
+        if (modalEl) modalEl.style.display = 'none';
+    }
+
+    function pickDhikrName(name) {
+        const nameInput = document.getElementById('save-dhikr-name');
+        if (nameInput) {
+            nameInput.value = name;
+            nameInput.focus();
+        }
+    }
+
+    function saveCurrentDhikr() {
+        if (drawerCount <= 0) {
+            closeSaveDhikrModal();
+            return;
+        }
+        const nameInput = document.getElementById('save-dhikr-name');
+        const resetCb = document.getElementById('save-dhikr-reset-cb');
+        const rawName = nameInput ? nameInput.value.trim() : '';
+        const name = rawName ? rawName.slice(0, 60) : 'Tasbeeh';
+
+        const entry = {
+            id: 'dhikr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            name,
+            count: drawerCount,
+            target: personalTarget,
+            savedAt: new Date().toISOString()
+        };
+        savedDhikrList.unshift(entry);
+        if (savedDhikrList.length > 200) savedDhikrList = savedDhikrList.slice(0, 200);
+        persistSavedDhikr();
+        renderSavedDhikr();
+
+        const shouldReset = resetCb ? resetCb.checked : false;
+        if (shouldReset) resetDrawerCount();
+        closeSaveDhikrModal();
+        showToast(`Saved "${name}" (${entry.count})`);
+    }
+
+    function resumeSavedDhikr(entryId) {
+        const entry = savedDhikrList.find(item => item.id === entryId);
+        if (!entry) return;
+        drawerCount = Math.max(0, parseInt(entry.count, 10) || 0);
+        personalTarget = Math.max(0, parseInt(entry.target, 10) || 0);
+        if (drawerActiveBead) drawerActiveBead.classList.remove('is-gold-bead');
+        if (screenActiveBead) screenActiveBead.classList.remove('is-gold-bead');
+        updateDrawerUI();
+        showToast(`Loaded "${entry.name}" (${drawerCount})`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteSavedDhikr(entryId) {
+        savedDhikrList = savedDhikrList.filter(item => item.id !== entryId);
+        persistSavedDhikr();
+        renderSavedDhikr();
+        showToast('Saved entry removed.');
+    }
+
+    function formatSavedDate(iso) {
+        try {
+            const d = new Date(iso);
+            return d.toLocaleString(undefined, {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+            });
+        } catch(e) {
+            return '';
+        }
+    }
+
+    function renderSavedDhikr() {
+        const listEl = document.getElementById('tasbeeh-saved-list');
+        const totalEl = document.getElementById('tasbeeh-saved-total');
+        const clearBtn = document.getElementById('tasbeeh-clear-all-btn');
+        if (!listEl) return;
+
+        const grandTotal = savedDhikrList.reduce((sum, item) => sum + (Number(item.count) || 0), 0);
+        if (totalEl) totalEl.innerText = `${grandTotal.toLocaleString()} total`;
+        if (clearBtn) clearBtn.classList.toggle('hidden', savedDhikrList.length === 0);
+
+        listEl.innerHTML = '';
+        if (savedDhikrList.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'tasbeeh-saved-empty';
+            empty.textContent = 'No saved dhikr yet. Tap "Save Count" to keep your progress.';
+            listEl.appendChild(empty);
+            return;
+        }
+
+        savedDhikrList.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'tasbeeh-saved-item';
+
+            const meta = document.createElement('div');
+            meta.className = 'tasbeeh-saved-meta';
+            const nameEl = document.createElement('div');
+            nameEl.className = 'tasbeeh-saved-name';
+            nameEl.textContent = item.name || 'Tasbeeh';
+            const dateEl = document.createElement('div');
+            dateEl.className = 'tasbeeh-saved-date';
+            dateEl.textContent = formatSavedDate(item.savedAt);
+            meta.appendChild(nameEl);
+            meta.appendChild(dateEl);
+
+            const right = document.createElement('div');
+            right.className = 'tasbeeh-saved-right';
+
+            const badge = document.createElement('span');
+            badge.className = 'tasbeeh-saved-count-badge';
+            badge.textContent = item.target > 0 ? `${item.count} / ${item.target}` : `${item.count}`;
+
+            const resumeBtn = document.createElement('button');
+            resumeBtn.type = 'button';
+            resumeBtn.className = 'tasbeeh-saved-icon-btn';
+            resumeBtn.textContent = 'Load';
+            resumeBtn.onclick = () => resumeSavedDhikr(item.id);
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'tasbeeh-saved-icon-btn is-delete';
+            delBtn.setAttribute('aria-label', 'Delete saved dhikr');
+            delBtn.textContent = '×';
+            delBtn.onclick = () => deleteSavedDhikr(item.id);
+
+            right.appendChild(badge);
+            right.appendChild(resumeBtn);
+            right.appendChild(delBtn);
+
+            row.appendChild(meta);
+            row.appendChild(right);
+            listEl.appendChild(row);
+        });
     }
 
     function updateUI(data) { 
@@ -3922,6 +5208,7 @@
             else if (action === 'restart') modalText.innerText = "Restart ENTIRE session?"; 
             else if (action === 'end') modalText.innerText = "End and Delete this session?"; 
             else if (action === 'leave') modalText.innerText = "Leave this Zikr session?"; 
+            else if (action === 'clear_dhikr') modalText.innerText = "Clear all saved dhikr counts?";
         } 
     }
     
@@ -3929,6 +5216,14 @@
     
     if(modalConfirmBtn) { 
         modalConfirmBtn.onclick = function() { 
+            if (pendingAction === 'clear_dhikr') {
+                savedDhikrList = [];
+                persistSavedDhikr();
+                renderSavedDhikr();
+                showToast('All saved dhikr cleared.');
+                closeModal();
+                return;
+            }
             if (!currentSessionId) return; 
             if (pendingAction === 'reset') socket.emit('resetCurrent', currentSessionId); 
             else if (pendingAction === 'next') socket.emit('nextZikr', currentSessionId); 
@@ -3951,6 +5246,265 @@
     function initAudio() { if (!audioCtx) { const AudioContext = window.AudioContext || window.webkitAudioContext; if (AudioContext) audioCtx = new AudioContext(); } if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); }
     function playSound() { if (!audioCtx) return; try { const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.connect(gain); gain.connect(audioCtx.destination); osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime); gain.gain.setValueAtTime(0.05, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1); osc.start(); osc.stop(audioCtx.currentTime + 0.1); } catch(e){} }
     document.body.addEventListener('click', initAudio, { once: true }); document.body.addEventListener('touchstart', initAudio, { once: true });
+
+    // --- TOSHA GAUSE AAZAM RECIPE CALCULATOR ---
+    const TOSHA_FULL_TOTAL_G = 24480; // 3*6124 + 4*1458 + 3*92 = 24,480 g (24.48 kg)
+    const TOSHA_GROUPS = [
+        {
+            key: 'base',
+            titleEng: 'Base Ingredients',
+            titleUrdu: 'بنیادی اجزاء',
+            fullEachG: 6124,
+            items: [
+                { eng: 'Sooji (Semolina)', urdu: 'سوجی' },
+                { eng: 'Cheeni (Sugar)', urdu: 'چینی' },
+                { eng: 'Ghee (Clarified Butter)', urdu: 'گھی' }
+            ]
+        },
+        {
+            key: 'dry',
+            titleEng: 'Dry Fruits',
+            titleUrdu: 'خشک میوے',
+            fullEachG: 1458,
+            items: [
+                { eng: 'Badam (Almonds)', urdu: 'بادام' },
+                { eng: 'Kishmish (Raisins)', urdu: 'کشمش' },
+                { eng: 'Narial (Coconut)', urdu: 'ناریل' },
+                { eng: 'Pista (Pistachios)', urdu: 'پستہ' }
+            ]
+        },
+        {
+            key: 'spice',
+            titleEng: 'Whole Spices',
+            titleUrdu: 'گرم مصالحہ',
+            fullEachG: 92,
+            items: [
+                { eng: 'Laung (Cloves)', urdu: 'لونگ' },
+                { eng: 'Daarchini (Cinnamon)', urdu: 'دارچینی' },
+                { eng: 'Chhoti Ilaichi (Green Cardamom)', urdu: 'چھوٹی الائچی' }
+            ]
+        }
+    ];
+
+    let toshaCalcMode = 'weight'; // 'weight' | 'portion'
+    let toshaWeightUnit = 'kg';   // 'kg' | 'g'
+    let latestToshaCopyText = '';
+
+    function formatGrams(val) {
+        if (!Number.isFinite(val) || val <= 0) return '0 g';
+        if (val >= 100) {
+            const rounded = Math.round(val * 10) / 10;
+            return (Number.isInteger(rounded) ? rounded.toLocaleString() : rounded.toLocaleString(undefined, { maximumFractionDigits: 1 })) + ' g';
+        }
+        const rounded = Math.round(val * 100) / 100;
+        return (Number.isInteger(rounded) ? rounded.toString() : rounded.toFixed(rounded < 1 ? 2 : 1).replace(/\.?0+$/, '')) + ' g';
+    }
+
+    function formatKgHelper(valG) {
+        if (!Number.isFinite(valG) || valG < 1000) return '';
+        const kg = valG / 1000;
+        return `${parseFloat(kg.toFixed(2))} kg`;
+    }
+
+    function setToshaCalcMode(mode) {
+        toshaCalcMode = mode === 'portion' ? 'portion' : 'weight';
+        const wBtn = document.getElementById('tosha-mode-weight');
+        const pBtn = document.getElementById('tosha-mode-portion');
+        const wCtrl = document.getElementById('tosha-weight-controls');
+        const pCtrl = document.getElementById('tosha-portion-controls');
+        if (wBtn) wBtn.classList.toggle('active', toshaCalcMode === 'weight');
+        if (pBtn) pBtn.classList.toggle('active', toshaCalcMode === 'portion');
+        if (wCtrl) wCtrl.classList.toggle('hidden', toshaCalcMode !== 'weight');
+        if (pCtrl) pCtrl.classList.toggle('hidden', toshaCalcMode !== 'portion');
+        updateToshaCalc();
+    }
+
+    function setToshaWeightUnit(unit) {
+        const nextUnit = unit === 'g' ? 'g' : 'kg';
+        const input = document.getElementById('tosha-weight-input');
+        if (input && nextUnit !== toshaWeightUnit) {
+            const cur = parseFloat(input.value);
+            if (Number.isFinite(cur) && cur > 0) {
+                const converted = nextUnit === 'g' ? cur * 1000 : cur / 1000;
+                input.value = String(parseFloat(converted.toFixed(3)));
+            }
+        }
+        toshaWeightUnit = nextUnit;
+        const kgBtn = document.getElementById('tosha-unit-kg');
+        const gBtn = document.getElementById('tosha-unit-g');
+        if (kgBtn) kgBtn.classList.toggle('active', toshaWeightUnit === 'kg');
+        if (gBtn) gBtn.classList.toggle('active', toshaWeightUnit === 'g');
+        updateToshaCalc();
+    }
+
+    function setToshaWeightPreset(val, unit) {
+        toshaWeightUnit = unit === 'g' ? 'g' : 'kg';
+        const kgBtn = document.getElementById('tosha-unit-kg');
+        const gBtn = document.getElementById('tosha-unit-g');
+        if (kgBtn) kgBtn.classList.toggle('active', toshaWeightUnit === 'kg');
+        if (gBtn) gBtn.classList.toggle('active', toshaWeightUnit === 'g');
+        const input = document.getElementById('tosha-weight-input');
+        if (input) input.value = String(val);
+        document.querySelectorAll('#tosha-weight-chips .tosha-chip-btn').forEach(btn => {
+            const txt = btn.textContent.trim();
+            const match = toshaWeightUnit === 'g'
+                ? txt.startsWith(`${val} g`)
+                : txt.startsWith(`${val} kg`);
+            btn.classList.toggle('active', match);
+        });
+        updateToshaCalc();
+    }
+
+    function setToshaPortionPreset(mult) {
+        const input = document.getElementById('tosha-portion-input');
+        if (input) input.value = String(mult);
+        document.querySelectorAll('#tosha-portion-chips .tosha-chip-btn').forEach((btn, idx) => {
+            const vals = [0.125, 0.25, 0.5, 1, 2];
+            btn.classList.toggle('active', vals[idx] === mult);
+        });
+        updateToshaCalc();
+    }
+
+    function updateToshaCalc() {
+        const outEl = document.getElementById('tosha-ingredients-output');
+        const totalEl = document.getElementById('tosha-summary-total');
+        const equivEl = document.getElementById('tosha-summary-equiv');
+        const subBaseEl = document.getElementById('tosha-sub-base');
+        const subDryEl = document.getElementById('tosha-sub-dry');
+        const subSpiceEl = document.getElementById('tosha-sub-spice');
+        if (!outEl) return;
+
+        let totalG = 0;
+        if (toshaCalcMode === 'weight') {
+            const input = document.getElementById('tosha-weight-input');
+            const raw = input ? parseFloat(input.value) : 0;
+            if (Number.isFinite(raw) && raw > 0) {
+                totalG = toshaWeightUnit === 'kg' ? raw * 1000 : raw;
+            }
+            document.querySelectorAll('#tosha-weight-chips .tosha-chip-btn').forEach(btn => {
+                const txt = btn.textContent.trim();
+                const isMatch = toshaWeightUnit === 'g'
+                    ? txt.startsWith(`${raw} g`)
+                    : txt.startsWith(`${raw} kg`);
+                btn.classList.toggle('active', isMatch);
+            });
+        } else {
+            const input = document.getElementById('tosha-portion-input');
+            const mult = input ? parseFloat(input.value) : 0;
+            if (Number.isFinite(mult) && mult > 0) {
+                totalG = mult * TOSHA_FULL_TOTAL_G;
+            }
+            const vals = [0.125, 0.25, 0.5, 1, 2];
+            document.querySelectorAll('#tosha-portion-chips .tosha-chip-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', vals[idx] === mult);
+            });
+        }
+
+        const scale = totalG / TOSHA_FULL_TOTAL_G;
+        if (totalEl) {
+            totalEl.textContent = totalG >= 1000
+                ? `${parseFloat((totalG / 1000).toFixed(2))} kg (${Math.round(totalG).toLocaleString()} g)`
+                : formatGrams(totalG);
+        }
+        if (equivEl) {
+            equivEl.textContent = totalG > 0
+                ? `≈ ${parseFloat(scale.toFixed(3))} × Full Portion (24.48 kg)`
+                : 'Enter a valid quantity greater than 0';
+        }
+
+        const baseEach = 6124 * scale;
+        const dryEach = 1458 * scale;
+        const spiceEach = 92 * scale;
+        if (subBaseEl) subBaseEl.textContent = `${formatGrams(baseEach)} each`;
+        if (subDryEl) subDryEl.textContent = `${formatGrams(dryEach)} each`;
+        if (subSpiceEl) subSpiceEl.textContent = `${formatGrams(spiceEach)} each`;
+
+        outEl.innerHTML = '';
+        if (totalG <= 0) {
+            latestToshaCopyText = '';
+            return;
+        }
+
+        const copyLines = [
+            `Tosha Gause Aazam Recipe — Total: ${totalG >= 1000 ? parseFloat((totalG / 1000).toFixed(2)) + ' kg (' + Math.round(totalG).toLocaleString() + ' g)' : formatGrams(totalG)}`,
+            `(≈ ${parseFloat(scale.toFixed(3))} × Full Portion)`,
+            ''
+        ];
+
+        TOSHA_GROUPS.forEach(group => {
+            const eachG = group.fullEachG * scale;
+            const eachKg = formatKgHelper(eachG);
+            const card = document.createElement('div');
+            card.className = 'tosha-group-card';
+
+            const head = document.createElement('div');
+            head.className = 'tosha-group-head';
+            const titleEng = document.createElement('span');
+            titleEng.className = 'tosha-group-title';
+            titleEng.textContent = group.titleEng;
+            const titleUrdu = document.createElement('span');
+            titleUrdu.className = 'tosha-group-urdu';
+            titleUrdu.textContent = group.titleUrdu;
+            head.appendChild(titleEng);
+            head.appendChild(titleUrdu);
+            card.appendChild(head);
+
+            copyLines.push(`${group.titleEng} (${group.titleUrdu}):`);
+
+            group.items.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'tosha-ing-row';
+
+                const left = document.createElement('div');
+                left.className = 'tosha-ing-left';
+                const eng = document.createElement('span');
+                eng.className = 'tosha-ing-eng';
+                eng.textContent = item.eng;
+                const urdu = document.createElement('span');
+                urdu.className = 'tosha-ing-urdu';
+                urdu.textContent = item.urdu;
+                left.appendChild(eng);
+                left.appendChild(urdu);
+
+                const weight = document.createElement('div');
+                weight.className = 'tosha-ing-weight';
+                const mainW = document.createElement('strong');
+                mainW.textContent = formatGrams(eachG);
+                weight.appendChild(mainW);
+                if (eachKg) {
+                    const helper = document.createElement('span');
+                    helper.textContent = eachKg;
+                    weight.appendChild(helper);
+                }
+
+                row.appendChild(left);
+                row.appendChild(weight);
+                card.appendChild(row);
+
+                copyLines.push(`• ${item.eng} (${item.urdu}): ${formatGrams(eachG)}${eachKg ? ' (' + eachKg + ')' : ''}`);
+            });
+
+            copyLines.push('');
+            outEl.appendChild(card);
+        });
+
+        latestToshaCopyText = copyLines.join('\n').trim();
+    }
+
+    function copyToshaRecipe() {
+        if (!latestToshaCopyText) {
+            showToast('Enter a valid quantity first.');
+            return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(latestToshaCopyText)
+                .then(() => showToast('Recipe ingredient list copied!'))
+                .catch(() => showToast('Could not copy recipe list.'));
+        } else {
+            showToast('Clipboard not available on this device.');
+        }
+    }
+    updateToshaCalc();
 </script>
 </body>
 </html>

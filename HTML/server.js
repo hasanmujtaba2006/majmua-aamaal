@@ -33,6 +33,7 @@ function loadSessions() {
                         delete sessions[id];
                         saveSessions();
                         io.emit('sessionList', getPublicSessionList());
+                        broadcastOnlineStats();
                         console.log(`Session ${id} cleaned up due to startup inactivity.`);
                     }
                 }, 10 * 60 * 1000);
@@ -72,8 +73,13 @@ function saveSessions() {
 const app = express();
 const server = http.createServer(app);
 
-// Kills the cache and unregisters Service Workers automatically
+// Kills the cache and unregisters Service Workers automatically (skip API routes)
 app.use((req, res, next) => {
+    if (req.path.startsWith('/api/')) {
+        res.setHeader('Access-Control-Allow-Origin', '*');
+        res.setHeader('Cache-Control', 'no-store');
+        return next();
+    }
     res.setHeader('Clear-Site-Data', '"cache", "executionContexts"'); 
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     res.setHeader('Pragma', 'no-cache');
@@ -104,6 +110,68 @@ if (staticPath) app.use(express.static(staticPath));
 let sessions = loadSessions(); 
 
 let pendingBroadcasts = {};
+
+// --- LIVE VISITOR / ACTIVE USER TRACKING ---
+const activeClients = new Map(); // socket.id -> { clientId, platform, connectedAt }
+let statsDateKey = new Date().toISOString().slice(0, 10);
+let peakOnlineToday = 0;
+let totalVisitsToday = 0;
+const seenVisitorsToday = new Set();
+
+function ensureStatsDate() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (today !== statsDateKey) {
+        statsDateKey = today;
+        peakOnlineToday = 0;
+        totalVisitsToday = 0;
+        seenVisitorsToday.clear();
+    }
+}
+
+function getOnlineStats() {
+    ensureStatsDate();
+    const uniqueAll = new Set();
+    const uniqueWeb = new Set();
+    const uniqueApp = new Set();
+
+    for (const [socketId, info] of activeClients.entries()) {
+        const key = (info && info.clientId) ? info.clientId : socketId;
+        uniqueAll.add(key);
+        if (info && info.platform === 'app') {
+            uniqueApp.add(key);
+        } else {
+            uniqueWeb.add(key);
+        }
+    }
+
+    const onlineCount = uniqueAll.size;
+    if (onlineCount > peakOnlineToday) peakOnlineToday = onlineCount;
+
+    return {
+        onlineCount,
+        webCount: uniqueWeb.size,
+        appCount: uniqueApp.size,
+        connections: activeClients.size,
+        activeSessions: Object.keys(sessions).length,
+        peakToday: peakOnlineToday,
+        visitsToday: totalVisitsToday,
+        date: statsDateKey,
+        timestamp: new Date().toISOString()
+    };
+}
+
+function broadcastOnlineStats() {
+    const stats = getOnlineStats();
+    io.emit('updateUserCount', stats.onlineCount);
+    io.emit('updateOnlineStats', stats);
+}
+
+app.get('/api/stats', (req, res) => {
+    res.json({
+        ...getOnlineStats(),
+        uptimeSeconds: Math.floor(process.uptime())
+    });
+});
 
 function broadcastSessionState(sessionId) {
     if (pendingBroadcasts[sessionId]) {
@@ -229,8 +297,39 @@ function getPublicSessionList() {
 }
 
 io.on('connection', (socket) => {
-    io.emit('updateUserCount', io.engine.clientsCount);
+    ensureStatsDate();
+    const handshakeAuth = socket.handshake && socket.handshake.auth ? socket.handshake.auth : {};
+    const rawClientId = typeof handshakeAuth.clientId === 'string' ? handshakeAuth.clientId.trim().slice(0, 64) : '';
+    const platform = handshakeAuth.platform === 'app' ? 'app' : 'web';
+    const clientId = rawClientId || socket.id;
+
+    activeClients.set(socket.id, { clientId, platform, connectedAt: Date.now() });
+    if (!seenVisitorsToday.has(clientId)) {
+        seenVisitorsToday.add(clientId);
+        totalVisitsToday++;
+    }
+
+    broadcastOnlineStats();
     socket.emit('sessionList', getPublicSessionList());
+
+    socket.on('registerVisitor', (payload) => {
+        ensureStatsDate();
+        const prev = activeClients.get(socket.id) || { connectedAt: Date.now() };
+        const nextClientId = (payload && typeof payload.clientId === 'string' && payload.clientId.trim())
+            ? payload.clientId.trim().slice(0, 64)
+            : prev.clientId || socket.id;
+        const nextPlatform = (payload && payload.platform === 'app') ? 'app' : 'web';
+        activeClients.set(socket.id, { ...prev, clientId: nextClientId, platform: nextPlatform });
+        if (!seenVisitorsToday.has(nextClientId)) {
+            seenVisitorsToday.add(nextClientId);
+            totalVisitsToday++;
+        }
+        broadcastOnlineStats();
+    });
+
+    socket.on('requestOnlineStats', () => {
+        socket.emit('updateOnlineStats', getOnlineStats());
+    });
 
     socket.on('createSession', ({ name, password, khatmType }) => {
         const sessionId = 'sess_' + Math.random().toString(36).substr(2, 9);
@@ -244,6 +343,7 @@ io.on('connection', (socket) => {
         
         socket.emit('joinedSession', { sessionId: sessionId, isAdmin: true, adminToken: adminToken, state: getSessionState(sessionId) });
         io.emit('sessionList', getPublicSessionList());
+        broadcastOnlineStats();
         saveSessions();
     });
 
@@ -352,11 +452,13 @@ io.on('connection', (socket) => {
         }
         delete sessions[sessionId];
         io.emit('sessionList', getPublicSessionList());
+        broadcastOnlineStats();
         saveSessions();
     });
 
     socket.on('disconnect', () => { 
-        io.emit('updateUserCount', io.engine.clientsCount); 
+        activeClients.delete(socket.id);
+        broadcastOnlineStats(); 
         
         for (const sessionId in sessions) {
             const session = sessions[sessionId];
@@ -375,6 +477,7 @@ io.on('connection', (socket) => {
                     }
                     delete sessions[sessionId];
                     io.emit('sessionList', getPublicSessionList());
+                    broadcastOnlineStats();
                     saveSessions();
                 }, 10 * 60 * 1000); 
             }
